@@ -1,0 +1,62 @@
+2026-12-27T13:22:35Z
+
+> pi-desktop-plugin-design-studio@0.1.0 e2e
+> playwright test e2e/home.spec.ts e2e/exchange.spec.ts e2e/system/board-stress.spec.ts e2e/history-ui.spec.ts e2e/system/horizontal-scroll.spec.ts e2e/system/scrollbars.spec.ts --reporter=line --workers=3 --output=$PI_SCRATCH_DIR/closed-browser-return
+
+
+Running 28 tests using 3 workers
+
+[1/28] e2e\home.spec.ts:3:1 › DS-20 DS-10 空白项目、重命名、复制、搜索、归档恢复和移除
+[2/28] e2e\history-ui.spec.ts:3:1 › DS-09 DS-48 命名交付基准，视觉、结构、源码比较与单画布恢复撤销
+[3/28] e2e\exchange.spec.ts:21:1 › DS-45 静态目录保留相对样式和页面导航，原目录不变，脚本不执行
+[4/28] e2e\exchange.spec.ts:39:1 › DS-45 第三方格式在确认前说明转换和有损范围
+[5/28] e2e\history-ui.spec.ts:41:1 › DS-10 DS-09 空白名称不可保存，同版本不覆盖，存储分析不删除记录
+[6/28] e2e\exchange.spec.ts:49:1 › DS-46 倍率 PNG 实际像素、局部导出、整板 PDF 页数
+[7/28] e2e\system\board-stress.spec.ts:80:1 › DS-12 六类辅助对象：排版、换行、色块、反向箭头和参考图都留在画板层
+[8/28] e2e\home.spec.ts:45:1 › DS-21 DS-20 窄屏、键盘取消、视图记忆与模板起步
+[9/28] e2e\exchange.spec.ts:76:1 › DS-47 脱离宿主离线打开 HTML、查看器并演示，工程 ZIP 再导入
+[10/28] e2e\system\board-stress.spec.ts:139:1 › DS-12 混合分区按中心归组，折叠平移、撤销重做、解散再恢复不吞邻居
+[11/28] e2e\system\horizontal-scroll.spec.ts:64:5 › 360×650 › 浮动工具栏：横滚往返后点击末项打开添加元素菜单
+[12/28] e2e\exchange.spec.ts:93:1 › DS-48 固定交付基准后添加文字，只下载有关页面差异
+e2e\system\horizontal-scroll.spec.ts:64:5 › 360×650 › 浮动工具栏：横滚往返后点击末项打开添加元素菜单
+ws-float: client=334 scroll=403 left=69
+
+ws-float: client=334 scroll=403 left=0
+
+ws-float: client=334 scroll=403 left=69
+
+[13/28] e2e\system\board-stress.spec.ts:182:1 › DS-12 非整数倍率下调整尺寸、键盘微调与取消编辑，撤销不回退镜头
+[14/28] e2e\system\horizontal-scroll.spec.ts:80:5 › 360×650 › 工程标签：横滚切到首项，再横滚点击末项切回
+[15/28] e2e\system\scrollbars.spec.ts:62:5 › 360×650 › 首页模板中心：滚至末卡并打开新建对话框
+[16/28] e2e\system\board-stress.spec.ts:217:1 › DS-15 远离视口时编辑过的长页保留滚动和 DOM，冷画布卸载，返回后重建
+[17/28] e2e\system\scrollbars.spec.ts:70:5 › 360×650 › 组件抽屉：滚至末段并插入实例
+e2e\system\horizontal-scroll.spec.ts:80:5 › 360×650 › 工程标签：横滚切到首项，再横滚点击末项切回
+ws-tabs: client=310 scroll=508 left=0
+
+ws-tabs: client=310 scroll=508 left=198
+
+[18/28] e2e\system\horizontal-scroll.spec.ts:64:5 › 1400×650 › 浮动工具栏：横滚往返后点击末项打开添加元素菜单
+[19/28] e2e\system\board-stress.spec.ts:268:1 › DS-15 关联源编辑与撤销只重载两份文档，解除关联后只更新原稿
+[20/28] e2e\system\scrollbars.spec.ts:80:5 › 360×650 › 组件抽屉：空库无多余滚动
+e2e\system\horizontal-scroll.spec.ts:64:5 › 1400×650 › 浮动工具栏：横滚往返后点击末项打开添加元素菜单
+ws-float: client=403 scroll=403 left=0
+
+ws-float: client=403 scroll=403 left=0
+
+ws-float: client=403 scroll=403 left=0
+
+[21/28] e2e\system\horizontal-scroll.spec.ts:80:5 › 1400×650 › 工程标签：横滚切到首项，再横滚点击末项切回
+[22/28] e2e\system\scrollbars.spec.ts:94:5 › 360×650 › 长属性：滚至末项并展开 HTML 属性
+[23/28] e2e\system\board-stress.spec.ts:312:1 › DS-15 主题切换只刷新实际引用品牌变量的画布，不相关变量提交不重载
+[24/28] e2e\system\scrollbars.spec.ts:62:5 › 1400×760 › 首页模板中心：滚至末卡并打开新建对话框
+e2e\system\horizontal-scroll.spec.ts:80:5 › 1400×650 › 工程标签：横滚切到首项，再横滚点击末项切回
+ws-tabs: client=1048 scroll=1048 left=0
+
+ws-tabs: client=1048 scroll=1048 left=0
+
+[25/28] e2e\system\board-stress.spec.ts:336:1 › DS-15 连续缩放跨越预览阈值，点击预览晋升活动页，另一页回到可交互级
+[26/28] e2e\system\scrollbars.spec.ts:70:5 › 1400×760 › 组件抽屉：滚至末段并插入实例
+[27/28] e2e\system\scrollbars.spec.ts:80:5 › 1400×760 › 组件抽屉：空库无多余滚动
+[28/28] e2e\system\scrollbars.spec.ts:94:5 › 1400×760 › 长属性：滚至末项并展开 HTML 属性
+  28 passed (25.4s)
+2026-12-27T13:23:02Z

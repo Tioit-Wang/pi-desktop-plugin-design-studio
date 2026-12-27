@@ -1,0 +1,11 @@
+.ds-proto-panel{min-height:0;height:100%;overflow:auto;overscroll-behavior:contain;flex:1}
+.ds-proto-panel section,.ds-proto-panel article{display:flex;flex-direction:column;gap:9px;padding:14px;border-bottom:1px solid var(--border)}
+.ds-proto-panel article{background:var(--soft);border:1px solid var(--border);border-radius:9px;padding:9px}
+.ds-proto-panel .row{justify-content:space-between;align-items:center;min-width:0}
+.ds-proto-panel .btn{flex-shrink:0;display:inline-flex;align-items:center;gap:4px}
+.ds-proto-panel label{display:grid;align-items:center;grid-template-columns:64px minmax(0,1fr);gap:6px;font-size:12px;color:var(--muted)}
+.ds-proto-panel .field{width:100%;min-width:0;color:var(--text);background:var(--panel);text-overflow:ellipsis}
+.ds-proto-panel .dsp-block{grid-template-columns:minmax(0,1fr)}
+.ds-proto-panel textarea.field{height:100px;resize:vertical;font:12px/1.5 ui-monospace,monospace}
+.ds-proto-panel p{font-size:12px;line-height:1.65;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.ds-proto-panel strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}

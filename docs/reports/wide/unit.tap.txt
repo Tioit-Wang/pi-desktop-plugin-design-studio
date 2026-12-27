@@ -1,0 +1,2402 @@
+TAP version 13
+# Subtest: ADMIN-KITS 三套内置库真实落位到中台业务页，每库至少两种控件且保留原文与默认主变体
+ok 1 - ADMIN-KITS 三套内置库真实落位到中台业务页，每库至少两种控件且保留原文与默认主变体
+  ---
+  duration_ms: 220.2238
+  type: 'test'
+  ...
+# Subtest: ADMIN-KITS 保留既有 ID、状态、验证、搜索、数据绑定与页面 CSS，并写入内置库说明
+ok 2 - ADMIN-KITS 保留既有 ID、状态、验证、搜索、数据绑定与页面 CSS，并写入内置库说明
+  ---
+  duration_ms: 253.7386
+  type: 'test'
+  ...
+# Subtest: ADMIN-KITS 浏览器实测：主/次变体、焦点、校验、绑定回写、Bootstrap 官方样式与原型跳转
+ok 3 - ADMIN-KITS 浏览器实测：主/次变体、焦点、校验、绑定回写、Bootstrap 官方样式与原型跳转
+  ---
+  duration_ms: 7888.6535
+  type: 'test'
+  ...
+# Subtest: GUIDE-01 追加独立画板、两张 1440×900 页面和从 A 开始的命名流程
+ok 4 - GUIDE-01 追加独立画板、两张 1440×900 页面和从 A 开始的命名流程
+  ---
+  duration_ms: 25.6368
+  type: 'test'
+  ...
+# Subtest: GUIDE-02 固定交互与补充交互全部真实可执行，链接 ID 全局唯一
+ok 5 - GUIDE-02 固定交互与补充交互全部真实可执行，链接 ID 全局唯一
+  ---
+  duration_ms: 8.2649
+  type: 'test'
+  ...
+# Subtest: GUIDE-03 A 页用 kit() 呈现三套库的真实控件、变体与禁用状态
+ok 6 - GUIDE-03 A 页用 kit() 呈现三套库的真实控件、变体与禁用状态
+  ---
+  duration_ms: 7.3945
+  type: 'test'
+  ...
+# Subtest: GUIDE-04 B 页用 kit() 生成真实输入控件并保留绑定与 ID，设计态隐藏态与种子一致
+ok 7 - GUIDE-04 B 页用 kit() 生成真实输入控件并保留绑定与 ID，设计态隐藏态与种子一致
+  ---
+  duration_ms: 8.9244
+  type: 'test'
+  ...
+# Subtest: GUIDE-05 原型引擎可完成 A→B 实操联动→回 A→去真实订单列表
+ok 8 - GUIDE-05 原型引擎可完成 A→B 实操联动→回 A→去真实订单列表
+  ---
+  duration_ms: 6.627
+  type: 'test'
+  ...
+# Subtest: GUIDE-06 registerKits 注入定义与 Bootstrap 官方样式到新画布，旧页面保持可用
+ok 9 - GUIDE-06 registerKits 注入定义与 Bootstrap 官方样式到新画布，旧页面保持可用
+  ---
+  duration_ms: 66.8899
+  type: 'test'
+  ...
+# Subtest: 同轮 main 与 ui 可以独立使用相同请求号，不串回执且共用撤销组
+ok 10 - 同轮 main 与 ui 可以独立使用相同请求号，不串回执且共用撤销组
+  ---
+  duration_ms: 18.6344
+  type: 'test'
+  ...
+# Subtest: ui 不可代替 ux 添加跳转；失败不消耗本角色请求号
+ok 11 - ui 不可代替 ux 添加跳转；失败不消耗本角色请求号
+  ---
+  duration_ms: 1.8314
+  type: 'test'
+  ...
+# Subtest: 同一角色的请求号跨工具唯一，调用者篡改 created 不污染原回执
+ok 12 - 同一角色的请求号跨工具唯一，调用者篡改 created 不污染原回执
+  ---
+  duration_ms: 1.0006
+  type: 'test'
+  ...
+# Subtest: 重复的 started 事件不能把未发送的引用补入当轮授权
+ok 13 - 重复的 started 事件不能把未发送的引用补入当轮授权
+  ---
+  duration_ms: 1.8098
+  type: 'test'
+  ...
+# Subtest: 同会话两轮重叠时引用归首轮，结束另一轮不吊销首轮授权
+ok 14 - 同会话两轮重叠时引用归首轮，结束另一轮不吊销首轮授权
+  ---
+  duration_ms: 1.7171
+  type: 'test'
+  ...
+# Subtest: 同会话交叉轮次复用请求号，各自成组且未结束的组不可撤销
+ok 15 - 同会话交叉轮次复用请求号，各自成组且未结束的组不可撤销
+  ---
+  duration_ms: 4.852
+  type: 'test'
+  ...
+# Subtest: 30 分钟有效期精确到边界：读操作和已有幂等回执均不续期
+ok 16 - 30 分钟有效期精确到边界：读操作和已有幂等回执均不续期
+  ---
+  duration_ms: 1.9152
+  type: 'test'
+  ...
+# Subtest: 草稿版本号相同但更新时间已变化，发送时也须作废
+ok 17 - 草稿版本号相同但更新时间已变化，发送时也须作废
+  ---
+  duration_ms: 0.4077
+  type: 'test'
+  ...
+# Subtest: 开发交付固定草稿快照，普通引用读取新版且交付引用禁止出图
+ok 18 - 开发交付固定草稿快照，普通引用读取新版且交付引用禁止出图
+  ---
+  duration_ms: 3.5583
+  type: 'test'
+  ...
+# Subtest: 渲染期间项目变更，拒绝旧像素而非将其标成新版本
+ok 19 - 渲染期间项目变更，拒绝旧像素而非将其标成新版本
+  ---
+  duration_ms: 1.3729
+  type: 'test'
+  ...
+# Subtest: 只取消队列中一项，不关闭整个轮次，不消耗请求号
+ok 20 - 只取消队列中一项，不关闭整个轮次，不消耗请求号
+  ---
+  duration_ms: 3.0663
+  type: 'test'
+  ...
+# Subtest: 失效通知同时清理已绑定和未发送的引用，排队写入也要复查
+ok 21 - 失效通知同时清理已绑定和未发送的引用，排队写入也要复查
+  ---
+  duration_ms: 0.99
+  type: 'test'
+  ...
+# Subtest: 整轮撤销需要覆盖每个写入范围；另一目标只有只读引用时隐藏并拒绝组
+ok 22 - 整轮撤销需要覆盖每个写入范围；另一目标只有只读引用时隐藏并拒绝组
+  ---
+  duration_ms: 5.0141
+  type: 'test'
+  ...
+# Subtest: 撤销成功后原请求可重放但不能换请求号二次撤销；ui 也不能代撤
+ok 23 - 撤销成功后原请求可重放但不能换请求号二次撤销；ui 也不能代撤
+  ---
+  duration_ms: 3.4484
+  type: 'test'
+  ...
+# Subtest: 同轮只读按钮也禁止由宽授权新增该按钮的原型点击行为
+ok 24 - 同轮只读按钮也禁止由宽授权新增该按钮的原型点击行为
+  ---
+  duration_ms: 2.2917
+  type: 'test'
+  ...
+# Subtest: 同一画布的两个引用不会共享改版后扩展的画布访问范围
+ok 25 - 同一画布的两个引用不会共享改版后扩展的画布访问范围
+  ---
+  duration_ms: 1.815
+  type: 'test'
+  ...
+# Subtest: DS-27 单个专家、五角色权限及私有技能资源有效
+ok 26 - DS-27 单个专家、五角色权限及私有技能资源有效
+  ---
+  duration_ms: 2.1675
+  type: 'test'
+  ...
+# Subtest: DS-27/29 规范缺省和实时读取；角色权限与只读引用独立检查
+ok 27 - DS-27/29 规范缺省和实时读取；角色权限与只读引用独立检查
+  ---
+  duration_ms: 21.166
+  type: 'test'
+  ...
+# Subtest: DS-28/30 批建、最小编辑、改版保留原稿，重试幂等且活动可定位
+ok 28 - DS-28/30 批建、最小编辑、改版保留原稿，重试幂等且活动可定位
+  ---
+  duration_ms: 10.7996
+  type: 'test'
+  ...
+# Subtest: DS-28 组件提取、实例插入与原型入口和跳转在同一工程生效
+ok 29 - DS-28 组件提取、实例插入与原型入口和跳转在同一工程生效
+  ---
+  duration_ms: 8.0537
+  type: 'test'
+  ...
+# Subtest: DS-28/29 禁止脚本外链、危险属性、未知字段、越界目标；批次失败原子回滚
+ok 30 - DS-28/29 禁止脚本外链、危险属性、未知字段、越界目标；批次失败原子回滚
+  ---
+  duration_ms: 5.3232
+  type: 'test'
+  ...
+# Subtest: DS-29 绑定会话、发送引用集合及轮次；旧版本、跨会话、撤权后拒绝
+ok 31 - DS-29 绑定会话、发送引用集合及轮次；旧版本、跨会话、撤权后拒绝
+  ---
+  duration_ms: 1.5425
+  type: 'test'
+  ...
+# Subtest: DS-29 结构与源码限域、移除表单值/脚本/资源；局部图核实来源、大小与边界
+ok 32 - DS-29 结构与源码限域、移除表单值/脚本/资源；局部图核实来源、大小与边界
+  ---
+  duration_ms: 6.117
+  type: 'test'
+  ...
+# Subtest: DS-30/31 并行不同目标合并、同字段冲突保留先写；手工改动前后穿插，整轮只撤 AI
+ok 33 - DS-30/31 并行不同目标合并、同字段冲突保留先写；手工改动前后穿插，整轮只撤 AI
+  ---
+  duration_ms: 13.5796
+  type: 'test'
+  ...
+# Subtest: DS-31 已锁定、动态、关联画布、逆向冲突均不覆盖用户数据
+ok 34 - DS-31 已锁定、动态、关联画布、逆向冲突均不覆盖用户数据
+  ---
+  duration_ms: 6.2185
+  type: 'test'
+  ...
+# Subtest: DS-31 存储失败无历史、重试有效；停止后阻止排队中的操作
+ok 35 - DS-31 存储失败无历史、重试有效；停止后阻止排队中的操作
+  ---
+  duration_ms: 2.3632
+  type: 'test'
+  ...
+# Subtest: DS-29 参考图不授予项目规范权限，规范引用不能反查画布，结构不泄漏表单值
+ok 36 - DS-29 参考图不授予项目规范权限，规范引用不能反查画布，结构不泄漏表单值
+  ---
+  duration_ms: 1.8139
+  type: 'test'
+  ...
+# Subtest: DS-28/31 静态片段、移动、布局及便签批处理；取消与权限撤销阻止异步图像出站
+ok 37 - DS-28/31 静态片段、移动、布局及便签批处理；取消与权限撤销阻止异步图像出站
+  ---
+  duration_ms: 3.8056
+  type: 'test'
+  ...
+# Subtest: DS-29 同轮多对象：宽画板授权不能覆盖单独绑定的只读元素
+ok 38 - DS-29 同轮多对象：宽画板授权不能覆盖单独绑定的只读元素
+  ---
+  duration_ms: 4.0823
+  type: 'test'
+  ...
+# Subtest: DS-38 static SVG stays an image and filenames cannot break out
+ok 39 - DS-38 static SVG stays an image and filenames cannot break out
+  ---
+  duration_ms: 5.2277
+  type: 'test'
+  ...
+# Subtest: DS-38 content deduplication, scope separation and deletion guard
+ok 40 - DS-38 content deduplication, scope separation and deletion guard
+  ---
+  duration_ms: 0.8584
+  type: 'test'
+  ...
+# Subtest: DS-38 bilingual multi-term search
+ok 41 - DS-38 bilingual multi-term search
+  ---
+  duration_ms: 0.2169
+  type: 'test'
+  ...
+# Subtest: DS-39 crop bounds, identity and derivative protection
+ok 42 - DS-39 crop bounds, identity and derivative protection
+  ---
+  duration_ms: 0.251
+  type: 'test'
+  ...
+# Subtest: DS-39 palette groups nearby shades, ignores transparent pixels and ranks by frequency
+ok 43 - DS-39 palette groups nearby shades, ignores transparent pixels and ranks by frequency
+  ---
+  duration_ms: 0.28
+  type: 'test'
+  ...
+# Subtest: DS-49 固定工程合法、布局确定、每张画布可定位且有真实元素
+ok 44 - DS-49 固定工程合法、布局确定、每张画布可定位且有真实元素
+  ---
+  duration_ms: 158.5613
+  type: 'test'
+  ...
+# Subtest: DS-49 最近秩 P95 不重排原序列，不忽略坏样本
+ok 45 - DS-49 最近秩 P95 不重排原序列，不忽略坏样本
+  ---
+  duration_ms: 0.3011
+  type: 'test'
+  ...
+# Subtest: DS-49 FPS 按实际区间而非帧数或平均瞬时速率，拒绝无效时序
+ok 46 - DS-49 FPS 按实际区间而非帧数或平均瞬时速率，拒绝无效时序
+  ---
+  duration_ms: 0.3044
+  type: 'test'
+  ...
+# Subtest: DS-49 失效事件与受影响画布分别计数，超标如实列出
+ok 47 - DS-49 失效事件与受影响画布分别计数，超标如实列出
+  ---
+  duration_ms: 0.2076
+  type: 'test'
+  ...
+# Subtest: DS-12 分区命中包含右下边界，框选只接触边缘不算相交
+ok 48 - DS-12 分区命中包含右下边界，框选只接触边缘不算相交
+  ---
+  duration_ms: 1.7578
+  type: 'test'
+  ...
+# Subtest: DS-12 重叠分区优先最上层，折叠后空出命中区域且不改变层序
+ok 49 - DS-12 重叠分区优先最上层，折叠后空出命中区域且不改变层序
+  ---
+  duration_ms: 0.4572
+  type: 'test'
+  ...
+# Subtest: DS-12 显式框组只绑定指定画布，不吸入重合的便签与未选画布
+ok 50 - DS-12 显式框组只绑定指定画布，不吸入重合的便签与未选画布
+  ---
+  duration_ms: 0.3817
+  type: 'test'
+  ...
+# Subtest: DS-12 跨区箭头按目标画布归属；折叠隐藏跟随目标，解散保留锚点
+ok 51 - DS-12 跨区箭头按目标画布归属；折叠隐藏跟随目标，解散保留锚点
+  ---
+  duration_ms: 0.2707
+  type: 'test'
+  ...
+# Subtest: DS-12 便签拖出边界会脱组，绑定画布的评论自由拖动不改目标
+ok 52 - DS-12 便签拖出边界会脱组，绑定画布的评论自由拖动不改目标
+  ---
+  duration_ms: 0.3349
+  type: 'test'
+  ...
+# Subtest: DS-12 锁定分区拒绝整体移动和内部重排，不影响同一次移动的独立对象
+ok 53 - DS-12 锁定分区拒绝整体移动和内部重排，不影响同一次移动的独立对象
+  ---
+  duration_ms: 0.5583
+  type: 'test'
+  ...
+# Subtest: DS-12 局部排列跨两个分区时按各自父级留白，独立画布和非选中成员不动
+ok 54 - DS-12 局部排列跨两个分区时按各自父级留白，独立画布和非选中成员不动
+  ---
+  duration_ms: 0.449
+  type: 'test'
+  ...
+# Subtest: DS-12 全局排列把折叠分区当整体，隐藏成员和辅助图仍保持相对位移
+ok 55 - DS-12 全局排列把折叠分区当整体，隐藏成员和辅助图仍保持相对位移
+  ---
+  duration_ms: 0.4072
+  type: 'test'
+  ...
+# Subtest: DS-12 空间不足的垂直分布从最上方开始消除重叠，保留不同宽度与横坐标
+ok 56 - DS-12 空间不足的垂直分布从最上方开始消除重叠，保留不同宽度与横坐标
+  ---
+  duration_ms: 0.5701
+  type: 'test'
+  ...
+# Subtest: DS-12 辅助线与边沿等距时保留辅助线，另一轴仍可独立吸附更近的中心
+ok 57 - DS-12 辅助线与边沿等距时保留辅助线，另一轴仍可独立吸附更近的中心
+  ---
+  duration_ms: 0.7891
+  type: 'test'
+  ...
+# Subtest: DS-12 负坐标网格吸附严格小于六屏幕像素，缩放变更会改变世界步长
+ok 58 - DS-12 负坐标网格吸附严格小于六屏幕像素，缩放变更会改变世界步长
+  ---
+  duration_ms: 0.4078
+  type: 'test'
+  ...
+# Subtest: DS-12 大幅滚轮缩放在上下限仍锚定光标，带横向增量的 Shift 平移不丢纵轴
+ok 59 - DS-12 大幅滚轮缩放在上下限仍锚定光标，带横向增量的 Shift 平移不丢纵轴
+  ---
+  duration_ms: 0.3329
+  type: 'test'
+  ...
+# Subtest: DS-15 成为 Live 取短边 68px，保留挂载只需 48px，Preview 无保留特权
+ok 60 - DS-15 成为 Live 取短边 68px，保留挂载只需 48px，Preview 无保留特权
+  ---
+  duration_ms: 0.4719
+  type: 'test'
+  ...
+# Subtest: DS-15 离屏缓冲使用 360 屏幕像素严格边界，冷对象和仅有协作标记的不预热
+ok 61 - DS-15 离屏缓冲使用 360 屏幕像素严格边界，冷对象和仅有协作标记的不预热
+  ---
+  duration_ms: 0.2463
+  type: 'test'
+  ...
+# Subtest: DS-15 Warm 配额按最近编辑顺序挤出邻近旧帧，不能复活已卸载的远端帧
+ok 62 - DS-15 Warm 配额按最近编辑顺序挤出邻近旧帧，不能复活已卸载的远端帧
+  ---
+  duration_ms: 0.2676
+  type: 'test'
+  ...
+# Subtest: DS-15 同屏超额优先协作和最近编辑的微型画布，Active 不挤占八个 Live 槽
+ok 63 - DS-15 同屏超额优先协作和最近编辑的微型画布，Active 不挤占八个 Live 槽
+  ---
+  duration_ms: 0.2086
+  type: 'test'
+  ...
+# Subtest: DS-15 轻微平移时已加载帧优先于稍近的新帧，越过距离优势后释放槽位
+ok 64 - DS-15 轻微平移时已加载帧优先于稍近的新帧，越过距离优势后释放槽位
+  ---
+  duration_ms: 0.1786
+  type: 'test'
+  ...
+# Subtest: DS-15 折叠与显式隐藏优先于 Active、最近编辑和协作保活，旧缓存不得泄回
+ok 65 - DS-15 折叠与显式隐藏优先于 Active、最近编辑和协作保活，旧缓存不得泄回
+  ---
+  duration_ms: 0.2082
+  type: 'test'
+  ...
+# Subtest: DS-15 缺失变量的嵌套回退可追踪，新增主变量和移除回退仅改变实际引用集
+ok 66 - DS-15 缺失变量的嵌套回退可追踪，新增主变量和移除回退仅改变实际引用集
+  ---
+  duration_ms: 0.3532
+  type: 'test'
+  ...
+# Subtest: DS-15 对共享变量分叉去重，切断一支后仍保留另一支的传递依赖
+ok 67 - DS-15 对共享变量分叉去重，切断一支后仍保留另一支的传递依赖
+  ---
+  duration_ms: 0.2096
+  type: 'test'
+  ...
+# Subtest: DS-15 从跨画板链尾改字只同步同源三帧，恰好相同的独立源和视口尺寸不变
+ok 68 - DS-15 从跨画板链尾改字只同步同源三帧，恰好相同的独立源和视口尺寸不变
+  ---
+  duration_ms: 6.321
+  type: 'test'
+  ...
+# Subtest: DS-15 解绑中间节点的同次编辑只传播到下游，不反写原始分支
+ok 69 - DS-15 解绑中间节点的同次编辑只传播到下游，不反写原始分支
+  ---
+  duration_ms: 1.5801
+  type: 'test'
+  ...
+# Subtest: DS-15 同一事务对两个共享视口写入不同内容时整体回滚，独立画布也不部分提交
+ok 70 - DS-15 同一事务对两个共享视口写入不同内容时整体回滚，独立画布也不部分提交
+  ---
+  duration_ms: 1.1197
+  type: 'test'
+  ...
+# Subtest: DS-15 共享源下游被锁定时拒绝同步写入，但不阻止上游独立调整视口尺寸
+ok 71 - DS-15 共享源下游被锁定时拒绝同步写入，但不阻止上游独立调整视口尺寸
+  ---
+  duration_ms: 1.9096
+  type: 'test'
+  ...
+# Subtest: DS-12 删除源画布只清除相关连线、流程和批注锚点，保留跨板下游的有效关联
+ok 72 - DS-12 删除源画布只清除相关连线、流程和批注锚点，保留跨板下游的有效关联
+  ---
+  duration_ms: 1.7812
+  type: 'test'
+  ...
+# Subtest: DS-41 重连跨板边拒绝冒用来源与隐藏目标，成功后清理旧目标元素而保留触发条件
+ok 73 - DS-41 重连跨板边拒绝冒用来源与隐藏目标，成功后清理旧目标元素而保留触发条件
+  ---
+  duration_ms: 0.399
+  type: 'test'
+  ...
+# Subtest: DS-41 反向竖直连线落到目标底边，悬空拖线仍终止于指针而非假想矩形
+ok 74 - DS-41 反向竖直连线落到目标底边，悬空拖线仍终止于指针而非假想矩形
+  ---
+  duration_ms: 0.997
+  type: 'test'
+  ...
+# Subtest: DS-13 跨画板采用方案仅替换同组胜者，无组画布不能撤销已有采用状态
+ok 75 - DS-13 跨画板采用方案仅替换同组胜者，无组画布不能撤销已有采用状态
+  ---
+  duration_ms: 0.236
+  type: 'test'
+  ...
+# Subtest: DS-12 分区包含辅助对象，折叠和跨区移动保持原相对位置，解散不删源
+ok 76 - DS-12 分区包含辅助对象，折叠和跨区移动保持原相对位置，解散不删源
+  ---
+  duration_ms: 2.9544
+  type: 'test'
+  ...
+# Subtest: DS-12 DS-14 不等高画布避开锁定障碍；对齐、间距与负向框选
+ok 77 - DS-12 DS-14 不等高画布避开锁定障碍；对齐、间距与负向框选
+  ---
+  duration_ms: 1.8492
+  type: 'test'
+  ...
+# Subtest: DS-13 独立方案采用唯一，关联视口保留绑定，拖动尺寸有界
+ok 78 - DS-13 独立方案采用唯一，关联视口保留绑定，拖动尺寸有界
+  ---
+  duration_ms: 0.5246
+  type: 'test'
+  ...
+# Subtest: DS-14 XYFlow 适应视口保留标题和底部工具区；连续缩放逆映射不漂移
+ok 79 - DS-14 XYFlow 适应视口保留标题和底部工具区；连续缩放逆映射不漂移
+  ---
+  duration_ms: 1.0242
+  type: 'test'
+  ...
+# Subtest: DS-14 触控板的像素、行、页增量与 6 屏幕像素吸附阈值
+ok 80 - DS-14 触控板的像素、行、页增量与 6 屏幕像素吸附阈值
+  ---
+  duration_ms: 2.2148
+  type: 'test'
+  ...
+# Subtest: DS-15 DS-49 固定 10/50/100/300 画布预算、交互保活、滞回及远端回收
+ok 81 - DS-15 DS-49 固定 10/50/100/300 画布预算、交互保活、滞回及远端回收
+  ---
+  duration_ms: 4.6862
+  type: 'test'
+  ...
+# Subtest: DS-15 DS-49 共享 token 递归依赖变化只使相关画布失效；统计连续帧区间和 P95
+ok 82 - DS-15 DS-49 共享 token 递归依赖变化只使相关画布失效；统计连续帧区间和 P95
+  ---
+  duration_ms: 1.4284
+  type: 'test'
+  ...
+# Subtest: DS-30 项目独立、角色并发、乱序去重和过期清理
+ok 83 - DS-30 项目独立、角色并发、乱序去重和过期清理
+  ---
+  duration_ms: 1.9895
+  type: 'test'
+  ...
+# Subtest: DS-41 元素跨画板拖线，重连保留交互，拒绝断链且不混入说明箭头
+ok 84 - DS-41 元素跨画板拖线，重连保留交互，拒绝断链且不混入说明箭头
+  ---
+  duration_ms: 3.2095
+  type: 'test'
+  ...
+# Subtest: capture refuses invalid requests and never invents a host result
+ok 85 - capture refuses invalid requests and never invents a host result
+  ---
+  duration_ms: 1.2753
+  type: 'test'
+  ...
+# Subtest: DS-46 measurements reject absent and hidden targets, preserve fractional bounds and clean up every iframe
+ok 86 - DS-46 measurements reject absent and hidden targets, preserve fractional bounds and clean up every iframe
+  ---
+  duration_ms: 1063.0431
+  type: 'test'
+  ...
+# Subtest: capture uses visible pixels, tiles a script-free sandbox and cleans up on errors
+ok 87 - capture uses visible pixels, tiles a script-free sandbox and cleans up on errors
+  ---
+  duration_ms: 3643.6347
+  type: 'test'
+  ...
+# Subtest: DS-32 无库提取与原位关联、同名冲突、继承/优先、停用不删除源码、生成组件画板
+ok 88 - DS-32 无库提取与原位关联、同名冲突、继承/优先、停用不删除源码、生成组件画板
+  ---
+  duration_ms: 20.6592
+  type: 'test'
+  ...
+# Subtest: DS-32 发布快照跨项目使用，复制嵌套、素材、变量闭包且不覆盖已有变量
+ok 89 - DS-32 发布快照跨项目使用，复制嵌套、素材、变量闭包且不覆盖已有变量
+  ---
+  duration_ms: 12.5216
+  type: 'test'
+  ...
+# Subtest: DS-33 真实 commit 同步各画布及关联视口，保留覆盖、元素 ID，断开只影响指定实例
+ok 90 - DS-33 真实 commit 同步各画布及关联视口，保留覆盖、元素 ID，断开只影响指定实例
+  ---
+  duration_ms: 15.1435
+  type: 'test'
+  ...
+# Subtest: DS-33 插槽转义、数值校验、防循环及缺失组件
+ok 91 - DS-33 插槽转义、数值校验、防循环及缺失组件
+  ---
+  duration_ms: 1.0846
+  type: 'test'
+  ...
+# Subtest: DS-34 三层别名与回退、循环/非法反向、品牌切换保留原稿和其它变量、规范写入
+ok 92 - DS-34 三层别名与回退、循环/非法反向、品牌切换保留原稿和其它变量、规范写入
+  ---
+  duration_ms: 1.5061
+  type: 'test'
+  ...
+# Subtest: DS-35 所有框架的真实可编辑控件、官方离线 CSS 版本、MIT、样式隔离和可交付 HTML
+ok 93 - DS-35 所有框架的真实可编辑控件、官方离线 CSS 版本、MIT、样式隔离和可交付 HTML
+  ---
+  duration_ms: 65.2583
+  type: 'test'
+  ...
+# Subtest: DS-32/33 按需提取页面静态规则，保留内部链接 ID，不复制不相关款式
+ok 94 - DS-32/33 按需提取页面静态规则，保留内部链接 ID，不复制不相关款式
+  ---
+  duration_ms: 3.2502
+  type: 'test'
+  ...
+# Subtest: only requests design.items and returns native marks with unchanged send text
+ok 95 - only requests design.items and returns native marks with unchanged send text
+  ---
+  duration_ms: 127.3981
+  type: 'test'
+  ...
+# Subtest: no guessed session on old hosts, no dispatch for canceled searches
+ok 96 - no guessed session on old hosts, no dispatch for canceled searches
+  ---
+  duration_ms: 130.7251
+  type: 'test'
+  ...
+# Subtest: drops late replies, re-queries bare @ and never reuses a previous result
+ok 97 - drops late replies, re-queries bare @ and never reuses a previous result
+  ---
+  duration_ms: 360.1184
+  type: 'test'
+  ...
+# Subtest: failed or malformed responses leave native candidates alone
+ok 98 - failed or malformed responses leave native candidates alone
+  ---
+  duration_ms: 246.1274
+  type: 'test'
+  ...
+# Subtest: does not displace another @ provider or swallow unrelated registration errors
+ok 99 - does not displace another @ provider or swallow unrelated registration errors
+  ---
+  duration_ms: 1.8097
+  type: 'test'
+  ...
+# Subtest: DS-06 迁移保留稳定身份、原件与扩展数据，拒绝损坏和未来版本
+ok 100 - DS-06 迁移保留稳定身份、原件与扩展数据，拒绝损坏和未来版本
+  ---
+  duration_ms: 6.1444
+  type: 'test'
+  ...
+# Subtest: DS-07 原子事务、修改后隔离、关联视口双向同步、锁定
+ok 101 - DS-07 原子事务、修改后隔离、关联视口双向同步、锁定
+  ---
+  duration_ms: 9.404
+  type: 'test'
+  ...
+# Subtest: DS-07 DS-31 同画布按元素、属性和样式声明合并，保留原始注释
+ok 102 - DS-07 DS-31 同画布按元素、属性和样式声明合并，保留原始注释
+  ---
+  duration_ms: 50.6549
+  type: 'test'
+  ...
+# Subtest: DS-31 同字段或删除与编辑冲突不覆盖，跨项目拒绝
+ok 103 - DS-31 同字段或删除与编辑冲突不覆盖，跨项目拒绝
+  ---
+  duration_ms: 10.0994
+  type: 'test'
+  ...
+# Subtest: DS-09 结构差异按身份定位，顺序确定，忽略时间和版本
+ok 104 - DS-09 结构差异按身份定位，顺序确定，忽略时间和版本
+  ---
+  duration_ms: 4.6974
+  type: 'test'
+  ...
+# Subtest: DS-09 DS-31 序列化历史按意图撤销与重做，保留后续同元素编辑，冲突拒绝
+ok 105 - DS-09 DS-31 序列化历史按意图撤销与重做，保留后续同元素编辑，冲突拒绝
+  ---
+  duration_ms: 8.486
+  type: 'test'
+  ...
+# Subtest: DS-07 DS-31 撤销插入不删除后续兄弟节点，修改过的目标不能回滚
+ok 106 - DS-07 DS-31 撤销插入不删除后续兄弟节点，修改过的目标不能回滚
+  ---
+  duration_ms: 3.8499
+  type: 'test'
+  ...
+# Subtest: DEMO-ADMIN 元信息、模型校验与演示规模
+ok 107 - DEMO-ADMIN 元信息、模型校验与演示规模
+  ---
+  duration_ms: 15.2109
+  type: 'test'
+  ...
+# Subtest: DEMO-ADMIN 链接全部可执行、每页 ID 唯一且素材合法
+ok 108 - DEMO-ADMIN 链接全部可执行、每页 ID 唯一且素材合法
+  ---
+  duration_ms: 104.9351
+  type: 'test'
+  ...
+# Subtest: DEMO-ADMIN 1440 / 1280 实测：布局位置、无横向溢出、滚动末项可达
+ok 109 - DEMO-ADMIN 1440 / 1280 实测：布局位置、无横向溢出、滚动末项可达
+  ---
+  duration_ms: 5602.516
+  type: 'test'
+  ...
+# Subtest: DEMO-ADMIN 播放器端到端：主流程、页签、抽屉校验与重置、异常流、搜索与流程切换
+ok 110 - DEMO-ADMIN 播放器端到端：主流程、页签、抽屉校验与重置、异常流、搜索与流程切换
+  ---
+  duration_ms: 16245.3532
+  type: 'test'
+  ...
+# Subtest: demo kit 使用真实原定义与 renderInstance，固定根 ID、后代稳定且同页不重名
+ok 111 - demo kit 使用真实原定义与 renderInstance，固定根 ID、后代稳定且同页不重名
+  ---
+  duration_ms: 14.0359
+  type: 'test'
+  ...
+# Subtest: registerKits 只补齐实际使用的 kit 前缀定义并补齐项目/画板/画布显式 libraries
+ok 112 - registerKits 只补齐实际使用的 kit 前缀定义并补齐项目/画板/画布显式 libraries
+  ---
+  duration_ms: 23.8056
+  type: 'test'
+  ...
+# Subtest: registerKits 仅向实际使用 Bootstrap 的页面注入一次带版本 MIT @scope 样式并保留原样式、DOM 与 linkedTo 共享
+ok 113 - registerKits 仅向实际使用 Bootstrap 的页面注入一次带版本 MIT @scope 样式并保留原样式、DOM 与 linkedTo 共享
+  ---
+  duration_ms: 6.9138
+  type: 'test'
+  ...
+# Subtest: registerKits 只读取真实 HTML 元素属性，CSS、注释、脚本与文本中的伪标记不注册也不注入
+ok 114 - registerKits 只读取真实 HTML 元素属性，CSS、注释、脚本与文本中的伪标记不注册也不注入
+  ---
+  duration_ms: 1.3329
+  type: 'test'
+  ...
+# Subtest: registerKits 仍向真实 data-ds-bs 容器注入一次，并忽略样式文本中的伪结束标签
+ok 115 - registerKits 仍向真实 data-ds-bs 容器注入一次，并忽略样式文本中的伪结束标签
+  ---
+  duration_ms: 3.2174
+  type: 'test'
+  ...
+# Subtest: bootstrap.generated.ts 与本机锁定 Bootstrap 包和 catalog.bootstrapSheet 完全一致
+ok 116 - bootstrap.generated.ts 与本机锁定 Bootstrap 包和 catalog.bootstrapSheet 完全一致
+  ---
+  duration_ms: 219.7233
+  type: 'test'
+  ...
+# Subtest: 工程身份、子对象前缀与唯一性
+ok 117 - 工程身份、子对象前缀与唯一性
+  ---
+  duration_ms: 4.6634
+  type: 'test'
+  ...
+# Subtest: 所有画布可规范化、无脚本/外链/原始占位，链接节点真实存在
+ok 118 - 所有画布可规范化、无脚本/外链/原始占位，链接节点真实存在
+  ---
+  duration_ms: 433.4725
+  type: 'test'
+  ...
+# Subtest: 画板、画布、分区与批注对象
+ok 119 - 画板、画布、分区与批注对象
+  ---
+  duration_ms: 0.4832
+  type: 'test'
+  ...
+# Subtest: 响应式手机关联页与产品页画布状态
+ok 120 - 响应式手机关联页与产品页画布状态
+  ---
+  duration_ms: 29.7863
+  type: 'test'
+  ...
+# Subtest: 两个以上命名流程，流程说明不暴露内部 ID
+ok 121 - 两个以上命名流程，流程说明不暴露内部 ID
+  ---
+  duration_ms: 0.3368
+  type: 'test'
+  ...
+# Subtest: 关键路径 lp-start 是实质主流程入口（真实组件实例）
+ok 122 - 关键路径 lp-start 是实质主流程入口（真实组件实例）
+  ---
+  duration_ms: 13.8271
+  type: 'test'
+  ...
+# Subtest: 引擎走查：空提交 → 错误条 → 补全 → 成功 → 返回修改 → 再次提交
+ok 123 - 引擎走查：空提交 → 错误条 → 补全 → 成功 → 返回修改 → 再次提交
+  ---
+  duration_ms: 11.3833
+  type: 'test'
+  ...
+# Subtest: 产品状态切换与返回动作（引擎）
+ok 124 - 产品状态切换与返回动作（引擎）
+  ---
+  duration_ms: 7.881
+  type: 'test'
+  ...
+# Subtest: 真实可复用组件：变体可渲染、实例可定位、改主组件同步各页
+ok 125 - 真实可复用组件：变体可渲染、实例可定位、改主组件同步各页
+  ---
+  duration_ms: 84.8601
+  type: 'test'
+  ...
+# Subtest: 设计令牌：三层变量、主题面板与运行时注入
+ok 126 - 设计令牌：三层变量、主题面板与运行时注入
+  ---
+  duration_ms: 4.0281
+  type: 'test'
+  ...
+# Subtest: 素材：离线 base64 SVG、通过素材库校验并被页面引用
+ok 127 - 素材：离线 base64 SVG、通过素材库校验并被页面引用
+  ---
+  duration_ms: 8.0364
+  type: 'test'
+  ...
+# Subtest: 设计态可读：不依赖 data-ds-if/绑定 也有完整内容，提示与预览态隔离
+ok 128 - 设计态可读：不依赖 data-ds-if/绑定 也有完整内容，提示与预览态隔离
+  ---
+  duration_ms: 7.1317
+  type: 'test'
+  ...
+# Subtest: 体量、确定性与独立性（≤ 180 KB）
+ok 129 - 体量、确定性与独立性（≤ 180 KB）
+  ---
+  duration_ms: 5.0441
+  type: 'test'
+  ...
+# Subtest: DM-01 项目元数据、结构与子对象 mb- 前缀唯一
+ok 130 - DM-01 项目元数据、结构与子对象 mb- 前缀唯一
+  ---
+  duration_ms: 6.3373
+  type: 'test'
+  ...
+# Subtest: DM-02 全部画布源码可解析、清理后 ID 不丢失、无脚本/外链/原始占位/emoji
+ok 131 - DM-02 全部画布源码可解析、清理后 ID 不丢失、无脚本/外链/原始占位/emoji
+  ---
+  duration_ms: 36.7864
+  type: 'test'
+  ...
+# Subtest: DM-03 设计态（不执行绑定/条件）与初始数据一致：hidden 与 data-ds-if、默认文案与 data-ds-bind 对齐
+ok 132 - DM-03 设计态（不执行绑定/条件）与初始数据一致：hidden 与 data-ds-if、默认文案与 data-ds-bind 对齐
+  ---
+  duration_ms: 2.7116
+  type: 'test'
+  ...
+# Subtest: DM-04 素材：base64 SVG 通过 validImage、被页面实际引用，且至少一项嵌入页面
+ok 133 - DM-04 素材：base64 SVG 通过 validImage、被页面实际引用，且至少一项嵌入页面
+  ---
+  duration_ms: 4.0969
+  type: 'test'
+  ...
+# Subtest: DM-05 令牌引用完整、组件与实例可往返
+ok 134 - DM-05 令牌引用完整、组件与实例可往返
+  ---
+  duration_ms: 212.2916
+  type: 'test'
+  ...
+# Subtest: DM-06 交互清单：每条交互都能在原型引擎中执行
+ok 135 - DM-06 交互清单：每条交互都能在原型引擎中执行
+  ---
+  duration_ms: 100.8654
+  type: 'test'
+  ...
+# Subtest: DM-07 主路径：发现 → 详情 → 选场次/人数 → 成功 → 票夹 → 返回；收藏/筛选/浮层数据联动
+ok 136 - DM-07 主路径：发现 → 详情 → 选场次/人数 → 成功 → 票夹 → 返回；收藏/筛选/浮层数据联动
+  ---
+  duration_ms: 1.7817
+  type: 'test'
+  ...
+# Subtest: DM-08 退订后重新预约：进入选场次页由 load 自愈为 1 张 ¥68，成功页与票夹不再是 0 张或空状态
+ok 137 - DM-08 退订后重新预约：进入选场次页由 load 自愈为 1 张 ¥68，成功页与票夹不再是 0 张或空状态
+  ---
+  duration_ms: 0.6663
+  type: 'test'
+  ...
+# Subtest: DM-09 浮层（本周速览）：打开、分类/区域/收藏共享数据、关闭与遮罩返回
+ok 138 - DM-09 浮层（本周速览）：打开、分类/区域/收藏共享数据、关闭与遮罩返回
+  ---
+  duration_ms: 0.6305
+  type: 'test'
+  ...
+# Subtest: DM-10 深色方案、流程说明与示例工程接入（normalize + validate）
+ok 139 - DM-10 深色方案、流程说明与示例工程接入（normalize + validate）
+  ---
+  duration_ms: 96.5388
+  type: 'test'
+  ...
+# Subtest: DS-16 完整源不改变注释、脚本、空白、大小写、属性顺序及已有标识
+ok 140 - DS-16 完整源不改变注释、脚本、空白、大小写、属性顺序及已有标识
+  ---
+  duration_ms: 8.7309
+  type: 'test'
+  ...
+# Subtest: DS-16 重复元素 ID 保留第一项、修复同标签重复属性和非法 ID
+ok 141 - DS-16 重复元素 ID 保留第一项、修复同标签重复属性和非法 ID
+  ---
+  duration_ms: 2.0203
+  type: 'test'
+  ...
+# Subtest: DS-16 复制重映射元素引用、CSS 选择器而非脚本和普通属性
+ok 142 - DS-16 复制重映射元素引用、CSS 选择器而非脚本和普通属性
+  ---
+  duration_ms: 4.6724
+  type: 'test'
+  ...
+# Subtest: DS-16 无效输入拒绝写入；兼容无 DOCTYPE、可省略结束标签和 SVG
+ok 143 - DS-16 无效输入拒绝写入；兼容无 DOCTYPE、可省略结束标签和 SVG
+  ---
+  duration_ms: 4.035
+  type: 'test'
+  ...
+# Subtest: DS-16 动态分级、后代保护、静态页面脚本不阻断正常编辑
+ok 144 - DS-16 动态分级、后代保护、静态页面脚本不阻断正常编辑
+  ---
+  duration_ms: 7.2639
+  type: 'test'
+  ...
+# Subtest: DS-17 局部属性文本安全转义、不销毁子节点和原注释
+ok 145 - DS-17 局部属性文本安全转义、不销毁子节点和原注释
+  ---
+  duration_ms: 3.2461
+  type: 'test'
+  ...
+# Subtest: DS-17 插入到 body 和父级，先处理新片段冲突；替换、移动保持其他节点身份
+ok 146 - DS-17 插入到 body 和父级，先处理新片段冲突；替换、移动保持其他节点身份
+  ---
+  duration_ms: 3.9477
+  type: 'test'
+  ...
+# Subtest: DS-17 五个同类按钮实例覆盖和显式共享范围互不污染，保留条件规则
+ok 147 - DS-17 五个同类按钮实例覆盖和显式共享范围互不污染，保留条件规则
+  ---
+  duration_ms: 9.3924
+  type: 'test'
+  ...
+# Subtest: DS-17 内联重复声明、变量大小写、分号、注释、优先级与清除
+ok 148 - DS-17 内联重复声明、变量大小写、分号、注释、优先级与清除
+  ---
+  duration_ms: 2.151
+  type: 'test'
+  ...
+# Subtest: DS-17 层叠来源追溯、继承和变量、未知情况不伪造
+ok 149 - DS-17 层叠来源追溯、继承和变量、未知情况不伪造
+  ---
+  duration_ms: 1.818
+  type: 'test'
+  ...
+# Subtest: DS-17 共享追加、重复优先级和删除，错误回滚
+ok 150 - DS-17 共享追加、重复优先级和删除，错误回滚
+  ---
+  duration_ms: 1.6514
+  type: 'test'
+  ...
+# Subtest: DS-17 内联修改保留无关 HTML 实体、CRLF、引号
+ok 151 - DS-17 内联修改保留无关 HTML 实体、CRLF、引号
+  ---
+  duration_ms: 1.3498
+  type: 'test'
+  ...
+# Subtest: DS-17 表格行与单元格在 HTML5 上下文里插入并补 ID
+ok 152 - DS-17 表格行与单元格在 HTML5 上下文里插入并补 ID
+  ---
+  duration_ms: 1.5288
+  type: 'test'
+  ...
+# Subtest: DS-17 组合选择器共享范围覆盖所有匹配分支、祖先和直接子级
+ok 153 - DS-17 组合选择器共享范围覆盖所有匹配分支、祖先和直接子级
+  ---
+  duration_ms: 0.3449
+  type: 'test'
+  ...
+# Subtest: DS-21 切换到已删除画板时定位第一张可见画布，清除跨板选择
+ok 154 - DS-21 切换到已删除画板时定位第一张可见画布，清除跨板选择
+  ---
+  duration_ms: 1.8411
+  type: 'test'
+  ...
+# Subtest: DS-22 局部删除后多选剔除失效元素；退回单选时不保留伪多选
+ok 155 - DS-22 局部删除后多选剔除失效元素；退回单选时不保留伪多选
+  ---
+  duration_ms: 7.6061
+  type: 'test'
+  ...
+# Subtest: DS-22 非连续编组只移动选中根，不卷入间隔节点或重复嵌套子项
+ok 156 - DS-22 非连续编组只移动选中根，不卷入间隔节点或重复嵌套子项
+  ---
+  duration_ms: 2.1532
+  type: 'test'
+  ...
+# Subtest: DS-22 解组识别属性引号内的大于号，保留内层编组和原始实体
+ok 157 - DS-22 解组识别属性引号内的大于号，保留内层编组和原始实体
+  ---
+  duration_ms: 0.9461
+  type: 'test'
+  ...
+# Subtest: DS-22 显示导入元素时同时清理 hidden 和 visibility 而不丢失 grid
+ok 158 - DS-22 显示导入元素时同时清理 hidden 和 visibility 而不丢失 grid
+  ---
+  duration_ms: 4.2562
+  type: 'test'
+  ...
+# Subtest: DS-13 删除分区只解除归属，保留其他分区及画布位置
+ok 159 - DS-13 删除分区只解除归属，保留其他分区及画布位置
+  ---
+  duration_ms: 0.3057
+  type: 'test'
+  ...
+# Subtest: DS-13 从关联视口继续派生时直接指向源画布，几何和编辑标记不串联
+ok 160 - DS-13 从关联视口继续派生时直接指向源画布，几何和编辑标记不串联
+  ---
+  duration_ms: 0.3314
+  type: 'test'
+  ...
+# Subtest: DS-17 插入含冲突标识的子树返回新根而非旧节点或新子项
+ok 161 - DS-17 插入含冲突标识的子树返回新根而非旧节点或新子项
+  ---
+  duration_ms: 1.7552
+  type: 'test'
+  ...
+# Subtest: DS-24 同位置硬分界色标在方向解析和再次序列化后不反色
+ok 162 - DS-24 同位置硬分界色标在方向解析和再次序列化后不反色
+  ---
+  duration_ms: 0.8768
+  type: 'test'
+  ...
+# Subtest: DS-25 外部写入优先于失效草稿诊断，外部内容恰好等于草稿则自动收敛
+ok 163 - DS-25 外部写入优先于失效草稿诊断，外部内容恰好等于草稿则自动收敛
+  ---
+  duration_ms: 0.3073
+  type: 'test'
+  ...
+# Subtest: DS-41 删除子树只清理其后代作为触发源或落点的交互，不误删同名异页元素
+ok 164 - DS-41 删除子树只清理其后代作为触发源或落点的交互，不误删同名异页元素
+  ---
+  duration_ms: 0.6242
+  type: 'test'
+  ...
+# Subtest: DS-41 批量删画布一并清理跨板流程入口、连线及批注目标，不删独立流程
+ok 165 - DS-41 批量删画布一并清理跨板流程入口、连线及批注目标，不删独立流程
+  ---
+  duration_ms: 0.2236
+  type: 'test'
+  ...
+# Subtest: DS-41 同页多个延时交互按定时器标识分派，过期标识无副作用
+ok 166 - DS-41 同页多个延时交互按定时器标识分派，过期标识无副作用
+  ---
+  duration_ms: 6.8544
+  type: 'test'
+  ...
+# Subtest: DS-41 按键过滤先于最近元素匹配；不匹配的子项不吞掉画布快捷键
+ok 167 - DS-41 按键过滤先于最近元素匹配；不匹配的子项不吞掉画布快捷键
+  ---
+  duration_ms: 1.3375
+  type: 'test'
+  ...
+# Subtest: DS-42 同一输入先绑定再计算数据，排在前面的视觉动作也读取本次新值
+ok 168 - DS-42 同一输入先绑定再计算数据，排在前面的视觉动作也读取本次新值
+  ---
+  duration_ms: 1.5613
+  type: 'test'
+  ...
+# Subtest: DS-42 模拟数据触及数组上限时保留第 1000 项，拒绝再追加和外部对象串改
+ok 169 - DS-42 模拟数据触及数组上限时保留第 1000 项，拒绝再追加和外部对象串改
+  ---
+  duration_ms: 1.2565
+  type: 'test'
+  ...
+# Subtest: DS-42 页面初值和状态受保护，允许更新当前页的嵌套字段但不回写种子
+ok 170 - DS-42 页面初值和状态受保护，允许更新当前页的嵌套字段但不回写种子
+  ---
+  duration_ms: 1.0899
+  type: 'test'
+  ...
+# Subtest: DS-43 从浮层跳转后返回底页而非已关闭的浮层，并恢复底页状态
+ok 171 - DS-43 从浮层跳转后返回底页而非已关闭的浮层，并恢复底页状态
+  ---
+  duration_ms: 1.1343
+  type: 'test'
+  ...
+# Subtest: DS-43 导航历史仅保留最近 256 次，原地跳转不挤掉有效返回项
+ok 172 - DS-43 导航历史仅保留最近 256 次，原地跳转不挤掉有效返回项
+  ---
+  duration_ms: 0.9433
+  type: 'test'
+  ...
+# Subtest: DS-43 智能动画跳过亚像素噪声，恰好半像素的移动仍应用变换
+ok 173 - DS-43 智能动画跳过亚像素噪声，恰好半像素的移动仍应用变换
+  ---
+  duration_ms: 1.2286
+  type: 'test'
+  ...
+# Subtest: DS-22-U1 祖先路径、去重、父子归一化和源顺序
+ok 174 - DS-22-U1 祖先路径、去重、父子归一化和源顺序
+  ---
+  duration_ms: 1.1555
+  type: 'test'
+  ...
+# Subtest: DS-22-U2 祖先锁定、隐藏恢复原 display 值
+ok 175 - DS-22-U2 祖先锁定、隐藏恢复原 display 值
+  ---
+  duration_ms: 6.4303
+  type: 'test'
+  ...
+# Subtest: DS-22-U3 编组与解组保留内容、标识和空白，拒绝跨父级
+ok 176 - DS-22-U3 编组与解组保留内容、标识和空白，拒绝跨父级
+  ---
+  duration_ms: 1.7323
+  type: 'test'
+  ...
+# Subtest: DS-23-U1 上下重排和跨容器移入，防止循环
+ok 177 - DS-23-U1 上下重排和跨容器移入，防止循环
+  ---
+  duration_ms: 0.87
+  type: 'test'
+  ...
+# Subtest: DS-23-U2 布局切换清除互斥值、网格跨度和等比分配写回
+ok 178 - DS-23-U2 布局切换清除互斥值、网格跨度和等比分配写回
+  ---
+  duration_ms: 5.5791
+  type: 'test'
+  ...
+# Subtest: DS-24-U1 表达式、精度、负值、单位和混合值
+ok 179 - DS-24-U1 表达式、精度、负值、单位和混合值
+  ---
+  duration_ms: 0.9116
+  type: 'test'
+  ...
+# Subtest: DS-24-U2 颜色与 alpha 转换，渐变节点有序及非法输入
+ok 180 - DS-24-U2 颜色与 alpha 转换，渐变节点有序及非法输入
+  ---
+  duration_ms: 1.2855
+  type: 'test'
+  ...
+# Subtest: DS-24-U3 多重阴影颜色嵌套和内阴影
+ok 181 - DS-24-U3 多重阴影颜色嵌套和内阴影
+  ---
+  duration_ms: 0.4294
+  type: 'test'
+  ...
+# Subtest: DS-24-U4 局部覆盖、共享作用域和变量解析
+ok 182 - DS-24-U4 局部覆盖、共享作用域和变量解析
+  ---
+  duration_ms: 2.7963
+  type: 'test'
+  ...
+# Subtest: DS-25-U1 UTF-16 区间最深命中、半开边界和最小文本补丁
+ok 183 - DS-25-U1 UTF-16 区间最深命中、半开边界和最小文本补丁
+  ---
+  duration_ms: 0.4685
+  type: 'test'
+  ...
+# Subtest: DS-25-U2 非法草稿、修正、恢复及外部版本冲突
+ok 184 - DS-25-U2 非法草稿、修正、恢复及外部版本冲突
+  ---
+  duration_ms: 0.3095
+  type: 'test'
+  ...
+# Subtest: DS-45 目录递归依赖、CSS 相对路径与往返页面交互，不改原数据
+ok 185 - DS-45 目录递归依赖、CSS 相对路径与往返页面交互，不改原数据
+  ---
+  duration_ms: 25.4027
+  type: 'test'
+  ...
+# Subtest: DS-45 路径越界、重名、体积、CRC、CSS 循环和主动 SVG 拒绝
+ok 186 - DS-45 路径越界、重名、体积、CRC、CSS 循环和主动 SVG 拒绝
+  ---
+  duration_ms: 8.8797
+  type: 'test'
+  ...
+# Subtest: DS-45 Figma、Sketch、Penpot 保留真实尺寸和转义文本，明确报告损耗
+ok 187 - DS-45 Figma、Sketch、Penpot 保留真实尺寸和转义文本，明确报告损耗
+  ---
+  duration_ms: 6.3855
+  type: 'test'
+  ...
+# Subtest: DS-46 倍率、长页完整切片、文件名冲突、被动矢量和字体授权
+ok 188 - DS-46 倍率、长页完整切片、文件名冲突、被动矢量和字体授权
+  ---
+  duration_ms: 3.7596
+  type: 'test'
+  ...
+# Subtest: DS-47 工程 ZIP 与磁盘包双向互通，保留真实源、素材、关联和校验
+ok 189 - DS-47 工程 ZIP 与磁盘包双向互通，保留真实源、素材、关联和校验
+  ---
+  duration_ms: 31.1437
+  type: 'test'
+  ...
+# Subtest: DS-47 静态目录重新导入导航、查看器隔离与注入安全
+ok 190 - DS-47 静态目录重新导入导航、查看器隔离与注入安全
+  ---
+  duration_ms: 12.0137
+  type: 'test'
+  ...
+# Subtest: DS-48 引用固定版本；令牌到组件到实例传递影响，仅交付相关文件和删除清单
+ok 191 - DS-48 引用固定版本；令牌到组件到实例传递影响，仅交付相关文件和删除清单
+  ---
+  duration_ms: 11.4666
+  type: 'test'
+  ...
+# Subtest: DS-07/08 an undo echoed with the preceding external label must not consume another undo slot
+ok 192 - DS-07/08 an undo echoed with the preceding external label must not consume another undo slot
+  ---
+  duration_ms: 9.2816
+  type: 'test'
+  ...
+# Subtest: DS-08 duplicate watcher snapshots do not reset redo or inflate history
+ok 193 - DS-08 duplicate watcher snapshots do not reset redo or inflate history
+  ---
+  duration_ms: 0.8812
+  type: 'test'
+  ...
+# Subtest: DS-08 equal revision and timestamp still allow a genuine external HTML edit
+ok 194 - DS-08 equal revision and timestamp still allow a genuine external HTML edit
+  ---
+  duration_ms: 0.6453
+  type: 'test'
+  ...
+# Subtest: DS-08 an older non-watcher notification cannot be replayed by its label
+ok 195 - DS-08 an older non-watcher notification cannot be replayed by its label
+  ---
+  duration_ms: 0.6198
+  type: 'test'
+  ...
+# Subtest: DS-08/44 identical save replies preserve a running preview and edits made in flight
+ok 196 - DS-08/44 identical save replies preserve a running preview and edits made in flight
+  ---
+  duration_ms: 4.061
+  type: 'test'
+  ...
+# Subtest: DS-17 片段：不存在的祖先有限返回，多根节点层叠和继承一致
+ok 197 - DS-17 片段：不存在的祖先有限返回，多根节点层叠和继承一致
+  ---
+  duration_ms: 294.1484
+  type: 'test'
+  ...
+# Subtest: DS-17 仅 body：不存在的祖先有限返回，多根节点层叠和继承一致
+ok 198 - DS-17 仅 body：不存在的祖先有限返回，多根节点层叠和继承一致
+  ---
+  duration_ms: 260.9184
+  type: 'test'
+  ...
+# Subtest: DS-17 仅 html：不存在的祖先有限返回，多根节点层叠和继承一致
+ok 199 - DS-17 仅 html：不存在的祖先有限返回，多根节点层叠和继承一致
+  ---
+  duration_ms: 372.3193
+  type: 'test'
+  ...
+# Subtest: DS-17 完整文档：不存在的祖先有限返回，多根节点层叠和继承一致
+ok 200 - DS-17 完整文档：不存在的祖先有限返回，多根节点层叠和继承一致
+  ---
+  duration_ms: 287.7701
+  type: 'test'
+  ...
+# Subtest: DS-09 单画布恢复保留无关编辑，恢复可撤销，检查后新写入拒绝覆盖
+ok 201 - DS-09 单画布恢复保留无关编辑，恢复可撤销，检查后新写入拒绝覆盖
+  ---
+  duration_ms: 9.5348
+  type: 'test'
+  ...
+# Subtest: DS-09 关联同步冲突阻断，独立方案分配新身份且不写原稿
+ok 202 - DS-09 关联同步冲突阻断，独立方案分配新身份且不写原稿
+  ---
+  duration_ms: 2.733
+  type: 'test'
+  ...
+# Subtest: DS-09 画板、变量、工程范围互不混淆，阻止锁定和悬空连线
+ok 203 - DS-09 画板、变量、工程范围互不混淆，阻止锁定和悬空连线
+  ---
+  duration_ms: 6.4726
+  type: 'test'
+  ...
+# Subtest: DS-48 组件恢复更新引用实例，不更改交付快照
+ok 204 - DS-48 组件恢复更新引用实例，不更改交付快照
+  ---
+  duration_ms: 7.3546
+  type: 'test'
+  ...
+# Subtest: DS-10 DS-48 30 天边界、素材复用、命名及交付保护
+ok 205 - DS-10 DS-48 30 天边界、素材复用、命名及交付保护
+  ---
+  duration_ms: 1.0199
+  type: 'test'
+  ...
+# Subtest: DS-20 名称验证与首张空白画布
+ok 206 - DS-20 名称验证与首张空白画布
+  ---
+  duration_ms: 1.8138
+  type: 'test'
+  ...
+# Subtest: DS-20 DS-10 复制项目独立且保留内部引用、避开重名
+ok 207 - DS-20 DS-10 复制项目独立且保留内部引用、避开重名
+  ---
+  duration_ms: 0.4755
+  type: 'test'
+  ...
+# Subtest: DS-20 DS-10 搜索、最近打开、排序和收藏排除归档，不改源列表
+ok 208 - DS-20 DS-10 搜索、最近打开、排序和收藏排除归档，不改源列表
+  ---
+  duration_ms: 10.3228
+  type: 'test'
+  ...
+# Subtest: DS-21 视图记忆对损坏的偏好安全降级
+ok 209 - DS-21 视图记忆对损坏的偏好安全降级
+  ---
+  duration_ms: 0.3605
+  type: 'test'
+  ...
+# Subtest: 编辑内置 Bootstrap 实例（参数/变体/禁用与恢复）保留外层 div 与内部 input/select 的运行时语义和原 ID
+ok 210 - 编辑内置 Bootstrap 实例（参数/变体/禁用与恢复）保留外层 div 与内部 input/select 的运行时语义和原 ID
+  ---
+  duration_ms: 120.668
+  type: 'test'
+  ...
+# Subtest: 主组件明确声明的 data-ds-* 新语义优先于原实例附加语义（editInstance 与 saveMain）
+ok 211 - 主组件明确声明的 data-ds-* 新语义优先于原实例附加语义（editInstance 与 saveMain）
+  ---
+  duration_ms: 49.0496
+  type: 'test'
+  ...
+# Subtest: saveMain 更新主组件结构时保留页面附加在 Bootstrap 后代 input 的绑定与原 ID
+ok 212 - saveMain 更新主组件结构时保留页面附加在 Bootstrap 后代 input 的绑定与原 ID
+  ---
+  duration_ms: 24.6334
+  type: 'test'
+  ...
+# Subtest: 继承仅限 data-ds-bind/data-ds-if/data-ds-name，不复制任意属性、事件或样式
+ok 213 - 继承仅限 data-ds-bind/data-ds-if/data-ds-name，不复制任意属性、事件或样式
+  ---
+  duration_ms: 14.2544
+  type: 'test'
+  ...
+# Subtest: 嵌套实例按同位置同 tag 继承后代绑定，并在 editInstance 与 saveMain 后保持
+ok 214 - 嵌套实例按同位置同 tag 继承后代绑定，并在 editInstance 与 saveMain 后保持
+  ---
+  duration_ms: 40.5717
+  type: 'test'
+  ...
+# Subtest: 全局组件库实例与 linkedTo 画布继续按原约定更新并保留运行时语义
+ok 215 - 全局组件库实例与 linkedTo 画布继续按原约定更新并保留运行时语义
+  ---
+  duration_ms: 23.3705
+  type: 'test'
+  ...
+# Subtest: 首页 lp-start 是真实 kit-shadcn-button 按钮：直接可点、文字「预约演示」、不依赖脚本
+ok 216 - 首页 lp-start 是真实 kit-shadcn-button 按钮：直接可点、文字「预约演示」、不依赖脚本
+  ---
+  duration_ms: 63.5341
+  type: 'test'
+  ...
+# Subtest: 三个内置库真正落在四张业务页：每库≥2 种控件、每库覆盖≥3 张业务页，且在页面上的位置精确
+ok 217 - 三个内置库真正落在四张业务页：每库≥2 种控件、每库覆盖≥3 张业务页，且在页面上的位置精确
+  ---
+  duration_ms: 230.1637
+  type: 'test'
+  ...
+# Subtest: Bootstrap 外层 div：节点 ID 在容器、点击冒泡命中、官方类名与品牌变量桥接正确
+ok 218 - Bootstrap 外层 div：节点 ID 在容器、点击冒泡命中、官方类名与品牌变量桥接正确
+  ---
+  duration_ms: 39.1807
+  type: 'test'
+  ...
+# Subtest: 预约表单：data-ds-bind 全部落在真实控件上，原有选项、错误条与键值不被破坏
+ok 219 - 预约表单：data-ds-bind 全部落在真实控件上，原有选项、错误条与键值不被破坏
+  ---
+  duration_ms: 83.0425
+  type: 'test'
+  ...
+# Subtest: 原型连线全部保留；新增真实教学入口 lp-learn → lp-kit-a（连线驱动，非装饰链接）
+ok 220 - 原型连线全部保留；新增真实教学入口 lp-learn → lp-kit-a（连线驱动，非装饰链接）
+  ---
+  duration_ms: 290.9581
+  type: 'test'
+  ...
+# Subtest: 引擎全流程：新控件保持原有预约校验、状态切换、返回修改与回执读取
+ok 221 - 引擎全流程：新控件保持原有预约校验、状态切换、返回修改与回执读取
+  ---
+  duration_ms: 15.9119
+  type: 'test'
+  ...
+# Subtest: linkedTo 原串、手机端、既有项目组件与规范板保持可用
+ok 222 - linkedTo 原串、手机端、既有项目组件与规范板保持可用
+  ---
+  duration_ms: 59.8039
+  type: 'test'
+  ...
+# Subtest: 设计契约补记业务使用方式；工程合法、确定性、幂等且完全离线
+ok 223 - 设计契约补记业务使用方式；工程合法、确定性、幂等且完全离线
+  ---
+  duration_ms: 139.1841
+  type: 'test'
+  ...
+# Subtest: 追加独立画板「组件实战 · 官网」：两张 1440×900 可编辑画布、流程 lp-flow-kits 与幂等
+ok 224 - 追加独立画板「组件实战 · 官网」：两张 1440×900 可编辑画布、流程 lp-flow-kits 与幂等
+  ---
+  duration_ms: 76.2879
+  type: 'test'
+  ...
+# Subtest: 子对象 ID 前缀唯一、画板分区与标注完整、颜色不越界
+ok 225 - 子对象 ID 前缀唯一、画板分区与标注完整、颜色不越界
+  ---
+  duration_ms: 59.5891
+  type: 'test'
+  ...
+# Subtest: 固定交互：lp-kit-next（真实 kit-shadcn-button）、lp-kit-prev、lp-kit-try、lp-learn
+ok 226 - 固定交互：lp-kit-next（真实 kit-shadcn-button）、lp-kit-prev、lp-kit-try、lp-learn
+  ---
+  duration_ms: 65.8668
+  type: 'test'
+  ...
+# Subtest: A 页同屏演示 shadcn/ui 设计适配与 Bootstrap 官方 CSS 的真实实例
+ok 227 - A 页同屏演示 shadcn/ui 设计适配与 Bootstrap 官方 CSS 的真实实例
+  ---
+  duration_ms: 68.6004
+  type: 'test'
+  ...
+# Subtest: B 页把输入控件换为真实 kit 实例，同时保留 lead.* 双向绑定
+ok 228 - B 页把输入控件换为真实 kit 实例，同时保留 lead.* 双向绑定
+  ---
+  duration_ms: 71.8369
+  type: 'test'
+  ...
+# Subtest: B 页隐藏状态与初始 lead.* 对齐，选项与预览分支各有且只有一个可见
+ok 229 - B 页隐藏状态与初始 lead.* 对齐，选项与预览分支各有且只有一个可见
+  ---
+  duration_ms: 31.9979
+  type: 'test'
+  ...
+# Subtest: 引擎走查：业务首页 lp-learn → A → B → 选项与 kit 控件输入 → 真实预约提交
+ok 230 - 引擎走查：业务首页 lp-learn → A → B → 选项与 kit 控件输入 → 真实预约提交
+  ---
+  duration_ms: 64.6868
+  type: 'test'
+  ...
+# Subtest: lp-kit-sample 一次填入整份示例资料，并原样带进真实预约
+ok 231 - lp-kit-sample 一次填入整份示例资料，并原样带进真实预约
+  ---
+  duration_ms: 50.2675
+  type: 'test'
+  ...
+# Subtest: 返回路径 lp-kit-prev 回到 A，多次往返仍可重新进入 B
+ok 232 - 返回路径 lp-kit-prev 回到 A，多次往返仍可重新进入 B
+  ---
+  duration_ms: 40.0085
+  type: 'test'
+  ...
+# Subtest: registerKits 注入官方样式与项目定义：仅注册用到的 kit，画布可直接编辑
+ok 233 - registerKits 注入官方样式与项目定义：仅注册用到的 kit，画布可直接编辑
+  ---
+  duration_ms: 23.6848
+  type: 'test'
+  ...
+# Subtest: 安全与可访问标记：无脚本、无外链、无未解析占位，var 均有令牌或回退
+ok 234 - 安全与可访问标记：无脚本、无外链、无未解析占位，var 均有令牌或回退
+  ---
+  duration_ms: 83.5963
+  type: 'test'
+  ...
+# Subtest: 与业务页内置组件接入兼容：useLandingKits → addLandingGuide → registerKits 只保留一条 lp-learn 导航
+ok 235 - 与业务页内置组件接入兼容：useLandingKits → addLandingGuide → registerKits 只保留一条 lp-learn 导航
+  ---
+  duration_ms: 51.5796
+  type: 'test'
+  ...
+# Subtest: rejects missing, copyleft and unreviewed grants, including ambiguous alternatives
+ok 236 - rejects missing, copyleft and unreviewed grants, including ambiguous alternatives
+  ---
+  duration_ms: 639.2958
+  type: 'test'
+  ...
+# Subtest: offline NOTICE and inventory are deterministic, complete and linked to real files
+ok 237 - offline NOTICE and inventory are deterministic, complete and linked to real files
+  ---
+  duration_ms: 134.0254
+  type: 'test'
+  ...
+# Subtest: MG-01 第三画板独立追加，原两张画板、链接、流程与数据原样保留
+ok 238 - MG-01 第三画板独立追加，原两张画板、链接、流程与数据原样保留
+  ---
+  duration_ms: 2.1282
+  type: 'test'
+  ...
+# Subtest: MG-02 两个页面 HTML 合法：无脚本、无外链、无占位、无重复 ID、安全区完整
+ok 239 - MG-02 两个页面 HTML 合法：无脚本、无外链、无占位、无重复 ID、安全区完整
+  ---
+  duration_ms: 20.2895
+  type: 'test'
+  ...
+# Subtest: MG-03 必需链接与真实实例根元素一致（mb-kit-next / mb-kit-prev / mb-kit-try）
+ok 240 - MG-03 必需链接与真实实例根元素一致（mb-kit-next / mb-kit-prev / mb-kit-try）
+  ---
+  duration_ms: 100.6701
+  type: 'test'
+  ...
+# Subtest: MG-04 A/B 至少各 2 个真库实例；Vant、自研 iOS、Ionic 定义已注册且与内置目录一致
+ok 241 - MG-04 A/B 至少各 2 个真库实例；Vant、自研 iOS、Ionic 定义已注册且与内置目录一致
+  ---
+  duration_ms: 2.7985
+  type: 'test'
+  ...
+# Subtest: MG-05 B 页真实控件双向绑定：checkbox / select 本体带 data-ds-bind，反馈节点与初始数据一致
+ok 242 - MG-05 B 页真实控件双向绑定：checkbox / select 本体带 data-ds-bind，反馈节点与初始数据一致
+  ---
+  duration_ms: 6.0351
+  type: 'test'
+  ...
+# Subtest: MG-06 原型引擎实测：A→B、勾选/选择写回数据并驱动反馈、B→A 保留并回填、B→发现
+ok 243 - MG-06 原型引擎实测：A→B、勾选/选择写回数据并驱动反馈、B→A 保留并回填、B→发现
+  ---
+  duration_ms: 1.072
+  type: 'test'
+  ...
+# Subtest: MG-07 未注册前的纯追加也能通过校验；注册后才补齐主组件与禁用库名不覆盖原有内容
+ok 244 - MG-07 未注册前的纯追加也能通过校验；注册后才补齐主组件与禁用库名不覆盖原有内容
+  ---
+  duration_ms: 2.6622
+  type: 'test'
+  ...
+# Subtest: DS-01: stable plugin identity, entry points and least-privilege grants
+ok 245 - DS-01: stable plugin identity, entry points and least-privilege grants
+  ---
+  duration_ms: 1.1892
+  type: 'test'
+  ...
+# Subtest: DS-54: expert prompts and offline skills resolve from the plugin root
+ok 246 - DS-54: expert prompts and offline skills resolve from the plugin root
+  ---
+  duration_ms: 0.9785
+  type: 'test'
+  ...
+# Subtest: DS-01/54: built runtime matches source manifest and resolves offline assets
+ok 247 - DS-01/54: built runtime matches source manifest and resolves offline assets
+  ---
+  duration_ms: 14.2548
+  type: 'test'
+  ...
+# Subtest: PDF preserves page order, physical size, RGB scanlines and binary byte offsets
+ok 248 - PDF preserves page order, physical size, RGB scanlines and binary byte offsets
+  ---
+  duration_ms: 5.5689
+  type: 'test'
+  ...
+# Subtest: PDF rejects empty documents, invalid scale and malformed snapshots
+ok 249 - PDF rejects empty documents, invalid scale and malformed snapshots
+  ---
+  duration_ms: 0.6002
+  type: 'test'
+  ...
+# Subtest: DS-44 增量轮询不重置导航和运行数据；同版本新指令切换入口并隔离旧运行
+ok 250 - DS-44 增量轮询不重置导航和运行数据；同版本新指令切换入口并隔离旧运行
+  ---
+  duration_ms: 12.8442
+  type: 'test'
+  ...
+# Subtest: DS-44 在途更新也受暂停约束；恢复只应用最新版本且不重新指定入口
+ok 251 - DS-44 在途更新也受暂停约束；恢复只应用最新版本且不重新指定入口
+  ---
+  duration_ms: 1.4101
+  type: 'test'
+  ...
+# Subtest: DS-02/44 不跨工程复用快照；过期指令和同序号其他工程不能替换正在播放的工程
+ok 252 - DS-02/44 不跨工程复用快照；过期指令和同序号其他工程不能替换正在播放的工程
+  ---
+  duration_ms: 1.3081
+  type: 'test'
+  ...
+# Subtest: DS-02/44 请求失败可重试；不并发轮询，关闭后丢弃迟到响应并释放快照
+ok 253 - DS-02/44 请求失败可重试；不并发轮询，关闭后丢弃迟到响应并释放快照
+  ---
+  duration_ms: 0.8442
+  type: 'test'
+  ...
+# Subtest: DS-03 新建工程只能创建获准的末级目录，不能补建不存在的父级
+ok 254 - DS-03 新建工程只能创建获准的末级目录，不能补建不存在的父级
+  ---
+  duration_ms: 10.915
+  type: 'test'
+  ...
+# Subtest: DS-03 复用同一路径 64 次，旧授权不得读取新目录的同名文件
+ok 255 - DS-03 复用同一路径 64 次，旧授权不得读取新目录的同名文件
+  ---
+  duration_ms: 153.9034
+  type: 'test'
+  ...
+# Subtest: DS-03 同路径换目录后既有 Root 不能读取新文件或建立写入子目录
+ok 256 - DS-03 同路径换目录后既有 Root 不能读取新文件或建立写入子目录
+  ---
+  duration_ms: 5.0178
+  type: 'test'
+  ...
+# Subtest: DS-06 JSON 的 UTF-8 BOM 可读取，源码中的 BOM 和 CRLF 则必须逐字保留
+ok 257 - DS-06 JSON 的 UTF-8 BOM 可读取，源码中的 BOM 和 CRLF 则必须逐字保留
+  ---
+  duration_ms: 139.9329
+  type: 'test'
+  ...
+# Subtest: DS-06 无填充 base64 素材按完整 URL 匹配，不截断前缀相同的未声明值
+ok 258 - DS-06 无填充 base64 素材按完整 URL 匹配，不截断前缀相同的未声明值
+  ---
+  duration_ms: 99.2683
+  type: 'test'
+  ...
+# Subtest: DS-06 损坏的 base64 不得按宽松解码规则发布一部分字节
+ok 259 - DS-06 损坏的 base64 不得按宽松解码规则发布一部分字节
+  ---
+  duration_ms: 97.3037
+  type: 'test'
+  ...
+# Subtest: DS-06 画板内的组件源不能借用另一合法页面的受管路径
+ok 260 - DS-06 画板内的组件源不能借用另一合法页面的受管路径
+  ---
+  duration_ms: 144.1899
+  type: 'test'
+  ...
+# Subtest: DS-08 删除画布及素材只移除旧清单管理的文件，同目录用户附件保留
+ok 261 - DS-08 删除画布及素材只移除旧清单管理的文件，同目录用户附件保留
+  ---
+  duration_ms: 134.0423
+  type: 'test'
+  ...
+# Subtest: DS-08 新增资源与目录中未知文件同名时整次提交中止，不先改其他源文件
+ok 262 - DS-08 新增资源与目录中未知文件同名时整次提交中止，不先改其他源文件
+  ---
+  duration_ms: 93.8722
+  type: 'test'
+  ...
+# Subtest: DS-08 跨画板多级关联源丢失只报一次；即使基线正确也不准用占位页修复
+ok 263 - DS-08 跨画板多级关联源丢失只报一次；即使基线正确也不准用占位页修复
+  ---
+  duration_ms: 114.6909
+  type: 'test'
+  ...
+# Subtest: DS-08 连续保存返回的指纹可直接用于下一次编辑，关闭再开仍与最终版本一致
+ok 264 - DS-08 连续保存返回的指纹可直接用于下一次编辑，关闭再开仍与最终版本一致
+  ---
+  duration_ms: 232.0796
+  type: 'test'
+  ...
+# Subtest: DS-08 活跃进程持锁时读写都不能抢锁；所有者释放后才可继续
+ok 265 - DS-08 活跃进程持锁时读写都不能抢锁；所有者释放后才可继续
+  ---
+  duration_ms: 105.6341
+  type: 'test'
+  ...
+# Subtest: DS-08 预提交之外的依赖已变更时恢复整体拒绝，不提前发布首条记录
+ok 266 - DS-08 预提交之外的依赖已变更时恢复整体拒绝，不提前发布首条记录
+  ---
+  duration_ms: 177.4126
+  type: 'test'
+  ...
+# Subtest: DS-08 名称符合格式但没有被目标清单引用的恢复文件也不能写入
+ok 267 - DS-08 名称符合格式但没有被目标清单引用的恢复文件也不能写入
+  ---
+  duration_ms: 154.9219
+  type: 'test'
+  ...
+# Subtest: DS-08 恢复记录中的大小写别名不能两次写同一文件
+ok 268 - DS-08 恢复记录中的大小写别名不能两次写同一文件
+  ---
+  duration_ms: 146.7294
+  type: 'test'
+  ...
+# Subtest: DS-09 全工程恢复生成新草稿，完整回退多类数据而不改变当前工程和历史原件
+ok 269 - DS-09 全工程恢复生成新草稿，完整回退多类数据而不改变当前工程和历史原件
+  ---
+  duration_ms: 82.3225
+  type: 'test'
+  ...
+# Subtest: DS-09 即使两个项目包含同 ID 画布和同名快照也不能跨项目恢复
+ok 270 - DS-09 即使两个项目包含同 ID 画布和同名快照也不能跨项目恢复
+  ---
+  duration_ms: 65.7692
+  type: 'test'
+  ...
+# Subtest: DS-09 当前工程已有依赖该源的关联画布时不得孤立回退源画布
+ok 271 - DS-09 当前工程已有依赖该源的关联画布时不得孤立回退源画布
+  ---
+  duration_ms: 43.8701
+  type: 'test'
+  ...
+# Subtest: DS-09 快照画布所属分区已删除时拒绝恢复，不生成悬空分区引用
+ok 272 - DS-09 快照画布所属分区已删除时拒绝恢复，不生成悬空分区引用
+  ---
+  duration_ms: 50.8376
+  type: 'test'
+  ...
+# Subtest: DS-09 历史目录不能反向用作新工程根，已有快照仍可正常读取
+ok 273 - DS-09 历史目录不能反向用作新工程根，已有快照仍可正常读取
+  ---
+  duration_ms: 341.3873
+  type: 'test'
+  ...
+# Subtest: DS-09 快照更名去首尾空白，超长更名失败不能覆盖上一个合法名称
+ok 274 - DS-09 快照更名去首尾空白，超长更名失败不能覆盖上一个合法名称
+  ---
+  duration_ms: 79.2313
+  type: 'test'
+  ...
+# Subtest: DS-09 引用对象均正确但目录版本号与工程不一致时拒绝快照
+ok 275 - DS-09 引用对象均正确但目录版本号与工程不一致时拒绝快照
+  ---
+  duration_ms: 49.0063
+  type: 'test'
+  ...
+# Subtest: DS-10 清理的预检有一个对象损坏也不得发布目录或删除其他候选
+ok 276 - DS-10 清理的预检有一个对象损坏也不得发布目录或删除其他候选
+  ---
+  duration_ms: 52.2514
+  type: 'test'
+  ...
+# Subtest: DS-10 跨项目共享对象只计一次，清理仅释放独占字节且不碰目录外来对象
+ok 277 - DS-10 跨项目共享对象只计一次，清理仅释放独占字节且不碰目录外来对象
+  ---
+  duration_ms: 84.9414
+  type: 'test'
+  ...
+# Subtest: DS-06 开放目录跨目录复制、同名独立、关联共享、可读源码与二进制相对引用
+ok 278 - DS-06 开放目录跨目录复制、同名独立、关联共享、可读源码与二进制相对引用
+  ---
+  duration_ms: 201.8479
+  type: 'test'
+  ...
+# Subtest: DS-06 DS-08 旧版只在保存时迁移，拒绝未来版本、坏索引和路径伪造
+ok 279 - DS-06 DS-08 旧版只在保存时迁移，拒绝未来版本、坏索引和路径伪造
+  ---
+  duration_ms: 182.8804
+  type: 'test'
+  ...
+# Subtest: DS-03 DS-06 拒绝相对根、保留名、大小写冲突、目录链接、硬链接与越界 id
+ok 280 - DS-03 DS-06 拒绝相对根、保留名、大小写冲突、目录链接、硬链接与越界 id
+  ---
+  duration_ms: 175.0343
+  type: 'test'
+  ...
+# Subtest: DS-08 新建不覆盖，跳版本、并发写、同版本外改和独立编辑器基线保护
+ok 281 - DS-08 新建不覆盖，跳版本、并发写、同版本外改和独立编辑器基线保护
+  ---
+  duration_ms: 246.073
+  type: 'test'
+  ...
+# Subtest: DS-06 DS-08 隔离缺失页和坏 UTF-8，缺失素材不丢其他页、禁止占位覆盖
+ok 282 - DS-06 DS-08 隔离缺失页和坏 UTF-8，缺失素材不丢其他页、禁止占位覆盖
+  ---
+  duration_ms: 197.2826
+  type: 'test'
+  ...
+# Subtest: DS-03 DS-08 两个目录自写静默、外部增删改通知、监听可释放
+ok 283 - DS-03 DS-08 两个目录自写静默、外部增删改通知、监听可释放
+  ---
+  duration_ms: 1170.6454
+  type: 'test'
+  ...
+# Subtest: DS-08 子进程写入中途退出，重启恢复、重复重放幂等，外改与坏日志不覆盖
+ok 284 - DS-08 子进程写入中途退出，重启恢复、重复重放幂等，外改与坏日志不覆盖
+  ---
+  duration_ms: 402.2282
+  type: 'test'
+  ...
+# Subtest: DS-09 DS-10 历史与工程分离、命名与交付保护、30 天清理和按页恢复依赖校验
+ok 285 - DS-09 DS-10 历史与工程分离、命名与交付保护、30 天清理和按页恢复依赖校验
+  ---
+  duration_ms: 315.7391
+  type: 'test'
+  ...
+# Subtest: DS-41 元素跨板跳转和返回；忽略断链、错误事件、普通箭头与孤立来源
+ok 286 - DS-41 元素跨板跳转和返回；忽略断链、错误事件、普通箭头与孤立来源
+  ---
+  duration_ms: 9.7781
+  type: 'test'
+  ...
+# Subtest: DS-42 购物流程组合数据和条件，页面作用域、状态、输入及重启隔离
+ok 287 - DS-42 购物流程组合数据和条件，页面作用域、状态、输入及重启隔离
+  ---
+  duration_ms: 5.4469
+  type: 'test'
+  ...
+# Subtest: DS-42 条件不是脚本，拒绝原型链写入和非法算术
+ok 288 - DS-42 条件不是脚本，拒绝原型链写入和非法算术
+  ---
+  duration_ms: 1.0076
+  type: 'test'
+  ...
+# Subtest: DS-43 选最近触发源、单一视觉动作、重复浮层防护和逐层关闭
+ok 289 - DS-43 选最近触发源、单一视觉动作、重复浮层防护和逐层关闭
+  ---
+  duration_ms: 0.8533
+  type: 'test'
+  ...
+# Subtest: DS-43 智能匹配计算平移缩放，缺失、零面积或相同几何回退淡入
+ok 290 - DS-43 智能匹配计算平移缩放，缺失、零面积或相同几何回退淡入
+  ---
+  duration_ms: 0.7583
+  type: 'test'
+  ...
+# Subtest: DS-43 默认文档禁执行用户 JS，授权副本仍阻止外链和危险导航；离线 JSON 不逃逸
+ok 291 - DS-43 默认文档禁执行用户 JS，授权副本仍阻止外链和危险导航；离线 JSON 不逃逸
+  ---
+  duration_ms: 6.6326
+  type: 'test'
+  ...
+# Subtest: DS-44 设备方向、安全区、画布回退、流程与空工程
+ok 292 - DS-44 设备方向、安全区、画布回退、流程与空工程
+  ---
+  duration_ms: 1.0839
+  type: 'test'
+  ...
+# Subtest: DS-04/29/52 @ 精确名称优先于父节点合并文本；只授予目标读取权限，禁止跨会话重用
+ok 293 - DS-04/29/52 @ 精确名称优先于父节点合并文本；只授予目标读取权限，禁止跨会话重用
+  ---
+  duration_ms: 8.2153
+  type: 'test'
+  ...
+# Subtest: 本地扫描隔离损坏、标识错配和目录链接；忘记不删源，重启不重载
+ok 294 - 本地扫描隔离损坏、标识错配和目录链接；忘记不删源，重启不重载
+  ---
+  duration_ms: 268.6623
+  type: 'test'
+  ...
+# Subtest: 仅授权目录，拒绝路径、同名覆盖和重复 id；多个目录独立撤权
+ok 295 - 仅授权目录，拒绝路径、同名覆盖和重复 id；多个目录独立撤权
+  ---
+  duration_ms: 345.4226
+  type: 'test'
+  ...
+# Subtest: 手动跳版、AI 相邻版本和并发 CAS；自写不回响，外改合并或冲突
+ok 296 - 手动跳版、AI 相邻版本和并发 CAS；自写不回响，外改合并或冲突
+  ---
+  duration_ms: 680.1569
+  type: 'test'
+  ...
+# Subtest: 损坏页只读告警，快照按 30 天保留交付与命名版本
+ok 297 - 损坏页只读告警，快照按 30 天保留交付与命名版本
+  ---
+  duration_ms: 349.651
+  type: 'test'
+  ...
+# Subtest: 模板大小按 UTF-8 字节计算，恰好 4 MiB 可导入，多一个字节拒绝
+ok 298 - 模板大小按 UTF-8 字节计算，恰好 4 MiB 可导入，多一个字节拒绝
+  ---
+  duration_ms: 20.6475
+  type: 'test'
+  ...
+# Subtest: 模板元数据允许 200 字符，拒绝超长来源
+ok 299 - 模板元数据允许 200 字符，拒绝超长来源
+  ---
+  duration_ms: 2.7558
+  type: 'test'
+  ...
+# Subtest: 发行号需为正安全整数，不能截断小数或不精确整数
+ok 300 - 发行号需为正安全整数，不能截断小数或不精确整数
+  ---
+  duration_ms: 1.3845
+  type: 'test'
+  ...
+# Subtest: 工程版本单独校验，不因外层模板版本兼容而放行
+ok 301 - 工程版本单独校验，不因外层模板版本兼容而放行
+  ---
+  duration_ms: 0.5945
+  type: 'test'
+  ...
+# Subtest: 流程起始画布失效时拒绝模板，即使所有跳转目标仍在
+ok 302 - 流程起始画布失效时拒绝模板，即使所有跳转目标仍在
+  ---
+  duration_ms: 0.6785
+  type: 'test'
+  ...
+# Subtest: 模板禁止引用未嵌入的外部素材
+ok 303 - 模板禁止引用未嵌入的外部素材
+  ---
+  duration_ms: 0.8424
+  type: 'test'
+  ...
+# Subtest: 模板库区分初次使用、损坏容器及单条损坏记录
+ok 304 - 模板库区分初次使用、损坏容器及单条损坏记录
+  ---
+  duration_ms: 1.509
+  type: 'test'
+  ...
+# Subtest: 同名不同编号模板并存，同编号更新不改变传入列表
+ok 305 - 同名不同编号模板并存，同编号更新不改变传入列表
+  ---
+  duration_ms: 0.8951
+  type: 'test'
+  ...
+# Subtest: 两份模板副本各自重建变体组但保留组内关系及局部热点
+ok 306 - 两份模板副本各自重建变体组但保留组内关系及局部热点
+  ---
+  duration_ms: 1.0861
+  type: 'test'
+  ...
+# Subtest: SVG 接受本地渐变引用及 UTF-8 声明，拒绝额外根节点
+ok 307 - SVG 接受本地渐变引用及 UTF-8 声明，拒绝额外根节点
+  ---
+  duration_ms: 3.4533
+  type: 'test'
+  ...
+# Subtest: SVG 解码后的 1000000 字节上限独立于文件上传上限
+ok 308 - SVG 解码后的 1000000 字节上限独立于文件上传上限
+  ---
+  duration_ms: 118.3069
+  type: 'test'
+  ...
+# Subtest: 单图超过 8 MiB 时在读取和解码前失败
+ok 309 - 单图超过 8 MiB 时在读取和解码前失败
+  ---
+  duration_ms: 3.1615
+  type: 'test'
+  ...
+# Subtest: 同一标识不同内容不应覆盖已有图片
+ok 310 - 同一标识不同内容不应覆盖已有图片
+  ---
+  duration_ms: 0.2345
+  type: 'test'
+  ...
+# Subtest: 删除时校验快照内容，旧记录不能删除已替换的同编号图片
+ok 311 - 删除时校验快照内容，旧记录不能删除已替换的同编号图片
+  ---
+  duration_ms: 0.1612
+  type: 'test'
+  ...
+# Subtest: 主色采样保留 alpha 128、排除 127，最多返回六组颜色
+ok 312 - 主色采样保留 alpha 128、排除 127，最多返回六组颜色
+  ---
+  duration_ms: 0.3855
+  type: 'test'
+  ...
+# Subtest: DS-36 离线模板包含可编辑节点，移动购物流程目标和热区真实存在
+ok 313 - DS-36 离线模板包含可编辑节点，移动购物流程目标和热区真实存在
+  ---
+  duration_ms: 47.01
+  type: 'test'
+  ...
+# Subtest: DS-36 快照与原件独立，重建关联视口、交互、流程和分组引用
+ok 314 - DS-36 快照与原件独立，重建关联视口、交互、流程和分组引用
+  ---
+  duration_ms: 1.7182
+  type: 'test'
+  ...
+# Subtest: DS-37 平台尺寸、触控与安全区可独立组合，风格有离线样板
+ok 315 - DS-37 平台尺寸、触控与安全区可独立组合，风格有离线样板
+  ---
+  duration_ms: 27.0882
+  type: 'test'
+  ...
+# Subtest: DS-40 逐资源声明与实际目录一致，防重复、缺失来源和许可
+ok 316 - DS-40 逐资源声明与实际目录一致，防重复、缺失来源和许可
+  ---
+  duration_ms: 0.3482
+  type: 'test'
+  ...
+# Subtest: DS-36 DS-40 错误路径、许可、断链、版本和降级拒绝，升级不影响旧项目
+ok 317 - DS-36 DS-40 错误路径、许可、断链、版本和降级拒绝，升级不影响旧项目
+  ---
+  duration_ms: 2.1277
+  type: 'test'
+  ...
+# Subtest: DS-18 stale document cannot use the same WindowProxy after replacement
+ok 318 - DS-18 stale document cannot use the same WindowProxy after replacement
+  ---
+  duration_ms: 1.0082
+  type: 'test'
+  ...
+# Subtest: DS-18 read-only views admit measurements but no edits or selections
+ok 319 - DS-18 read-only views admit measurements but no edits or selections
+  ---
+  duration_ms: 0.3605
+  type: 'test'
+  ...
+# Subtest: DS-19 fractional and clipped geometry remains valid; unbounded measurements do not
+ok 320 - DS-19 fractional and clipped geometry remains valid; unbounded measurements do not
+  ---
+  duration_ms: 0.2962
+  type: 'test'
+  ...
+# Subtest: DS-19 nested scrolling only references current nodes, with a bounded snapshot
+ok 321 - DS-19 nested scrolling only references current nodes, with a bounded snapshot
+  ---
+  duration_ms: 0.206
+  type: 'test'
+  ...
+# Subtest: DS-19 diagnostics reject unrecognized categories and oversized detail
+ok 322 - DS-19 diagnostics reject unrecognized categories and oversized detail
+  ---
+  duration_ms: 0.2611
+  type: 'test'
+  ...
+# Subtest: DS-19 measurement styles admit exactly 100 named values and no arbitrary nested payload
+ok 323 - DS-19 measurement styles admit exactly 100 named values and no arbitrary nested payload
+  ---
+  duration_ms: 0.3856
+  type: 'test'
+  ...
+# Subtest: DS-22 selection is atomic when a locked, duplicate or stale ID is present
+ok 324 - DS-22 selection is atomic when a locked, duplicate or stale ID is present
+  ---
+  duration_ms: 0.6527
+  type: 'test'
+  ...
+# Subtest: DS-23 valid sibling movement does not grant reparenting into a locked container
+ok 325 - DS-23 valid sibling movement does not grant reparenting into a locked container
+  ---
+  duration_ms: 0.2487
+  type: 'test'
+  ...
+# Subtest: DS-23 negative offsets are geometry, negative dimensions and excess precision are not
+ok 326 - DS-23 negative offsets are geometry, negative dimensions and excess precision are not
+  ---
+  duration_ms: 0.8931
+  type: 'test'
+  ...
+# Subtest: DS-23 oversize text rejected without silently truncating Unicode
+ok 327 - DS-23 oversize text rejected without silently truncating Unicode
+  ---
+  duration_ms: 0.3573
+  type: 'test'
+  ...
+# Subtest: DS-05 element and explicit crop resolutions cannot be combined
+ok 328 - DS-05 element and explicit crop resolutions cannot be combined
+  ---
+  duration_ms: 0.9098
+  type: 'test'
+  ...
+# Subtest: DS-05 right and bottom edges are inclusive but not extendible
+ok 329 - DS-05 right and bottom edges are inclusive but not extendible
+  ---
+  duration_ms: 1.2805
+  type: 'test'
+  ...
+# Subtest: DS-05 fractional preview scale never bypasses the export scale whitelist
+ok 330 - DS-05 fractional preview scale never bypasses the export scale whitelist
+  ---
+  duration_ms: 0.8914
+  type: 'test'
+  ...
+# Subtest: DS-46 fractional dimensions round once, adjacent strips cover every scanline exactly once
+ok 331 - DS-46 fractional dimensions round once, adjacent strips cover every scanline exactly once
+  ---
+  duration_ms: 0.4068
+  type: 'test'
+  ...
+# Subtest: DS-46 reject over-budget pixel area even when each axis fits
+ok 332 - DS-46 reject over-budget pixel area even when each axis fits
+  ---
+  duration_ms: 0.1885
+  type: 'test'
+  ...
+# Subtest: DS-45 NFC and case aliases cannot overwrite an imported asset
+ok 333 - DS-45 NFC and case aliases cannot overwrite an imported asset
+  ---
+  duration_ms: 0.6737
+  type: 'test'
+  ...
+# Subtest: DS-45 archive reader respects Uint8Array offsets, preserves empty files and Chinese paths
+ok 334 - DS-45 archive reader respects Uint8Array offsets, preserves empty files and Chinese paths
+  ---
+  duration_ms: 5.6083
+  type: 'test'
+  ...
+# Subtest: DS-45 file-count ceiling enforced before adding an extra entry
+ok 335 - DS-45 file-count ceiling enforced before adding an extra entry
+  ---
+  duration_ms: 3.0744
+  type: 'test'
+  ...
+# Subtest: DS-47 export names cannot collide with reserved devices or Unicode aliases
+ok 336 - DS-47 export names cannot collide with reserved devices or Unicode aliases
+  ---
+  duration_ms: 0.5649
+  type: 'test'
+  ...
+# Subtest: DS-18 默认预览：解析文档而非正则剥标签，禁止外联、事件、危险导航与嵌套上下文
+ok 337 - DS-18 默认预览：解析文档而非正则剥标签，禁止外联、事件、危险导航与嵌套上下文
+  ---
+  duration_ms: 9.9553
+  type: 'test'
+  ...
+# Subtest: DS-18 数据图片、SVG 局部引用保留；只有显式授权的无桥预览能包含原生脚本
+ok 338 - DS-18 数据图片、SVG 局部引用保留；只有显式授权的无桥预览能包含原生脚本
+  ---
+  duration_ms: 1.6622
+  type: 'test'
+  ...
+# Subtest: DS-18 设计态只运行 nonce 绑定的受控逻辑，重解析后脚本完整且可编译
+ok 339 - DS-18 设计态只运行 nonce 绑定的受控逻辑，重解析后脚本完整且可编译
+  ---
+  duration_ms: 7.9059
+  type: 'test'
+  ...
+# Subtest: DS-18 / DS-23 必须匹配来源窗口、独立源、通道、目标和写权限；拒绝额外字段与 CSS 注入
+ok 340 - DS-18 / DS-23 必须匹配来源窗口、独立源、通道、目标和写权限；拒绝额外字段与 CSS 注入
+  ---
+  duration_ms: 0.7362
+  type: 'test'
+  ...
+# Subtest: DS-19 只接受有界测量、样式、真实目标的问题和滚动位置；只读时也可检查
+ok 341 - DS-19 只接受有界测量、样式、真实目标的问题和滚动位置；只读时也可检查
+  ---
+  duration_ms: 0.3835
+  type: 'test'
+  ...
+# Subtest: DS-30 只展示相同项目和画布的真实近期事件，丢弃过期与错误时间
+ok 342 - DS-30 只展示相同项目和画布的真实近期事件，丢弃过期与错误时间
+  ---
+  duration_ms: 0.1339
+  type: 'test'
+  ...
+# Subtest: DS-19 运行时实测规则：中心覆盖、纯色对比、溢出、坏图、隐藏和忽略
+ok 343 - DS-19 运行时实测规则：中心覆盖、纯色对比、溢出、坏图、隐藏和忽略
+  ---
+  duration_ms: 1.4224
+  type: 'test'
+  ...
+# (node:17920) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: DS-21 scroll hold lasts 300ms from the last event, not the first
+ok 344 - DS-21 scroll hold lasts 300ms from the last event, not the first
+  ---
+  duration_ms: 2.2333
+  type: 'test'
+  ...
+# Subtest: DS-21 nested panels have independent holds and do not mark unrelated surfaces
+ok 345 - DS-21 nested panels have independent holds and do not mark unrelated surfaces
+  ---
+  duration_ms: 0.6007
+  type: 'test'
+  ...
+# Subtest: DS-21 closing the view cancels pending hides, clears marks and removes the listener
+ok 346 - DS-21 closing the view cancels pending hides, clears marks and removes the listener
+  ---
+  duration_ms: 0.6258
+  type: 'test'
+  ...
+# Subtest: DS-21 a PI panel owning the scrolling marker does not get a second timer
+ok 347 - DS-21 a PI panel owning the scrolling marker does not get a second timer
+  ---
+  duration_ms: 0.187
+  type: 'test'
+  ...
+# Subtest: 首次预置本地示例：与用户项目并存、按 ID 去重、重启不重建编辑归档移除
+ok 348 - 首次预置本地示例：与用户项目并存、按 ID 去重、重启不重建编辑归档移除
+  ---
+  duration_ms: 535.0741
+  type: 'test'
+  ...
+# Subtest: 已存在目录、坏目录、坏工厂与坏素材均隔离且不发起目录授权
+ok 349 - 已存在目录、坏目录、坏工厂与坏素材均隔离且不发起目录授权
+  ---
+  duration_ms: 353.4193
+  type: 'test'
+  ...
+# Subtest: DS-11 复制工程依赖但不覆盖目标已有变量，原项目不变
+ok 350 - DS-11 复制工程依赖但不覆盖目标已有变量，原项目不变
+  ---
+  duration_ms: 18.2097
+  type: 'test'
+  ...
+# Subtest: DS-13 从关联视口修改双向同步；独立方案不联动；删除源后保留副本
+ok 351 - DS-13 从关联视口修改双向同步；独立方案不联动；删除源后保留副本
+  ---
+  duration_ms: 4.1032
+  type: 'test'
+  ...
+# Subtest: DS-26 组合输入和文本焦点不触发；重复绑定拒绝且保留原表
+ok 352 - DS-26 组合输入和文本焦点不触发；重复绑定拒绝且保留原表
+  ---
+  duration_ms: 0.4718
+  type: 'test'
+  ...
+# Subtest: DS-51 只读祖先阻止删除，插入后保留有效元素选择
+ok 353 - DS-51 只读祖先阻止删除，插入后保留有效元素选择
+  ---
+  duration_ms: 1.8233
+  type: 'test'
+  ...
+# Subtest: 生图素材：十张独立 WebP，离线数据与裁切源逐字节一致
+ok 354 - 生图素材：十张独立 WebP，离线数据与裁切源逐字节一致
+  ---
+  duration_ms: 6.5927
+  type: 'test'
+  ...
+# Subtest: demo-landing：素材与业务画布真实关联，替代文字及元素可检索，安全快照保留
+ok 355 - demo-landing：素材与业务画布真实关联，替代文字及元素可检索，安全快照保留
+  ---
+  duration_ms: 199.0897
+  type: 'test'
+  ...
+# Subtest: demo-landing：宿主与导出工程使用相同图像文件，重新打开不丢数据
+ok 356 - demo-landing：宿主与导出工程使用相同图像文件，重新打开不丢数据
+  ---
+  duration_ms: 85.6027
+  type: 'test'
+  ...
+# Subtest: demo-mobile：素材与业务画布真实关联，替代文字及元素可检索，安全快照保留
+ok 357 - demo-mobile：素材与业务画布真实关联，替代文字及元素可检索，安全快照保留
+  ---
+  duration_ms: 134.3358
+  type: 'test'
+  ...
+# Subtest: demo-mobile：宿主与导出工程使用相同图像文件，重新打开不丢数据
+ok 358 - demo-mobile：宿主与导出工程使用相同图像文件，重新打开不丢数据
+  ---
+  duration_ms: 73.8404
+  type: 'test'
+  ...
+# Subtest: demo-admin：素材与业务画布真实关联，替代文字及元素可检索，安全快照保留
+ok 359 - demo-admin：素材与业务画布真实关联，替代文字及元素可检索，安全快照保留
+  ---
+  duration_ms: 151.0156
+  type: 'test'
+  ...
+# Subtest: demo-admin：宿主与导出工程使用相同图像文件，重新打开不丢数据
+ok 360 - demo-admin：宿主与导出工程使用相同图像文件，重新打开不丢数据
+  ---
+  duration_ms: 113.9917
+  type: 'test'
+  ...
+# Subtest: demo-landing：kit 定义与 catalog 一致，教学页与全部真实实例可解码渲染
+ok 361 - demo-landing：kit 定义与 catalog 一致，教学页与全部真实实例可解码渲染
+  ---
+  duration_ms: 271.811
+  type: 'test'
+  ...
+# Subtest: demo-landing：指定组件库实际用于原业务画布，至少三张原业务画布含真实 kit 实例
+ok 362 - demo-landing：指定组件库实际用于原业务画布，至少三张原业务画布含真实 kit 实例
+  ---
+  duration_ms: 72.5149
+  type: 'test'
+  ...
+# Subtest: demo-landing：首屏入口与教学页 A/B 的 kit 映射
+ok 363 - demo-landing：首屏入口与教学页 A/B 的 kit 映射
+  ---
+  duration_ms: 90.6213
+  type: 'test'
+  ...
+# Subtest: demo-landing：祖先继承与 active enabled 覆盖所有 kit 实例
+ok 364 - demo-landing：祖先继承与 active enabled 覆盖所有 kit 实例
+  ---
+  duration_ms: 93.2096
+  type: 'test'
+  ...
+# Subtest: demo-landing：覆盖参数解码、变体编辑与撤销/重做
+ok 365 - demo-landing：覆盖参数解码、变体编辑与撤销/重做
+  ---
+  duration_ms: 158.436
+  type: 'test'
+  ...
+# Subtest: demo-landing：修改 kit 主组件向多页传播并保留覆盖，可撤销/重做
+ok 366 - demo-landing：修改 kit 主组件向多页传播并保留覆盖，可撤销/重做
+  ---
+  duration_ms: 288.0785
+  type: 'test'
+  ...
+# Subtest: demo-landing：首屏入口与教学页 next/prev/try 跳转可执行
+ok 367 - demo-landing：首屏入口与教学页 next/prev/try 跳转可执行
+  ---
+  duration_ms: 223.8716
+  type: 'test'
+  ...
+# Subtest: demo-landing：Bootstrap 使用官方 CSS、MIT 版权与 scoped 作用域
+ok 368 - demo-landing：Bootstrap 使用官方 CSS、MIT 版权与 scoped 作用域
+  ---
+  duration_ms: 88.416
+  type: 'test'
+  ...
+# Subtest: demo-landing：工程磁盘格式与浏览器交付文件完整往返
+ok 369 - demo-landing：工程磁盘格式与浏览器交付文件完整往返
+  ---
+  duration_ms: 89.9665
+  type: 'test'
+  ...
+# Subtest: demo-landing：离线原型包含教学页与 kit 内容，无外链或编辑态依赖
+ok 370 - demo-landing：离线原型包含教学页与 kit 内容，无外链或编辑态依赖
+  ---
+  duration_ms: 123.7703
+  type: 'test'
+  ...
+# Subtest: demo-admin：kit 定义与 catalog 一致，教学页与全部真实实例可解码渲染
+ok 371 - demo-admin：kit 定义与 catalog 一致，教学页与全部真实实例可解码渲染
+  ---
+  duration_ms: 167.4094
+  type: 'test'
+  ...
+# Subtest: demo-admin：指定组件库实际用于原业务画布，至少三张原业务画布含真实 kit 实例
+ok 372 - demo-admin：指定组件库实际用于原业务画布，至少三张原业务画布含真实 kit 实例
+  ---
+  duration_ms: 76.3109
+  type: 'test'
+  ...
+# Subtest: demo-admin：首屏入口与教学页 A/B 的 kit 映射
+ok 373 - demo-admin：首屏入口与教学页 A/B 的 kit 映射
+  ---
+  duration_ms: 107.4083
+  type: 'test'
+  ...
+# Subtest: demo-admin：祖先继承与 active enabled 覆盖所有 kit 实例
+ok 374 - demo-admin：祖先继承与 active enabled 覆盖所有 kit 实例
+  ---
+  duration_ms: 91.5541
+  type: 'test'
+  ...
+# Subtest: demo-admin：覆盖参数解码、变体编辑与撤销/重做
+ok 375 - demo-admin：覆盖参数解码、变体编辑与撤销/重做
+  ---
+  duration_ms: 113.5326
+  type: 'test'
+  ...
+# Subtest: demo-admin：修改 kit 主组件向多页传播并保留覆盖，可撤销/重做
+ok 376 - demo-admin：修改 kit 主组件向多页传播并保留覆盖，可撤销/重做
+  ---
+  duration_ms: 285.4186
+  type: 'test'
+  ...
+# Subtest: demo-admin：首屏入口与教学页 next/prev/try 跳转可执行
+ok 377 - demo-admin：首屏入口与教学页 next/prev/try 跳转可执行
+  ---
+  duration_ms: 236.024
+  type: 'test'
+  ...
+# Subtest: demo-admin：Bootstrap 使用官方 CSS、MIT 版权与 scoped 作用域
+ok 378 - demo-admin：Bootstrap 使用官方 CSS、MIT 版权与 scoped 作用域
+  ---
+  duration_ms: 115.2133
+  type: 'test'
+  ...
+# Subtest: demo-admin：工程磁盘格式与浏览器交付文件完整往返
+ok 379 - demo-admin：工程磁盘格式与浏览器交付文件完整往返
+  ---
+  duration_ms: 93.6697
+  type: 'test'
+  ...
+# Subtest: demo-admin：离线原型包含教学页与 kit 内容，无外链或编辑态依赖
+ok 380 - demo-admin：离线原型包含教学页与 kit 内容，无外链或编辑态依赖
+  ---
+  duration_ms: 144.012
+  type: 'test'
+  ...
+# Subtest: 组件导入不污染其它项目、未创建项目或新建示例
+ok 381 - 组件导入不污染其它项目、未创建项目或新建示例
+  ---
+  duration_ms: 343.3062
+  type: 'test'
+  ...
+# Subtest: 预置项目：三个独立稳定标识，名称、顺序和首页目录一致
+ok 382 - 预置项目：三个独立稳定标识，名称、顺序和首页目录一致
+  ---
+  duration_ms: 1.8822
+  type: 'test'
+  ...
+# Subtest: 企业落地页：可编辑且互不共享可变数据，主组件与素材真实引用
+ok 383 - 企业落地页：可编辑且互不共享可变数据，主组件与素材真实引用
+  ---
+  duration_ms: 332.5106
+  type: 'test'
+  ...
+# Subtest: 企业落地页：原型触发器、目标与流程均可解析，首个入口可执行
+ok 384 - 企业落地页：原型触发器、目标与流程均可解析，首个入口可执行
+  ---
+  duration_ms: 166.6473
+  type: 'test'
+  ...
+# Subtest: 企业落地页：磁盘格式与浏览器交付文件完整往返，素材和流程不丢失
+ok 385 - 企业落地页：磁盘格式与浏览器交付文件完整往返，素材和流程不丢失
+  ---
+  duration_ms: 90.2116
+  type: 'test'
+  ...
+# Subtest: 手机软件（手机参考）：可编辑且互不共享可变数据，主组件与素材真实引用
+ok 386 - 手机软件（手机参考）：可编辑且互不共享可变数据，主组件与素材真实引用
+  ---
+  duration_ms: 189.7755
+  type: 'test'
+  ...
+# Subtest: 手机软件（手机参考）：原型触发器、目标与流程均可解析，首个入口可执行
+ok 387 - 手机软件（手机参考）：原型触发器、目标与流程均可解析，首个入口可执行
+  ---
+  duration_ms: 116.1025
+  type: 'test'
+  ...
+# Subtest: 手机软件（手机参考）：磁盘格式与浏览器交付文件完整往返，素材和流程不丢失
+ok 388 - 手机软件（手机参考）：磁盘格式与浏览器交付文件完整往返，素材和流程不丢失
+  ---
+  duration_ms: 75.9904
+  type: 'test'
+  ...
+# Subtest: 企业中台：可编辑且互不共享可变数据，主组件与素材真实引用
+ok 389 - 企业中台：可编辑且互不共享可变数据，主组件与素材真实引用
+  ---
+  duration_ms: 216.5733
+  type: 'test'
+  ...
+# Subtest: 企业中台：原型触发器、目标与流程均可解析，首个入口可执行
+ok 390 - 企业中台：原型触发器、目标与流程均可解析，首个入口可执行
+  ---
+  duration_ms: 169.8437
+  type: 'test'
+  ...
+# Subtest: 企业中台：磁盘格式与浏览器交付文件完整往返，素材和流程不丢失
+ok 391 - 企业中台：磁盘格式与浏览器交付文件完整往返，素材和流程不丢失
+  ---
+  duration_ms: 93.9298
+  type: 'test'
+  ...
+# (node:23816) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 并行工作时段取并集，停工间隔、未完成时段不计入
+ok 392 - 并行工作时段取并集，停工间隔、未完成时段不计入
+  ---
+  duration_ms: 5.0416
+  type: 'test'
+  ...
+# Subtest: 拒绝漏需求、依赖成环和无证据的验收状态
+ok 393 - 拒绝漏需求、依赖成环和无证据的验收状态
+  ---
+  duration_ms: 2.949
+  type: 'test'
+  ...
+# Subtest: CLI 端到端：真实进程读取临时台账、二次同步 SQLite，错误更新不污染上次有效数据
+ok 394 - CLI 端到端：真实进程读取临时台账、二次同步 SQLite，错误更新不污染上次有效数据
+  ---
+  duration_ms: 185.5283
+  type: 'test'
+  ...
+# Subtest: DS-46 无宿主时所有图片均使用安全离线渲染
+ok 395 - DS-46 无宿主时所有图片均使用安全离线渲染
+  ---
+  duration_ms: 1.2549
+  type: 'test'
+  ...
+# Subtest: DS-46 有宿主时透明 PNG、WebP 和 SVG 不使用白底合成截图；JPEG、PDF 仍使用宿主
+ok 396 - DS-46 有宿主时透明 PNG、WebP 和 SVG 不使用白底合成截图；JPEG、PDF 仍使用宿主
+  ---
+  duration_ms: 0.2958
+  type: 'test'
+  ...
+# Subtest: DS-10 清理仅释放 Warm，不清除选区和可见内容，重复清理幂等
+ok 397 - DS-10 清理仅释放 Warm，不清除选区和可见内容，重复清理幂等
+  ---
+  duration_ms: 1.07
+  type: 'test'
+  ...
+# Subtest: DS-10 释放后的离屏画布不因历史最近编辑自动复活，回到视口时重建
+ok 398 - DS-10 释放后的离屏画布不因历史最近编辑自动复活，回到视口时重建
+  ---
+  duration_ms: 0.6211
+  type: 'test'
+  ...
+1..398
+# tests 398
+# suites 0
+# pass 398
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26720.7938

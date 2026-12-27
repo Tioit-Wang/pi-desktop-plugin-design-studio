@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "id": "pi.design.studio",
+  "name": "设计工坊",
+  "version": "0.2.1",
+  "description": "在无限画板并排编辑 HTML、设计组件与交互原型，并将选区引用到原生会话。",
+  "author": "PI-Desktop",
+  "safetyNotes": "工程使用插件本地数据目录、当前工作区或经原生选择器授权的文件夹。插件进程通过 Node 文件 API 读写专属工程、版本和素材，检查授权及链接。仅追加引用，不发送草稿；工具只访问用户本轮授权的对象。导入脚本在设计时禁用。",
+  "i18n": {"en":{"name":"Design Studio","description":"Design HTML artboards, components and prototypes, offline or together with a session expert."},"zh-CN":{"name":"设计工坊"}},
+  "main": "main.js",
+  "ui": {"panel":"views/presentation.html","title":{"en":"Design Studio","zh-CN":"设计工坊"},"width":1360,"height":880},
+  "contributes": {
+    "views": [
+      {"id":"studio","title":{"en":"Design Studio","zh-CN":"设计工坊"},"icon":"palette","entry":"views/index.html","wideSplit":true,"order":6},
+      {"id":"library","title":{"en":"Design Studio","zh-CN":"设计工坊"},"icon":"palette","entry":"views/start.html","placement":"sidebar","dockTarget":"studio","order":6}
+    ],
+    "commands":[{"id":"designStudio.open","title":"设计工坊：打开","category":"Design","keywords":["design","studio","画板","设计工坊"]}]
+  },
+  "permissions":["ui.view","ui.panel","agent.expert","agent.tool.register","session.observe","renderer.extension","fs.read","fs.write"],
+  "fs":{"read":{"root":"userSelected"},"write":{"root":"userSelected"}},
+  "renderer":"composer.mjs","rendererActions":["plugin.call","composer.replaceDraft"],"rendererCallMethods":["design.items"],
+  "engines":{"piDesktop":">=0.25.0-beta.5"},
+  "activationEvents":["onStartup","onCommand:designStudio.open"]
+}

@@ -1,0 +1,425 @@
+{
+  "command": "npm run e2e",
+  "runtime": "Chrome 159.0.8154.113 / Node 22.19.0 / Windows 10.0.26300 / Vite dev",
+  "startTime": "2026-12-27T10:54:27.947Z",
+  "duration": 95382.329,
+  "expected": 58,
+  "skipped": 0,
+  "unexpected": 0,
+  "flaky": 0,
+  "fields": [
+    "file",
+    "line",
+    "case",
+    "result",
+    "durationMs"
+  ],
+  "rows": [
+    [
+      "assets.spec.ts",
+      10,
+      "DS-38 批量导入与去重、检索、插入替换、引用保护和全局库重开",
+      "passed",
+      3468
+    ],
+    [
+      "assets.spec.ts",
+      36,
+      "DS-38 本地字体状态与 Lucide 中英文检索插入",
+      "passed",
+      1642
+    ],
+    [
+      "assets.spec.ts",
+      47,
+      "DS-39 取色、蒙版裁剪副本撤销与参考图说明",
+      "passed",
+      1726
+    ],
+    [
+      "board.spec.ts",
+      19,
+      "DS-12 DS-14 缩放后框选、对齐、包围分区，折叠移动后再展开",
+      "passed",
+      3517
+    ],
+    [
+      "board.spec.ts",
+      39,
+      "DS-13 设备预设改变真实 iframe 排版，观看倍率不改变文档视口",
+      "passed",
+      1191
+    ],
+    [
+      "board.spec.ts",
+      51,
+      "DS-14 DS-15 单击选择、双击进入、画布内手工编辑，图层选择自动进入",
+      "passed",
+      1747
+    ],
+    [
+      "board.spec.ts",
+      65,
+      "DS-14 小地图定位、视野回退和跨模式倍率",
+      "passed",
+      1344
+    ],
+    [
+      "board.spec.ts",
+      79,
+      "DS-14 Alt 显示间距、从标尺拉出辅助线，关闭标尺不影响选区",
+      "passed",
+      1294
+    ],
+    [
+      "board.spec.ts",
+      93,
+      "DS-41 图层元素拖线到另一画布，再从画板删除，不影响已有连线",
+      "passed",
+      1250
+    ],
+    [
+      "board.spec.ts",
+      106,
+      "DS-15 DS-49 视口外再返回，活动 iframe 保活并记录真实平移帧样本",
+      "passed",
+      1052
+    ],
+    [
+      "components.spec.ts",
+      10,
+      "DS-32 提取真实标题，发布快照、自定义库、停用不破坏页面",
+      "passed",
+      3372
+    ],
+    [
+      "components.spec.ts",
+      31,
+      "DS-33 从零创建，Playground 两实例覆盖、更新主组件、禁用和断链",
+      "passed",
+      2518
+    ],
+    [
+      "components.spec.ts",
+      55,
+      "DS-34 应用三层品牌变量同步绑定控件，拒绝循环，回读 DESIGN.md",
+      "passed",
+      1971
+    ],
+    [
+      "components.spec.ts",
+      79,
+      "DS-35 断网运行 Bootstrap 开关及 HTML 移动适配控件，画布包含 MIT 和隔离样式",
+      "passed",
+      2110
+    ],
+    [
+      "core.spec.ts",
+      3,
+      "DS-07 DS-09 工具栏插入文字后切换图层，撤销与重做恢复同一元素",
+      "passed",
+      1629
+    ],
+    [
+      "document.spec.ts",
+      18,
+      "DS-16 导入源码、自动修复 ID，图层改名换父后仍可选，无效输入保留最后有效版本",
+      "passed",
+      2737
+    ],
+    [
+      "document.spec.ts",
+      40,
+      "DS-17 五按钮：检查器只改一个实例，显式改共享规则，再撤销共享变更",
+      "passed",
+      3009
+    ],
+    [
+      "document.spec.ts",
+      66,
+      "DS-16 动态绑定只读，转换生成独立静态画布，不覆盖原稿",
+      "passed",
+      2699
+    ],
+    [
+      "editor.spec.ts",
+      26,
+      "DS-22-B1 图层搜索、隐藏恢复、锁定和解除锁定",
+      "passed",
+      1392
+    ],
+    [
+      "editor.spec.ts",
+      35,
+      "DS-22-B2 同层多选、编组、逐层退出、解组和跨父级",
+      "passed",
+      2892
+    ],
+    [
+      "editor.spec.ts",
+      47,
+      "DS-23-B1 网格、间距表达式、子项跨度、文本写回与撤销",
+      "passed",
+      3026
+    ],
+    [
+      "editor.spec.ts",
+      58,
+      "DS-24-B1 拖动圆角和色标，多重阴影与非法值回退",
+      "passed",
+      2225
+    ],
+    [
+      "editor.spec.ts",
+      73,
+      "DS-24-B2 明确切换共享作用域，局部编辑不波及同类元素",
+      "passed",
+      2625
+    ],
+    [
+      "editor.spec.ts",
+      85,
+      "DS-25-B1 源码定位、错误版本保护、跨模式恢复和修正同步",
+      "passed",
+      2710
+    ],
+    [
+      "exchange.spec.ts",
+      19,
+      "DS-45 静态目录保留相对样式和页面导航，原目录不变，脚本不执行",
+      "passed",
+      1589
+    ],
+    [
+      "exchange.spec.ts",
+      37,
+      "DS-45 第三方格式在确认前说明转换和有损范围",
+      "passed",
+      1176
+    ],
+    [
+      "exchange.spec.ts",
+      47,
+      "DS-46 倍率 PNG 实际像素、局部导出、整板 PDF 页数",
+      "passed",
+      1963
+    ],
+    [
+      "exchange.spec.ts",
+      66,
+      "DS-47 脱离宿主离线打开 HTML、查看器并演示，工程 ZIP 再导入",
+      "passed",
+      2756
+    ],
+    [
+      "exchange.spec.ts",
+      83,
+      "DS-48 固定交付基准后添加文字，只下载有关页面差异",
+      "passed",
+      1981
+    ],
+    [
+      "history-ui.spec.ts",
+      3,
+      "DS-09 DS-48 命名交付基准，视觉、结构、源码比较与单画布恢复撤销",
+      "passed",
+      2657
+    ],
+    [
+      "history-ui.spec.ts",
+      41,
+      "DS-10 DS-09 空白名称不可保存，同版本不覆盖，存储分析不删除记录",
+      "passed",
+      1394
+    ],
+    [
+      "home.spec.ts",
+      3,
+      "DS-20 DS-10 空白项目、重命名、复制、搜索、归档恢复和移除",
+      "passed",
+      4484
+    ],
+    [
+      "home.spec.ts",
+      40,
+      "DS-21 DS-20 窄屏、键盘取消、视图记忆与模板起步",
+      "passed",
+      2325
+    ],
+    [
+      "projects.spec.ts",
+      12,
+      "DS-03 DS-06 DS-08 DS-09 DS-10 迁移离线工程、外改冲突、命名历史与单页恢复",
+      "passed",
+      1081
+    ],
+    [
+      "prototype.spec.ts",
+      34,
+      "DS-41 配置并重连元素交互，非来源不触发，预览跳转、返回并删除",
+      "passed",
+      1876
+    ],
+    [
+      "prototype.spec.ts",
+      54,
+      "DS-42 真实编辑模拟数据、列表和输入绑定，购物车条件与重启隔离",
+      "passed",
+      1736
+    ],
+    [
+      "prototype.spec.ts",
+      77,
+      "DS-43 智能过渡无匹配时仍打开跨画布浮层，外部关闭；脚本须授权且不能读父页面或重复触发",
+      "passed",
+      2165
+    ],
+    [
+      "prototype.spec.ts",
+      104,
+      "DS-44 命名流程、设备安全区、横竖屏和沉浸返回；独立演示可离线操作和关闭",
+      "passed",
+      2151
+    ],
+    [
+      "resources.spec.ts",
+      10,
+      "DS-36 DS-40 移动商店新建、编辑规范、模板导出与升级预览",
+      "passed",
+      2645
+    ],
+    [
+      "resources.spec.ts",
+      41,
+      "DS-37 平台与可渲染样板预览独立，明确应用后更新",
+      "passed",
+      1652
+    ],
+    [
+      "resources.spec.ts",
+      56,
+      "DS-40 离线清单及不兼容包拒绝",
+      "passed",
+      1435
+    ],
+    [
+      "runtime.spec.ts",
+      42,
+      "DS-18 源码加入不受信页面后仍在独立源内运行，禁用脚本、框架与网络",
+      "passed",
+      1729
+    ],
+    [
+      "runtime.spec.ts",
+      56,
+      "DS-19 / DS-23 / DS-30 手动选取不生成专家事件，多选与双击改字可撤销",
+      "passed",
+      1619
+    ],
+    [
+      "runtime.spec.ts",
+      78,
+      "DS-19 / DS-23 滚动后穿透嵌套目标，移动、尺寸手柄和选框仍对应实际元素",
+      "passed",
+      2261
+    ],
+    [
+      "runtime.spec.ts",
+      105,
+      "DS-23 在 Flex 布局拖动改的是源顺序而不是绝对坐标",
+      "passed",
+      1992
+    ],
+    [
+      "runtime.spec.ts",
+      117,
+      "DS-19 父侧实测事件报告可定位的溢出、对比度和坏图，忽略隐藏层",
+      "passed",
+      1995
+    ],
+    [
+      "shell.spec.ts",
+      16,
+      "DS-11 两个本地工程独立选区、视口与标签，跨项目复制后重开",
+      "passed",
+      3968
+    ],
+    [
+      "shell.spec.ts",
+      54,
+      "DS-13 桌面关联源与独立方案、采用及解绑",
+      "passed",
+      1762
+    ],
+    [
+      "shell.spec.ts",
+      72,
+      "DS-21 深浅主题不污染画稿，面板记忆与窄屏互斥抽屉",
+      "passed",
+      2003
+    ],
+    [
+      "shell.spec.ts",
+      98,
+      "DS-26 命令键盘定位、编辑保护、快捷键冲突和专注模式",
+      "passed",
+      1978
+    ],
+    [
+      "shell.spec.ts",
+      129,
+      "DS-51 空白工程搭建登录页、调整布局、源码互改与重开",
+      "passed",
+      5069
+    ],
+    [
+      "shell.spec.ts",
+      157,
+      "DS-51 拖绘页面矩形、撤销与右键复制粘贴",
+      "passed",
+      1864
+    ],
+    [
+      "system/manual.spec.ts",
+      5,
+      "DS-21/26/51 无库双画板登录页：图层、渐变、源码局部互改、窄屏与跨窗口重开",
+      "passed",
+      12451
+    ],
+    [
+      "system/manual.spec.ts",
+      29,
+      "DS-18 导入脚本在设计态及拒绝时不运行，单次授权后仍隔离父窗口和宿主",
+      "passed",
+      1640
+    ],
+    [
+      "system/performance.spec.ts",
+      119,
+      "DS-49 真实画板性能 10 画布",
+      "passed",
+      12960
+    ],
+    [
+      "system/performance.spec.ts",
+      119,
+      "DS-49 真实画板性能 50 画布",
+      "passed",
+      10934
+    ],
+    [
+      "system/performance.spec.ts",
+      119,
+      "DS-49 真实画板性能 100 画布",
+      "passed",
+      12559
+    ],
+    [
+      "system/performance.spec.ts",
+      119,
+      "DS-49 真实画板性能 300 画布",
+      "passed",
+      19314
+    ]
+  ]
+}

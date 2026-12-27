@@ -1,0 +1,11 @@
+$ node scripts/electron/collaboration.mjs
+2026-12-27T15:05:20.256Z
+Isolated collaboration: 2026-12-27T15:05:26.282Z { electron: '43.6.0', chromium: '150.0.7871.250' }
+PNG cursors: { width: 935, height: 934, evidence: [ 97, 98 ] }
+PASS expert: Skill, Task, dual cursors, three-way merge and scoped group undo
+PNG composer: { width: 650, height: 250, evidence: [ 147, 210, 178, 184 ] }
+PASS ordinary: 4 mixed references + attachment, 2 edits, duplicate denied, group undo (R7 → R10)
+Loopback requests: 101 completed at 2026-12-27T15:05:41.901Z
+PASS DS-04/27–31/52: native composer, expert/UI delegate, ordinary Agent, references, merge, rejection, Stop and turn undo
+
+exit=0 elapsedMs=21971

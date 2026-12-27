@@ -1,0 +1,29 @@
+$ node scripts/electron/scrollbars.mjs
+2026-12-27T15:06:54.745Z
+light {
+  range: 788,
+  overflowX: 0,
+  gutter: 6,
+  bar: '6px',
+  thumb: 'rgba(0, 0, 0, 0)',
+  doc: [ 0, 0 ]
+}
+captured scroll-light-idle
+captured scroll-light
+captured scroll-light-bottom
+captured scroll-light-focus
+dark {
+  range: 788,
+  overflowX: 0,
+  gutter: 6,
+  bar: '6px',
+  thumb: 'rgba(0, 0, 0, 0)',
+  doc: [ 0, 0 ]
+}
+captured scroll-dark-idle
+captured scroll-dark
+captured scroll-dark-bottom
+captured scroll-dark-focus
+PASS DS-21: native light/dark thumb pixels, top/bottom, scroll isolation, zero short-content gutter [ [ 1032, 2064 ], [ 1032, 2064 ] ]
+
+exit=0 elapsedMs=17935

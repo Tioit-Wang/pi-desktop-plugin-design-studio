@@ -1,0 +1,6 @@
+2026-12-27T13:23:45Z
+PASS DS-13/22/24/25: linked responsive frames, atomic mixed edit, lock inheritance, source selection
+PASS DS-21/26/51: blank login, layers, source, keyboard, native chat focus, resize, dock and disk reopen
+PASS DS-18: imported script disabled, denied, explicitly allowed in isolated preview, then reset
+2026-12-27T13:23:59Z
+exit=0

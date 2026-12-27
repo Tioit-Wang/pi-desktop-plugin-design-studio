@@ -1,0 +1,54 @@
+import { test, expect } from '@playwright/test';
+
+test('DS-09 DS-48 命名交付基准，视觉、结构、源码比较与单画布恢复撤销', async ({page}) => {
+  await page.goto('/?sample=1');
+  const panel = page.locator('.hv-root');
+  const open = page.getByTestId('history');
+  const close = page.getByTestId('history-close');
+  await open.click();
+  await page.getByTestId('version-name').fill('发现 · V1');
+  await panel.getByRole('checkbox').check();
+  await page.getByTestId('save-version').click();
+  await expect(panel.getByLabel('对照版本').locator('option[value="base"]')).toHaveCount(1);
+  await close.click();
+  await page.getByTestId('add-text').click();
+  await open.click();
+  const selectV1 = panel.locator('aside button').filter({hasText:'发现 · V1'});
+  await selectV1.click();
+  await panel.getByLabel('对比画布').selectOption('home');
+  await expect(panel.locator('iframe[sandbox="allow-scripts"]')).toHaveCount(2);
+  await panel.getByText('叠加',{exact:true}).click();
+  await panel.getByRole('slider').press('Home');
+  await expect(panel.getByRole('slider')).toHaveValue('0');
+  await panel.getByText('结构差异',{exact:true}).click();
+  await expect(panel.locator('.hv-scroll')).toContainText('home');
+  await panel.getByText('源码对照',{exact:true}).click();
+  await expect(panel.locator('pre').first()).toContainText('发现山野');
+  await expect(panel.locator('pre').last().locator('mark')).not.toBeEmpty();
+  await panel.getByText('检查影响',{exact:true}).click();
+  await expect(panel.locator('.hv-review')).toContainText('画布 发现');
+  await panel.getByText('确认恢复',{exact:true}).click();
+  await expect(panel.locator('pre').last().locator('mark')).toBeEmpty();
+  await close.click();
+  await page.getByTestId('undo').click();
+  await open.click();
+  await selectV1.click();
+  await panel.getByLabel('对比画布').selectOption('home');
+  await panel.getByText('结构差异',{exact:true}).click();
+  await expect(panel.locator('.hv-scroll')).toContainText('home');
+});
+
+test('DS-10 DS-09 空白名称不可保存，同版本不覆盖，存储分析不删除记录', async ({page})=>{
+  await page.goto('/?sample=1');
+  await page.getByTestId('history').click();
+  const panel = page.locator('.hv-root');
+  await page.getByTestId('version-name').fill('   ');
+  await expect(page.getByTestId('save-version')).toBeDisabled();
+  await page.getByTestId('version-name').fill('保留此版本');
+  await page.getByTestId('save-version').click();
+  await panel.getByText('检查影响',{exact:true}).click();
+  await expect(panel.getByText('确认恢复',{exact:true})).toBeDisabled();
+  await panel.getByText('存储分析',{exact:true}).click();
+  await expect(panel.locator('.hv-scroll')).toContainText('满 30 天');
+  await expect(panel.locator('aside')).toContainText('保留此版本');
+});

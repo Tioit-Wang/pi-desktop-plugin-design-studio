@@ -1,0 +1,13 @@
+PluginPack 0.2.1 sha256=7ac655e02e4df667a542e9f91cd316633a2278d75ab3468694ec88fa83922ce7; archived previous 0.2.0 sha256=120ce0cec92ddfdb2065f81bf36e58c34dab96bcf23aa2175c04cd32b0d14b34
+Installed 0.2.0; upgraded=false
+Installed 0.2.1; upgraded=true
+Confirmed three starter projects after enable/upgrade
+Reopened saved artboard via sidebar
+Confirmed three starter projects after enable/upgrade
+Reopened saved artboard via command
+Installed 0.2.0; upgraded=true
+Reopened saved artboard via command
+Installed 0.2.1; upgraded=true
+Confirmed three starter projects after enable/upgrade
+Reopened saved artboard via command
+PASS DS-01/54: install, upgrade, disable/enable, archived rollback, restore, uninstall; 11 external project files unchanged

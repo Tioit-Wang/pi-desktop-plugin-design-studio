@@ -1,0 +1,280 @@
+TAP version 13
+# Subtest: a plugin sees every chip as one mark char, in order, and only its own send text
+ok 1 - a plugin sees every chip as one mark char, in order, and only its own send text
+  ---
+  duration_ms: 2.122
+  type: 'test'
+  ...
+# Subtest: the signature follows the draft, its key and its own references only
+ok 2 - the signature follows the draft, its key and its own references only
+  ---
+  duration_ms: 0.6704
+  type: 'test'
+  ...
+# Subtest: a replacement moves chips by id, adds the caller's marks and keeps the rest
+ok 3 - a replacement moves chips by id, adds the caller's marks and keeps the rest
+  ---
+  duration_ms: 0.5198
+  type: 'test'
+  ...
+# Subtest: a replacement is refused for a dropped anchor, a bad id, a chip token or too many marks
+ok 4 - a replacement is refused for a dropped anchor, a bad id, a chip token or too many marks
+  ---
+  duration_ms: 0.5078
+  type: 'test'
+  ...
+# Subtest: idle drafts skip editor reads and an observed ABA change still invalidates a write
+ok 5 - idle drafts skip editor reads and an observed ABA change still invalidates a write
+  ---
+  duration_ms: 0.7077
+  type: 'test'
+  ...
+# Subtest: the generation moves with every change of the live draft, switches included
+ok 6 - the generation moves with every change of the live draft, switches included
+  ---
+  duration_ms: 0.3041
+  type: 'test'
+  ...
+# Subtest: insertText replaces the selection and focuses; the bridge reads its write until the render
+ok 7 - insertText replaces the selection and focuses; the bridge reads its write until the render
+  ---
+  duration_ms: 0.4077
+  type: 'test'
+  ...
+# Subtest: replaceDraft checks composer, gesture, focus, generation and anchors, in that order
+ok 8 - replaceDraft checks composer, gesture, focus, generation and anchors, in that order
+  ---
+  duration_ms: 0.538
+  type: 'test'
+  ...
+# Subtest: a subscriber gets the draft now and after each change, null when no composer takes input
+ok 9 - a subscriber gets the draft now and after each change, null when no composer takes input
+  ---
+  duration_ms: 0.5195
+  type: 'test'
+  ...
+# Subtest: attachments are staged into the session's draft, listed and removed per plugin
+ok 10 - attachments are staged into the session's draft, listed and removed per plugin
+  ---
+  duration_ms: 2.4539
+  type: 'test'
+  ...
+# Subtest: attachments.add refuses home, a full plugin, a failed stage and a session switch
+ok 11 - attachments.add refuses home, a full plugin, a failed stage and a session switch
+  ---
+  duration_ms: 1.1956
+  type: 'test'
+  ...
+# Subtest: work view appends two native marks before render without reading or replacing the selection
+ok 12 - work view appends two native marks before render without reading or replacing the selection
+  ---
+  duration_ms: 12.4574
+  type: 'test'
+  ...
+# Subtest: only the authenticated async invoke route reserves view.captureRegion
+ok 13 - only the authenticated async invoke route reserves view.captureRegion
+  ---
+  duration_ms: 5.3544
+  type: 'test'
+  ...
+# Subtest: panel and docked view capture only their own viewport and return a live PNG
+ok 14 - panel and docked view capture only their own viewport and return a live PNG
+  ---
+  duration_ms: 1.4776
+  type: 'test'
+  ...
+# Subtest: CSS edges use sender zoom and native output is resized to the requested size
+ok 15 - CSS edges use sender zoom and native output is resized to the requested size
+  ---
+  duration_ms: 0.6318
+  type: 'test'
+  ...
+# Subtest: rejects malformed, oversized, targeting and out-of-view requests before capture
+ok 16 - rejects malformed, oversized, targeting and out-of-view requests before capture
+  ---
+  duration_ms: 0.7744
+  type: 'test'
+  ...
+# Subtest: rejects subframes, navigation, unrelated documents and invisible or revoked senders
+ok 17 - rejects subframes, navigation, unrelated documents and invisible or revoked senders
+  ---
+  duration_ms: 0.7287
+  type: 'test'
+  ...
+# Subtest: limits overlap globally and per sender, discards stale results and releases slots after failure
+ok 18 - limits overlap globally and per sender, discards stale results and releases slots after failure
+  ---
+  duration_ms: 0.4673
+  type: 'test'
+  ...
+# Subtest: process grants are independent, owner-bound, revocable and generation-local
+ok 19 - process grants are independent, owner-bound, revocable and generation-local
+  ---
+  duration_ms: 205.2265
+  type: 'test'
+  ...
+# Subtest: workspace switch cannot revive old ids; linked and replaced roots fail closed
+ok 20 - workspace switch cannot revive old ids; linked and replaced roots fail closed
+  ---
+  duration_ms: 71.2866
+  type: 'test'
+  ...
+# Subtest: strict input, both grants, activation and both userSelected declarations required
+ok 21 - strict input, both grants, activation and both userSelected declarations required
+  ---
+  duration_ms: 237.6707
+  type: 'test'
+  ...
+# Subtest: a plugin view destroyed by Electron clears its registration and can reopen
+ok 22 - a plugin view destroyed by Electron clears its registration and can reopen
+  ---
+  duration_ms: 1.6895
+  type: 'test'
+  ...
+# Subtest: moving a live view preserves the page, honors visibility and releases the native window
+ok 23 - moving a live view preserves the page, honors visibility and releases the native window
+  ---
+  duration_ms: 2.8252
+  type: 'test'
+  ...
+# Subtest: only a trusted gesture in a view can request a placement change
+ok 24 - only a trusted gesture in a view can request a placement change
+  ---
+  duration_ms: 6.1934
+  type: 'test'
+  ...
+# Subtest: only submitted opaque IDs reach the active granted owner, without unrelated text
+ok 25 - only submitted opaque IDs reach the active granted owner, without unrelated text
+  ---
+  duration_ms: 1.7317
+  type: 'test'
+  ...
+# Subtest: delegate attribution is scoped to the active task and disappears on stop
+ok 26 - delegate attribution is scoped to the active task and disappears on stop
+  ---
+  duration_ms: 0.2645
+  type: 'test'
+  ...
+# Subtest: the three-column budget protects MainChat and collapses the sidebar at the threshold
+ok 27 - the three-column budget protects MainChat and collapses the sidebar at the threshold
+  ---
+  duration_ms: 1.329
+  type: 'test'
+  ...
+# Subtest: the expanded sidebar collapses as soon as MainChat reaches 450px
+ok 28 - the expanded sidebar collapses as soon as MainChat reaches 450px
+  ---
+  duration_ms: 0.1947
+  type: 'test'
+  ...
+# Subtest: a collapsed sidebar exposes the full dynamic right-column budget
+ok 29 - a collapsed sidebar exposes the full dynamic right-column budget
+  ---
+  duration_ms: 0.0946
+  type: 'test'
+  ...
+# Subtest: sidebar reopen spends right-panel width before using the 460px target
+ok 30 - sidebar reopen spends right-panel width before using the 460px target
+  ---
+  duration_ms: 0.121
+  type: 'test'
+  ...
+# Subtest: the compact width stays representable for the reopen path
+ok 31 - the compact width stays representable for the reopen path
+  ---
+  duration_ms: 0.1493
+  type: 'test'
+  ...
+# Subtest: a narrow sidebar reopen only lends panel width
+ok 32 - a narrow sidebar reopen only lends panel width
+  ---
+  duration_ms: 0.1641
+  type: 'test'
+  ...
+# Subtest: space returning to a reopened sidebar goes back to the panel first
+ok 33 - space returning to a reopened sidebar goes back to the panel first
+  ---
+  duration_ms: 0.1969
+  type: 'test'
+  ...
+# Subtest: without a loan the panel asks for its preferred width
+ok 34 - without a loan the panel asks for its preferred width
+  ---
+  duration_ms: 0.0762
+  type: 'test'
+  ...
+# Subtest: a resize gesture never starts below its regular minimum or jumps
+ok 35 - a resize gesture never starts below its regular minimum or jumps
+  ---
+  duration_ms: 0.2486
+  type: 'test'
+  ...
+# Subtest: a wide window lets the panel grow past the old fixed cap
+ok 36 - a wide window lets the panel grow past the old fixed cap
+  ---
+  duration_ms: 0.3016
+  type: 'test'
+  ...
+# Subtest: preview mode gives the panel the whole client area beside the sidebar
+ok 37 - preview mode gives the panel the whole client area beside the sidebar
+  ---
+  duration_ms: 0.1473
+  type: 'test'
+  ...
+# Subtest: clamps the work panel to its minimum without a fixed upper bound
+ok 38 - clamps the work panel to its minimum without a fixed upper bound
+  ---
+  duration_ms: 0.0572
+  type: 'test'
+  ...
+# Subtest: clamps the conversation area to its bounded native resize range
+ok 39 - clamps the conversation area to its bounded native resize range
+  ---
+  duration_ms: 0.0574
+  type: 'test'
+  ...
+# Subtest: anchors inner-divider resizing to the conversation width at gesture start
+ok 40 - anchors inner-divider resizing to the conversation width at gesture start
+  ---
+  duration_ms: 0.0556
+  type: 'test'
+  ...
+# Subtest: inner-divider resizing respects the conversation limits
+ok 41 - inner-divider resizing respects the conversation limits
+  ---
+  duration_ms: 0.0462
+  type: 'test'
+  ...
+# Subtest: commits only a changed conversation preview after a completed gesture
+ok 42 - commits only a changed conversation preview after a completed gesture
+  ---
+  duration_ms: 0.0546
+  type: 'test'
+  ...
+# Subtest: accepts only bounded integer conversation widths over IPC
+ok 43 - accepts only bounded integer conversation widths over IPC
+  ---
+  duration_ms: 0.0704
+  type: 'test'
+  ...
+# Subtest: double-click resets the panel to its default width
+ok 44 - double-click resets the panel to its default width
+  ---
+  duration_ms: 0.09
+  type: 'test'
+  ...
+# Subtest: a reset stays inside the live bounds instead of breaching MainChat
+ok 45 - a reset stays inside the live bounds instead of breaching MainChat
+  ---
+  duration_ms: 0.5285
+  type: 'test'
+  ...
+1..45
+# tests 45
+# suites 0
+# pass 45
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2210.7932

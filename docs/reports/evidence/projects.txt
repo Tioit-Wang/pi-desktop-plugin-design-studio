@@ -1,0 +1,10 @@
+2026-12-27T13:24:18Z
+Isolated runtime: { electron: '43.6.0', chrome: '150.0.7871.250' }
+PASS DS-20/10: blank creation, validation, rename, copy, search, archive, restore and non-destructive removal
+PASS DS-06/09/10: migration, offline HTML, named comparisons, single-page restore/undo, protected assets, damaged page isolation
+PASS DS-07/08: drag undo/redo, concurrent element merge, source draft and same-field conflict
+PASS DS-11: independent tabs, clipboard copy, zoom, source cursors and unchanged delivery files across restart
+PASS DS-03/50: directory isolation, invalidated grant, fresh authorization and untrusted import with intact originals
+PASS DS-08/50: interrupted writer, authorized recovery, idempotent reopen, two further saves and full reload
+2026-12-27T13:25:04Z
+exit=0

@@ -1,0 +1,82 @@
+# Design Studio 0.1.0 · Chrome E2E
+
+主控 · 2026-12-27T12:50:56.729Z · Windows x64 10.0.26300 · Node 22.19.0 · Playwright 1.66.1 · Chrome 159.0.8154.113，Vite，默认 1600×1000，专项尺寸单列。`STUDIO_PORT=5398 npm run e2e`，3 workers，78/78 首次通过，失败、跳过、重试、flaky 均为 0，106.76 秒。B 为报告序号，路径相对 e2e/。性能用例通过表示完成采样及功能断言，预算差异见 [性能](performance.md)。
+
+- B1 · `assets.spec.ts:10` · DS-38 批量导入与去重、检索、插入替换、引用保护和全局库重开 · 3410 ms
+- B2 · `assets.spec.ts:36` · DS-38 本地字体状态与 Lucide 中英文检索插入 · 1590 ms
+- B3 · `assets.spec.ts:47` · DS-39 取色、蒙版裁剪副本撤销与参考图说明 · 1632 ms
+- B4 · `board.spec.ts:19` · DS-12 DS-14 缩放后框选、对齐、包围分区，折叠移动后再展开 · 3344 ms
+- B5 · `board.spec.ts:39` · DS-13 设备预设改变真实 iframe 排版，观看倍率不改变文档视口 · 1208 ms
+- B6 · `board.spec.ts:51` · DS-14 DS-15 单击选择、双击进入、画布内手工编辑，图层选择自动进入 · 1618 ms
+- B7 · `board.spec.ts:65` · DS-14 小地图定位、视野回退和跨模式倍率 · 1304 ms
+- B8 · `board.spec.ts:79` · DS-14 Alt 显示间距、从标尺拉出辅助线，关闭标尺不影响选区 · 1213 ms
+- B9 · `board.spec.ts:93` · DS-41 图层元素拖线到另一画布，再从画板删除，不影响已有连线 · 1217 ms
+- B10 · `board.spec.ts:106` · DS-15 DS-49 视口外再返回，活动 iframe 保活并记录真实平移帧样本 · 1006 ms
+- B11 · `components.spec.ts:10` · DS-32 提取真实标题，发布快照、自定义库、停用不破坏页面 · 3057 ms
+- B12 · `components.spec.ts:31` · DS-33 从零创建，Playground 两实例覆盖、更新主组件、禁用和断链 · 2275 ms
+- B13 · `components.spec.ts:55` · DS-34 应用三层品牌变量同步绑定控件，拒绝循环，回读 DESIGN.md · 2095 ms
+- B14 · `components.spec.ts:79` · DS-35 断网运行 Bootstrap 开关及 HTML 移动适配控件，画布包含 MIT 和隔离样式 · 2005 ms
+- B15 · `core.spec.ts:3` · DS-07 DS-09 工具栏插入文字后切换图层，撤销与重做恢复同一元素 · 1522 ms
+- B16 · `document.spec.ts:18` · DS-16 导入源码、自动修复 ID，图层改名换父后仍可选，无效输入保留最后有效版本 · 2813 ms
+- B17 · `document.spec.ts:40` · DS-17 五按钮：检查器只改一个实例，显式改共享规则，再撤销共享变更 · 3087 ms
+- B18 · `document.spec.ts:66` · DS-17 省略根标签的片段：未匹配后代规则不冻结属性栏，编辑撤销不污染兄弟 · 2663 ms
+- B19 · `document.spec.ts:79` · DS-16 动态绑定只读，转换生成独立静态画布，不覆盖原稿 · 2763 ms
+- B20 · `editor.spec.ts:26` · DS-22-B1 图层搜索、隐藏恢复、锁定和解除锁定 · 1265 ms
+- B21 · `editor.spec.ts:35` · DS-22-B2 同层多选、编组、逐层退出、解组和跨父级 · 2788 ms
+- B22 · `editor.spec.ts:47` · DS-23-B1 网格、间距表达式、子项跨度、文本写回与撤销 · 2908 ms
+- B23 · `editor.spec.ts:58` · DS-24-B1 拖动圆角和色标，多重阴影与非法值回退 · 2172 ms
+- B24 · `editor.spec.ts:73` · DS-24-B2 明确切换共享作用域，局部编辑不波及同类元素 · 2544 ms
+- B25 · `editor.spec.ts:85` · DS-25-B1 源码定位、错误版本保护、跨模式恢复和修正同步 · 2768 ms
+- B26 · `exchange.spec.ts:21` · DS-45 静态目录保留相对样式和页面导航，原目录不变，脚本不执行 · 1447 ms
+- B27 · `exchange.spec.ts:39` · DS-45 第三方格式在确认前说明转换和有损范围 · 1079 ms
+- B28 · `exchange.spec.ts:49` · DS-46 倍率 PNG 实际像素、局部导出、整板 PDF 页数 · 3284 ms
+- B29 · `exchange.spec.ts:76` · DS-47 脱离宿主离线打开 HTML、查看器并演示，工程 ZIP 再导入 · 2748 ms
+- B30 · `exchange.spec.ts:93` · DS-48 固定交付基准后添加文字，只下载有关页面差异 · 1892 ms
+- B31 · `history-ui.spec.ts:3` · DS-09 DS-48 命名交付基准，视觉、结构、源码比较与单画布恢复撤销 · 2744 ms
+- B32 · `history-ui.spec.ts:41` · DS-10 DS-09 空白名称不可保存，同版本不覆盖，存储分析不删除记录 · 1166 ms
+- B33 · `home.spec.ts:3` · DS-20 DS-10 空白项目、重命名、复制、搜索、归档恢复和移除 · 4698 ms
+- B34 · `home.spec.ts:40` · DS-21 DS-20 窄屏、键盘取消、视图记忆与模板起步 · 2654 ms
+- B35 · `projects.spec.ts:12` · DS-03 DS-06 DS-08 DS-09 DS-10 迁移离线工程、外改冲突、命名历史与单页恢复 · 986 ms
+- B36 · `prototype.spec.ts:34` · DS-41 配置并重连元素交互，非来源不触发，预览跳转、返回并删除 · 1678 ms
+- B37 · `prototype.spec.ts:54` · DS-42 真实编辑模拟数据、列表和输入绑定，购物车条件与重启隔离 · 2167 ms
+- B38 · `prototype.spec.ts:77` · DS-43 智能过渡无匹配时仍打开跨画布浮层，外部关闭；脚本须授权且不能读父页面或重复触发 · 2411 ms
+- B39 · `prototype.spec.ts:104` · DS-44 命名流程、设备安全区、横竖屏和沉浸返回；独立演示可离线操作和关闭 · 2030 ms
+- B40 · `resources.spec.ts:10` · DS-36 DS-40 移动商店新建、编辑规范、模板导出与升级预览 · 2984 ms
+- B41 · `resources.spec.ts:41` · DS-37 平台与可渲染样板预览独立，明确应用后更新 · 1762 ms
+- B42 · `resources.spec.ts:56` · DS-40 离线清单及不兼容包拒绝 · 1428 ms
+- B43 · `runtime.spec.ts:42` · DS-18 源码加入不受信页面后仍在独立源内运行，禁用脚本、框架与网络 · 1775 ms
+- B44 · `runtime.spec.ts:56` · DS-19 / DS-23 / DS-30 手动选取不生成专家事件，多选与双击改字可撤销 · 1846 ms
+- B45 · `runtime.spec.ts:78` · DS-19 / DS-23 滚动后穿透嵌套目标，移动、尺寸手柄和选框仍对应实际元素 · 2436 ms
+- B46 · `runtime.spec.ts:105` · DS-23 在 Flex 布局拖动改的是源顺序而不是绝对坐标 · 2105 ms
+- B47 · `runtime.spec.ts:117` · DS-19 父侧实测事件报告可定位的溢出、对比度和坏图，忽略隐藏层 · 1705 ms
+- B48 · `shell.spec.ts:16` · DS-11 两个本地工程独立选区、视口与标签，跨项目复制后重开 · 4944 ms
+- B49 · `shell.spec.ts:54` · DS-13 桌面关联源与独立方案、采用及解绑 · 1951 ms
+- B50 · `shell.spec.ts:72` · DS-21 深浅主题不污染画稿，面板记忆与窄屏互斥抽屉 · 1725 ms
+- B51 · `shell.spec.ts:98` · DS-26 命令键盘定位、编辑保护、快捷键冲突和专注模式 · 1888 ms
+- B52 · `shell.spec.ts:129` · DS-51 空白工程搭建登录页、调整布局、源码互改与重开 · 5167 ms
+- B53 · `shell.spec.ts:157` · DS-51 拖绘页面矩形、撤销与右键复制粘贴 · 2222 ms
+- B54 · `system/board-stress.spec.ts:80` · DS-12 六类辅助对象：排版、换行、色块、反向箭头和参考图都留在画板层 · 3522 ms
+- B55 · `system/board-stress.spec.ts:139` · DS-12 混合分区按中心归组，折叠平移、撤销重做、解散再恢复不吞邻居 · 2954 ms
+- B56 · `system/board-stress.spec.ts:182` · DS-12 非整数倍率下调整尺寸、键盘微调与取消编辑，撤销不回退镜头 · 1911 ms
+- B57 · `system/board-stress.spec.ts:217` · DS-15 远离视口时编辑过的长页保留滚动和 DOM，冷画布卸载，返回后重建 · 2297 ms
+- B58 · `system/board-stress.spec.ts:255` · DS-15 关联源编辑与撤销只重载两份文档，解除关联后只更新原稿 · 2336 ms
+- B59 · `system/board-stress.spec.ts:299` · DS-15 主题切换只刷新实际引用品牌变量的画布，不相关变量提交不重载 · 2669 ms
+- B60 · `system/board-stress.spec.ts:323` · DS-15 连续缩放跨越预览阈值，点击预览晋升活动页，另一页回到可交互级 · 1369 ms
+- B61 · `system/horizontal-scroll.spec.ts:64` · 360×650 / 浮动工具栏：横滚往返后点击末项打开添加元素菜单 · 1946 ms
+- B62 · `system/horizontal-scroll.spec.ts:80` · 360×650 / 工程标签：横滚切到首项，再横滚点击末项切回 · 3497 ms
+- B63 · `system/horizontal-scroll.spec.ts:64` · 1400×650 / 浮动工具栏：横滚往返后点击末项打开添加元素菜单 · 1865 ms
+- B64 · `system/horizontal-scroll.spec.ts:80` · 1400×650 / 工程标签：横滚切到首项，再横滚点击末项切回 · 3844 ms
+- B65 · `system/manual.spec.ts:5` · DS-21/26/51 无库双画板登录页：图层、渐变、源码局部互改、窄屏与跨窗口重开 · 11783 ms
+- B66 · `system/manual.spec.ts:29` · DS-18 导入脚本在设计态及拒绝时不运行，单次授权后仍隔离父窗口和宿主 · 1984 ms
+- B67 · `system/performance.spec.ts:119` · DS-49 真实画板性能 10 画布 · 15014 ms
+- B68 · `system/performance.spec.ts:119` · DS-49 真实画板性能 50 画布 · 10661 ms
+- B69 · `system/performance.spec.ts:119` · DS-49 真实画板性能 100 画布 · 12112 ms
+- B70 · `system/performance.spec.ts:119` · DS-49 真实画板性能 300 画布 · 17069 ms
+- B71 · `system/scrollbars.spec.ts:62` · 360×650 / 首页模板中心：滚至末卡并打开新建对话框 · 1541 ms
+- B72 · `system/scrollbars.spec.ts:70` · 360×650 / 组件抽屉：滚至末段并插入实例 · 1836 ms
+- B73 · `system/scrollbars.spec.ts:80` · 360×650 / 组件抽屉：空库无多余滚动 · 1555 ms
+- B74 · `system/scrollbars.spec.ts:94` · 360×650 / 长属性：滚至末项并展开 HTML 属性 · 1959 ms
+- B75 · `system/scrollbars.spec.ts:62` · 1400×760 / 首页模板中心：滚至末卡并打开新建对话框 · 1517 ms
+- B76 · `system/scrollbars.spec.ts:70` · 1400×760 / 组件抽屉：滚至末段并插入实例 · 1973 ms
+- B77 · `system/scrollbars.spec.ts:80` · 1400×760 / 组件抽屉：空库无多余滚动 · 1512 ms
+- B78 · `system/scrollbars.spec.ts:94` · 1400×760 / 长属性：滚至末项并展开 HTML 属性 · 1918 ms

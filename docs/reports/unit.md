@@ -1,0 +1,289 @@
+# Design Studio 0.1.0 · 单元及模块测试
+
+主控 · 2026-12-27T13:16:27Z · Windows x64 10.0.26300 · Node 22.19.0 · Playwright 1.66.1。严格类型检查及内置构建后执行 `DS_REQUIRE_RUNTIME=1 npm test`，283/283，失败、取消、跳过、待办均为 0，耗时 6361.5741 ms。U 为 TAP 序号，不重复累计专项。首轮 279 个名称和序号未变，新增 U280–283。另见 [宿主专项和全量差异](host.md)。
+
+快速视野回退修复后，2026-12-27T13:23:13Z 重建内置版本并再次执行同一命令，283/283 通过，耗时 5570.2017 ms，0 失败/跳过/取消/待办，逐项比对名称和序号一致。
+
+- U1 · 同轮 main 与 ui 可以独立使用相同请求号，不串回执且共用撤销组
+- U2 · ui 不可代替 ux 添加跳转；失败不消耗本角色请求号
+- U3 · 同一角色的请求号跨工具唯一，调用者篡改 created 不污染原回执
+- U4 · 重复的 started 事件不能把未发送的引用补入当轮授权
+- U5 · 同会话两轮重叠时引用归首轮，结束另一轮不吊销首轮授权
+- U6 · 同会话交叉轮次复用请求号，各自成组且未结束的组不可撤销
+- U7 · 30 分钟有效期精确到边界：读操作和已有幂等回执均不续期
+- U8 · 草稿版本号相同但更新时间已变化，发送时也须作废
+- U9 · 开发交付固定草稿快照，普通引用读取新版且交付引用禁止出图
+- U10 · 渲染期间项目变更，拒绝旧像素而非将其标成新版本
+- U11 · 只取消队列中一项，不关闭整个轮次，不消耗请求号
+- U12 · 失效通知同时清理已绑定和未发送的引用，排队写入也要复查
+- U13 · 整轮撤销需要覆盖每个写入范围；另一目标只有只读引用时隐藏并拒绝组
+- U14 · 撤销成功后原请求可重放但不能换请求号二次撤销；ui 也不能代撤
+- U15 · 同轮只读按钮也禁止由宽授权新增该按钮的原型点击行为
+- U16 · 同一画布的两个引用不会共享改版后扩展的画布访问范围
+- U17 · DS-27 单个专家、五角色权限及私有技能资源有效
+- U18 · DS-27/29 规范缺省和实时读取；角色权限与只读引用独立检查
+- U19 · DS-28/30 批建、最小编辑、改版保留原稿，重试幂等且活动可定位
+- U20 · DS-28 组件提取、实例插入与原型入口和跳转在同一工程生效
+- U21 · DS-28/29 禁止脚本外链、危险属性、未知字段、越界目标；批次失败原子回滚
+- U22 · DS-29 绑定会话、发送引用集合及轮次；旧版本、跨会话、撤权后拒绝
+- U23 · DS-29 结构与源码限域、移除表单值/脚本/资源；局部图核实来源、大小与边界
+- U24 · DS-30/31 并行不同目标合并、同字段冲突保留先写；手工改动前后穿插，整轮只撤 AI
+- U25 · DS-31 已锁定、动态、关联画布、逆向冲突均不覆盖用户数据
+- U26 · DS-31 存储失败无历史、重试有效；停止后阻止排队中的操作
+- U27 · DS-29 参考图不授予项目规范权限，规范引用不能反查画布，结构不泄漏表单值
+- U28 · DS-28/31 静态片段、移动、布局及便签批处理；取消与权限撤销阻止异步图像出站
+- U29 · DS-29 同轮多对象：宽画板授权不能覆盖单独绑定的只读元素
+- U30 · DS-38 static SVG stays an image and filenames cannot break out
+- U31 · DS-38 content deduplication, scope separation and deletion guard
+- U32 · DS-38 bilingual multi-term search
+- U33 · DS-39 crop bounds, identity and derivative protection
+- U34 · DS-39 palette groups nearby shades, ignores transparent pixels and ranks by frequency
+- U35 · DS-49 固定工程合法、布局确定、每张画布可定位且有真实元素
+- U36 · DS-49 最近秩 P95 不重排原序列，不忽略坏样本
+- U37 · DS-49 FPS 按实际区间而非帧数或平均瞬时速率，拒绝无效时序
+- U38 · DS-49 失效事件与受影响画布分别计数，超标如实列出
+- U39 · DS-12 分区命中包含右下边界，框选只接触边缘不算相交
+- U40 · DS-12 重叠分区优先最上层，折叠后空出命中区域且不改变层序
+- U41 · DS-12 显式框组只绑定指定画布，不吸入重合的便签与未选画布
+- U42 · DS-12 跨区箭头按目标画布归属；折叠隐藏跟随目标，解散保留锚点
+- U43 · DS-12 便签拖出边界会脱组，绑定画布的评论自由拖动不改目标
+- U44 · DS-12 锁定分区拒绝整体移动和内部重排，不影响同一次移动的独立对象
+- U45 · DS-12 局部排列跨两个分区时按各自父级留白，独立画布和非选中成员不动
+- U46 · DS-12 全局排列把折叠分区当整体，隐藏成员和辅助图仍保持相对位移
+- U47 · DS-12 空间不足的垂直分布从最上方开始消除重叠，保留不同宽度与横坐标
+- U48 · DS-12 辅助线与边沿等距时保留辅助线，另一轴仍可独立吸附更近的中心
+- U49 · DS-12 负坐标网格吸附严格小于六屏幕像素，缩放变更会改变世界步长
+- U50 · DS-12 大幅滚轮缩放在上下限仍锚定光标，带横向增量的 Shift 平移不丢纵轴
+- U51 · DS-15 成为 Live 取短边 68px，保留挂载只需 48px，Preview 无保留特权
+- U52 · DS-15 离屏缓冲使用 360 屏幕像素严格边界，冷对象和仅有协作标记的不预热
+- U53 · DS-15 Warm 配额按最近编辑顺序挤出邻近旧帧，不能复活已卸载的远端帧
+- U54 · DS-15 同屏超额优先协作和最近编辑的微型画布，Active 不挤占八个 Live 槽
+- U55 · DS-15 轻微平移时已加载帧优先于稍近的新帧，越过距离优势后释放槽位
+- U56 · DS-15 折叠与显式隐藏优先于 Active、最近编辑和协作保活，旧缓存不得泄回
+- U57 · DS-15 缺失变量的嵌套回退可追踪，新增主变量和移除回退仅改变实际引用集
+- U58 · DS-15 对共享变量分叉去重，切断一支后仍保留另一支的传递依赖
+- U59 · DS-15 从跨画板链尾改字只同步同源三帧，恰好相同的独立源和视口尺寸不变
+- U60 · DS-15 解绑中间节点的同次编辑只传播到下游，不反写原始分支
+- U61 · DS-15 同一事务对两个共享视口写入不同内容时整体回滚，独立画布也不部分提交
+- U62 · DS-15 共享源下游被锁定时拒绝同步写入，但不阻止上游独立调整视口尺寸
+- U63 · DS-12 删除源画布只清除相关连线、流程和批注锚点，保留跨板下游的有效关联
+- U64 · DS-41 重连跨板边拒绝冒用来源与隐藏目标，成功后清理旧目标元素而保留触发条件
+- U65 · DS-41 反向竖直连线落到目标底边，悬空拖线仍终止于指针而非假想矩形
+- U66 · DS-13 跨画板采用方案仅替换同组胜者，无组画布不能撤销已有采用状态
+- U67 · DS-12 分区包含辅助对象，折叠和跨区移动保持原相对位置，解散不删源
+- U68 · DS-12 DS-14 不等高画布避开锁定障碍；对齐、间距与负向框选
+- U69 · DS-13 独立方案采用唯一，关联视口保留绑定，拖动尺寸有界
+- U70 · DS-14 XYFlow 适应视口保留标题和底部工具区；连续缩放逆映射不漂移
+- U71 · DS-14 触控板的像素、行、页增量与 6 屏幕像素吸附阈值
+- U72 · DS-15 DS-49 固定 10/50/100/300 画布预算、交互保活、滞回及远端回收
+- U73 · DS-15 DS-49 共享 token 递归依赖变化只使相关画布失效；统计连续帧区间和 P95
+- U74 · DS-30 项目独立、角色并发、乱序去重和过期清理
+- U75 · DS-41 元素跨画板拖线，重连保留交互，拒绝断链且不混入说明箭头
+- U76 · capture refuses invalid requests and never invents a host result
+- U77 · DS-46 measurements reject absent and hidden targets, preserve fractional bounds and clean up every iframe
+- U78 · capture uses visible pixels, tiles a script-free sandbox and cleans up on errors
+- U79 · DS-32 无库提取与原位关联、同名冲突、继承/优先、停用不删除源码、生成组件画板
+- U80 · DS-32 发布快照跨项目使用，复制嵌套、素材、变量闭包且不覆盖已有变量
+- U81 · DS-33 真实 commit 同步各画布及关联视口，保留覆盖、元素 ID，断开只影响指定实例
+- U82 · DS-33 插槽转义、数值校验、防循环及缺失组件
+- U83 · DS-34 三层别名与回退、循环/非法反向、品牌切换保留原稿和其它变量、规范写入
+- U84 · DS-35 所有框架的真实可编辑控件、官方离线 CSS 版本、MIT、样式隔离和可交付 HTML
+- U85 · DS-32/33 按需提取页面静态规则，保留内部链接 ID，不复制不相关款式
+- U86 · only requests design.items and returns native marks with unchanged send text
+- U87 · no guessed session on old hosts, no dispatch for canceled searches
+- U88 · drops late replies, re-queries bare @ and never reuses a previous result
+- U89 · failed or malformed responses leave native candidates alone
+- U90 · does not displace another @ provider or swallow unrelated registration errors
+- U91 · DS-06 迁移保留稳定身份、原件与扩展数据，拒绝损坏和未来版本
+- U92 · DS-07 原子事务、修改后隔离、关联视口双向同步、锁定
+- U93 · DS-07 DS-31 同画布按元素、属性和样式声明合并，保留原始注释
+- U94 · DS-31 同字段或删除与编辑冲突不覆盖，跨项目拒绝
+- U95 · DS-09 结构差异按身份定位，顺序确定，忽略时间和版本
+- U96 · DS-09 DS-31 序列化历史按意图撤销与重做，保留后续同元素编辑，冲突拒绝
+- U97 · DS-07 DS-31 撤销插入不删除后续兄弟节点，修改过的目标不能回滚
+- U98 · DS-16 完整源不改变注释、脚本、空白、大小写、属性顺序及已有标识
+- U99 · DS-16 重复元素 ID 保留第一项、修复同标签重复属性和非法 ID
+- U100 · DS-16 复制重映射元素引用、CSS 选择器而非脚本和普通属性
+- U101 · DS-16 无效输入拒绝写入；兼容无 DOCTYPE、可省略结束标签和 SVG
+- U102 · DS-16 动态分级、后代保护、静态页面脚本不阻断正常编辑
+- U103 · DS-17 局部属性文本安全转义、不销毁子节点和原注释
+- U104 · DS-17 插入到 body 和父级，先处理新片段冲突；替换、移动保持其他节点身份
+- U105 · DS-17 五个同类按钮实例覆盖和显式共享范围互不污染，保留条件规则
+- U106 · DS-17 内联重复声明、变量大小写、分号、注释、优先级与清除
+- U107 · DS-17 层叠来源追溯、继承和变量、未知情况不伪造
+- U108 · DS-17 共享追加、重复优先级和删除，错误回滚
+- U109 · DS-17 内联修改保留无关 HTML 实体、CRLF、引号
+- U110 · DS-17 表格行与单元格在 HTML5 上下文里插入并补 ID
+- U111 · DS-17 组合选择器共享范围覆盖所有匹配分支、祖先和直接子级
+- U112 · DS-21 切换到已删除画板时定位第一张可见画布，清除跨板选择
+- U113 · DS-22 局部删除后多选剔除失效元素；退回单选时不保留伪多选
+- U114 · DS-22 非连续编组只移动选中根，不卷入间隔节点或重复嵌套子项
+- U115 · DS-22 解组识别属性引号内的大于号，保留内层编组和原始实体
+- U116 · DS-22 显示导入元素时同时清理 hidden 和 visibility 而不丢失 grid
+- U117 · DS-13 删除分区只解除归属，保留其他分区及画布位置
+- U118 · DS-13 从关联视口继续派生时直接指向源画布，几何和编辑标记不串联
+- U119 · DS-17 插入含冲突标识的子树返回新根而非旧节点或新子项
+- U120 · DS-24 同位置硬分界色标在方向解析和再次序列化后不反色
+- U121 · DS-25 外部写入优先于失效草稿诊断，外部内容恰好等于草稿则自动收敛
+- U122 · DS-41 删除子树只清理其后代作为触发源或落点的交互，不误删同名异页元素
+- U123 · DS-41 批量删画布一并清理跨板流程入口、连线及批注目标，不删独立流程
+- U124 · DS-41 同页多个延时交互按定时器标识分派，过期标识无副作用
+- U125 · DS-41 按键过滤先于最近元素匹配；不匹配的子项不吞掉画布快捷键
+- U126 · DS-42 同一输入先绑定再计算数据，排在前面的视觉动作也读取本次新值
+- U127 · DS-42 模拟数据触及数组上限时保留第 1000 项，拒绝再追加和外部对象串改
+- U128 · DS-42 页面初值和状态受保护，允许更新当前页的嵌套字段但不回写种子
+- U129 · DS-43 从浮层跳转后返回底页而非已关闭的浮层，并恢复底页状态
+- U130 · DS-43 导航历史仅保留最近 256 次，原地跳转不挤掉有效返回项
+- U131 · DS-43 智能动画跳过亚像素噪声，恰好半像素的移动仍应用变换
+- U132 · DS-22-U1 祖先路径、去重、父子归一化和源顺序
+- U133 · DS-22-U2 祖先锁定、隐藏恢复原 display 值
+- U134 · DS-22-U3 编组与解组保留内容、标识和空白，拒绝跨父级
+- U135 · DS-23-U1 上下重排和跨容器移入，防止循环
+- U136 · DS-23-U2 布局切换清除互斥值、网格跨度和等比分配写回
+- U137 · DS-24-U1 表达式、精度、负值、单位和混合值
+- U138 · DS-24-U2 颜色与 alpha 转换，渐变节点有序及非法输入
+- U139 · DS-24-U3 多重阴影颜色嵌套和内阴影
+- U140 · DS-24-U4 局部覆盖、共享作用域和变量解析
+- U141 · DS-25-U1 UTF-16 区间最深命中、半开边界和最小文本补丁
+- U142 · DS-25-U2 非法草稿、修正、恢复及外部版本冲突
+- U143 · DS-45 目录递归依赖、CSS 相对路径与往返页面交互，不改原数据
+- U144 · DS-45 路径越界、重名、体积、CRC、CSS 循环和主动 SVG 拒绝
+- U145 · DS-45 Figma、Sketch、Penpot 保留真实尺寸和转义文本，明确报告损耗
+- U146 · DS-46 倍率、长页完整切片、文件名冲突、被动矢量和字体授权
+- U147 · DS-47 工程 ZIP 与磁盘包双向互通，保留真实源、素材、关联和校验
+- U148 · DS-47 静态目录重新导入导航、查看器隔离与注入安全
+- U149 · DS-48 引用固定版本；令牌到组件到实例传递影响，仅交付相关文件和删除清单
+- U150 · DS-07/08 an undo echoed with the preceding external label must not consume another undo slot
+- U151 · DS-08 duplicate watcher snapshots do not reset redo or inflate history
+- U152 · DS-08 equal revision and timestamp still allow a genuine external HTML edit
+- U153 · DS-08 an older non-watcher notification cannot be replayed by its label
+- U154 · DS-08/44 identical save replies preserve a running preview and edits made in flight
+- U155 · DS-17 片段：不存在的祖先有限返回，多根节点层叠和继承一致
+- U156 · DS-17 仅 body：不存在的祖先有限返回，多根节点层叠和继承一致
+- U157 · DS-17 仅 html：不存在的祖先有限返回，多根节点层叠和继承一致
+- U158 · DS-17 完整文档：不存在的祖先有限返回，多根节点层叠和继承一致
+- U159 · DS-09 单画布恢复保留无关编辑，恢复可撤销，检查后新写入拒绝覆盖
+- U160 · DS-09 关联同步冲突阻断，独立方案分配新身份且不写原稿
+- U161 · DS-09 画板、变量、工程范围互不混淆，阻止锁定和悬空连线
+- U162 · DS-48 组件恢复更新引用实例，不更改交付快照
+- U163 · DS-10 DS-48 30 天边界、素材复用、命名及交付保护
+- U164 · DS-20 名称验证与首张空白画布
+- U165 · DS-20 DS-10 复制项目独立且保留内部引用、避开重名
+- U166 · DS-20 DS-10 搜索、最近打开、排序和收藏排除归档，不改源列表
+- U167 · DS-21 视图记忆对损坏的偏好安全降级
+- U168 · rejects missing, copyleft and unreviewed grants, including ambiguous alternatives
+- U169 · offline NOTICE and inventory are deterministic, complete and linked to real files
+- U170 · DS-01: stable plugin identity, entry points and least-privilege grants
+- U171 · DS-54: expert prompts and offline skills resolve from the plugin root
+- U172 · DS-01/54: built runtime matches source manifest and resolves offline assets
+- U173 · PDF preserves page order, physical size, RGB scanlines and binary byte offsets
+- U174 · PDF rejects empty documents, invalid scale and malformed snapshots
+- U175 · DS-44 增量轮询不重置导航和运行数据；同版本新指令切换入口并隔离旧运行
+- U176 · DS-44 在途更新也受暂停约束；恢复只应用最新版本且不重新指定入口
+- U177 · DS-02/44 不跨工程复用快照；过期指令和同序号其他工程不能替换正在播放的工程
+- U178 · DS-02/44 请求失败可重试；不并发轮询，关闭后丢弃迟到响应并释放快照
+- U179 · DS-03 新建工程只能创建获准的末级目录，不能补建不存在的父级
+- U180 · DS-03 复用同一路径 64 次，旧授权不得读取新目录的同名文件
+- U181 · DS-03 同路径换目录后既有 Root 不能读取新文件或建立写入子目录
+- U182 · DS-06 JSON 的 UTF-8 BOM 可读取，源码中的 BOM 和 CRLF 则必须逐字保留
+- U183 · DS-06 无填充 base64 素材按完整 URL 匹配，不截断前缀相同的未声明值
+- U184 · DS-06 损坏的 base64 不得按宽松解码规则发布一部分字节
+- U185 · DS-06 画板内的组件源不能借用另一合法页面的受管路径
+- U186 · DS-08 删除画布及素材只移除旧清单管理的文件，同目录用户附件保留
+- U187 · DS-08 新增资源与目录中未知文件同名时整次提交中止，不先改其他源文件
+- U188 · DS-08 跨画板多级关联源丢失只报一次；即使基线正确也不准用占位页修复
+- U189 · DS-08 连续保存返回的指纹可直接用于下一次编辑，关闭再开仍与最终版本一致
+- U190 · DS-08 活跃进程持锁时读写都不能抢锁；所有者释放后才可继续
+- U191 · DS-08 预提交之外的依赖已变更时恢复整体拒绝，不提前发布首条记录
+- U192 · DS-08 名称符合格式但没有被目标清单引用的恢复文件也不能写入
+- U193 · DS-08 恢复记录中的大小写别名不能两次写同一文件
+- U194 · DS-09 全工程恢复生成新草稿，完整回退多类数据而不改变当前工程和历史原件
+- U195 · DS-09 即使两个项目包含同 ID 画布和同名快照也不能跨项目恢复
+- U196 · DS-09 当前工程已有依赖该源的关联画布时不得孤立回退源画布
+- U197 · DS-09 快照画布所属分区已删除时拒绝恢复，不生成悬空分区引用
+- U198 · DS-09 历史目录不能反向用作新工程根，已有快照仍可正常读取
+- U199 · DS-09 快照更名去首尾空白，超长更名失败不能覆盖上一个合法名称
+- U200 · DS-09 引用对象均正确但目录版本号与工程不一致时拒绝快照
+- U201 · DS-10 清理的预检有一个对象损坏也不得发布目录或删除其他候选
+- U202 · DS-10 跨项目共享对象只计一次，清理仅释放独占字节且不碰目录外来对象
+- U203 · DS-06 开放目录跨目录复制、同名独立、关联共享、可读源码与二进制相对引用
+- U204 · DS-06 DS-08 旧版只在保存时迁移，拒绝未来版本、坏索引和路径伪造
+- U205 · DS-03 DS-06 拒绝相对根、保留名、大小写冲突、目录链接、硬链接与越界 id
+- U206 · DS-08 新建不覆盖，跳版本、并发写、同版本外改和独立编辑器基线保护
+- U207 · DS-06 DS-08 隔离缺失页和坏 UTF-8，缺失素材不丢其他页、禁止占位覆盖
+- U208 · DS-03 DS-08 两个目录自写静默、外部增删改通知、监听可释放
+- U209 · DS-08 子进程写入中途退出，重启恢复、重复重放幂等，外改与坏日志不覆盖
+- U210 · DS-09 DS-10 历史与工程分离、命名与交付保护、30 天清理和按页恢复依赖校验
+- U211 · DS-41 元素跨板跳转和返回；忽略断链、错误事件、普通箭头与孤立来源
+- U212 · DS-42 购物流程组合数据和条件，页面作用域、状态、输入及重启隔离
+- U213 · DS-42 条件不是脚本，拒绝原型链写入和非法算术
+- U214 · DS-43 选最近触发源、单一视觉动作、重复浮层防护和逐层关闭
+- U215 · DS-43 智能匹配计算平移缩放，缺失、零面积或相同几何回退淡入
+- U216 · DS-43 默认文档禁执行用户 JS，授权副本仍阻止外链和危险导航；离线 JSON 不逃逸
+- U217 · DS-44 设备方向、安全区、画布回退、流程与空工程
+- U218 · DS-04/29/52 @ 精确名称优先于父节点合并文本；只授予目标读取权限，禁止跨会话重用
+- U219 · 本地扫描隔离损坏、标识错配和目录链接；忘记不删源，重启不重载
+- U220 · 仅授权目录，拒绝路径、同名覆盖和重复 id；多个目录独立撤权
+- U221 · 手动跳版、AI 相邻版本和并发 CAS；自写不回响，外改合并或冲突
+- U222 · 损坏页只读告警，快照按 30 天保留交付与命名版本
+- U223 · 模板大小按 UTF-8 字节计算，恰好 4 MiB 可导入，多一个字节拒绝
+- U224 · 模板元数据允许 200 字符，拒绝超长来源
+- U225 · 发行号需为正安全整数，不能截断小数或不精确整数
+- U226 · 工程版本单独校验，不因外层模板版本兼容而放行
+- U227 · 流程起始画布失效时拒绝模板，即使所有跳转目标仍在
+- U228 · 模板禁止引用未嵌入的外部素材
+- U229 · 模板库区分初次使用、损坏容器及单条损坏记录
+- U230 · 同名不同编号模板并存，同编号更新不改变传入列表
+- U231 · 两份模板副本各自重建变体组但保留组内关系及局部热点
+- U232 · SVG 接受本地渐变引用及 UTF-8 声明，拒绝额外根节点
+- U233 · SVG 解码后的 1000000 字节上限独立于文件上传上限
+- U234 · 单图超过 8 MiB 时在读取和解码前失败
+- U235 · 同一标识不同内容不应覆盖已有图片
+- U236 · 删除时校验快照内容，旧记录不能删除已替换的同编号图片
+- U237 · 主色采样保留 alpha 128、排除 127，最多返回六组颜色
+- U238 · DS-36 离线模板包含可编辑节点，移动购物流程目标和热区真实存在
+- U239 · DS-36 快照与原件独立，重建关联视口、交互、流程和分组引用
+- U240 · DS-37 平台尺寸、触控与安全区可独立组合，风格有离线样板
+- U241 · DS-40 逐资源声明与实际目录一致，防重复、缺失来源和许可
+- U242 · DS-36 DS-40 错误路径、许可、断链、版本和降级拒绝，升级不影响旧项目
+- U243 · DS-18 stale document cannot use the same WindowProxy after replacement
+- U244 · DS-18 read-only views admit measurements but no edits or selections
+- U245 · DS-19 fractional and clipped geometry remains valid; unbounded measurements do not
+- U246 · DS-19 nested scrolling only references current nodes, with a bounded snapshot
+- U247 · DS-19 diagnostics reject unrecognized categories and oversized detail
+- U248 · DS-19 measurement styles admit exactly 100 named values and no arbitrary nested payload
+- U249 · DS-22 selection is atomic when a locked, duplicate or stale ID is present
+- U250 · DS-23 valid sibling movement does not grant reparenting into a locked container
+- U251 · DS-23 negative offsets are geometry, negative dimensions and excess precision are not
+- U252 · DS-23 oversize text rejected without silently truncating Unicode
+- U253 · DS-05 element and explicit crop resolutions cannot be combined
+- U254 · DS-05 right and bottom edges are inclusive but not extendible
+- U255 · DS-05 fractional preview scale never bypasses the export scale whitelist
+- U256 · DS-46 fractional dimensions round once, adjacent strips cover every scanline exactly once
+- U257 · DS-46 reject over-budget pixel area even when each axis fits
+- U258 · DS-45 NFC and case aliases cannot overwrite an imported asset
+- U259 · DS-45 archive reader respects Uint8Array offsets, preserves empty files and Chinese paths
+- U260 · DS-45 file-count ceiling enforced before adding an extra entry
+- U261 · DS-47 export names cannot collide with reserved devices or Unicode aliases
+- U262 · DS-18 默认预览：解析文档而非正则剥标签，禁止外联、事件、危险导航与嵌套上下文
+- U263 · DS-18 数据图片、SVG 局部引用保留；只有显式授权的无桥预览能包含原生脚本
+- U264 · DS-18 设计态只运行 nonce 绑定的受控逻辑，重解析后脚本完整且可编译
+- U265 · DS-18 / DS-23 必须匹配来源窗口、独立源、通道、目标和写权限；拒绝额外字段与 CSS 注入
+- U266 · DS-19 只接受有界测量、样式、真实目标的问题和滚动位置；只读时也可检查
+- U267 · DS-30 只展示相同项目和画布的真实近期事件，丢弃过期与错误时间
+- U268 · DS-19 运行时实测规则：中心覆盖、纯色对比、溢出、坏图、隐藏和忽略
+- U269 · DS-21 scroll hold lasts 300ms from the last event, not the first
+- U270 · DS-21 nested panels have independent holds and do not mark unrelated surfaces
+- U271 · DS-21 closing the view cancels pending hides, clears marks and removes the listener
+- U272 · DS-21 a PI panel owning the scrolling marker does not get a second timer
+- U273 · DS-11 复制工程依赖但不覆盖目标已有变量，原项目不变
+- U274 · DS-13 从关联视口修改双向同步；独立方案不联动；删除源后保留副本
+- U275 · DS-26 组合输入和文本焦点不触发；重复绑定拒绝且保留原表
+- U276 · DS-51 只读祖先阻止删除，插入后保留有效元素选择
+- U277 · 并行工作时段取并集，停工间隔、未完成时段不计入
+- U278 · 拒绝漏需求、依赖成环和无证据的验收状态
+- U279 · CLI 端到端：真实进程读取临时台账、二次同步 SQLite，错误更新不污染上次有效数据
+- U280 · DS-46 无宿主时所有图片均使用安全离线渲染
+- U281 · DS-46 有宿主时透明 PNG、WebP 和 SVG 不使用白底合成截图；JPEG、PDF 仍使用宿主
+- U282 · DS-10 清理仅释放 Warm，不清除选区和可见内容，重复清理幂等
+- U283 · DS-10 释放后的离屏画布不因历史最近编辑自动复活，回到视口时重建

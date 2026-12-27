@@ -1,0 +1,7 @@
+$ node scripts/electron/capture.mjs
+2026-12-27T15:06:40.684Z
+Zoom 1.25 live crop: { x: 801, y: 187, width: 32, height: 32 } #b65b16
+PASS hidden window rejected, same live pixels after show
+PASS DS-05/46: 560px scroll, live PNG before/after, viewport and child isolation, rate/overlap guard, all 476160 long-page pixels match six bands
+
+exit=0 elapsedMs=14059

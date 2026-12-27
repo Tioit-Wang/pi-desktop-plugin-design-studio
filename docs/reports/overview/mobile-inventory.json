@@ -1,0 +1,535 @@
+{
+  "summary": {
+    "id": "demo-mobile",
+    "name": "手机软件（手机参考）",
+    "revision": 0,
+    "boards": 3,
+    "frames": 11,
+    "flows": 6,
+    "links": 71,
+    "definitions": 14,
+    "assets": 5,
+    "builtins": 10,
+    "libraries": [
+      "Vant",
+      "Ionic",
+      "自研 iOS"
+    ],
+    "business": [],
+    "instances": 13
+  },
+  "pictures": [
+    {
+      "id": "mb-a-art-cruise",
+      "name": "浦江夜航 · 丝网印主海报",
+      "path": "assets/mb-a-art-cruise.webp",
+      "sha256": "654115f7a1445ea41cafb995ec1065ec0cf554a430b0b28ae3b28df091653d7d",
+      "uses": [
+        {
+          "frame": "mb-f-discover",
+          "element": "mb-art-hero",
+          "alt": "浦江夜航主海报：深蓝江面、青绿水波与向日黄圆月下的夜游船"
+        },
+        {
+          "frame": "mb-f-detail",
+          "element": "mb-art-detail",
+          "alt": "浦江夜航丝网印海报：深蓝夜空、青绿波纹与向日黄圆月"
+        }
+      ]
+    },
+    {
+      "id": "mb-a-art-cinema",
+      "name": "暗房显影 · 胶片体验展缩略图",
+      "path": "assets/mb-a-art-cinema.webp",
+      "sha256": "776f49ed4a574dc7fd49a0ffd9d91d6dfd0649607e4141e87d3c0997936b6767",
+      "uses": [
+        {
+          "frame": "mb-f-discover",
+          "element": "mb-art-cinema",
+          "alt": "暗房显影 · 胶片体验展海报缩略图"
+        }
+      ]
+    },
+    {
+      "id": "mb-a-art-market",
+      "name": "梧桐市集 · 夏日手作场缩略图",
+      "path": "assets/mb-a-art-market.webp",
+      "sha256": "add252dbc6d653fdd25bc0c597a30a30525190b90f83c0bb98a94d66516940f1",
+      "uses": [
+        {
+          "frame": "mb-f-discover",
+          "element": "mb-art-market",
+          "alt": "梧桐市集 · 夏日手作场海报缩略图"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "mb-flow-book",
+      "name": "预约一场城市夜游",
+      "start": "mb-f-discover",
+      "device": "phone",
+      "description": "点首页海报「浦江夜航」看详情 →「选场次 · 预约」→ 换场次、加减人数、修改入场人 →「确认预约」→ 成功页「查看票夹」→ 在票夹「退订并清空票夹」看空状态，再「恢复演示票」或点底部「发现」返回"
+    },
+    {
+      "id": "mb-flow-fav",
+      "name": "收藏与快速筛选浮层",
+      "start": "mb-f-discover",
+      "device": "phone",
+      "description": "在首页点活动右侧爱心收藏，再点底部「筛选」打开本周速览：切换类型、区域和收藏 →「回到发现」关闭浮层 → 点海报进详情看收藏是否同步；浮层底部「深色详情预览」可看深色方案"
+    },
+    {
+      "id": "mb-flow-empty",
+      "name": "票夹空状态与恢复",
+      "start": "mb-f-tickets",
+      "device": "phone",
+      "description": "票夹页点「退订并清空票夹」切换到空状态与插画，再点「恢复演示票」或「去发现活动」；重新预约后进入票夹会直接显示新票根"
+    },
+    {
+      "id": "mb-flow-dark",
+      "name": "深色详情到预约",
+      "start": "mb-f-dark",
+      "device": "phone",
+      "description": "深色活动详情：右上角切换收藏，点「选场次 · 预约」进入预约，左上角返回箭头可切回浅色详情"
+    },
+    {
+      "id": "mb-flow-components",
+      "name": "组件规范与可点示例",
+      "start": "mb-f-components",
+      "device": "phone",
+      "description": "浏览四个主组件与间距、触控规范：点活动条目里的活动标题可查看详情示例，点右侧爱心切换收藏状态；色板、圆角与安全区见「色彩与令牌」画布。"
+    },
+    {
+      "id": "mb-flow-kits",
+      "name": "移动组件实战：从控件陈列到预约提醒",
+      "start": "mb-kit-a",
+      "device": "phone",
+      "description": "打开后先看 A 页的按钮、单元格与分段选择陈列：点 Vant 主按钮或次要按钮都能进入 B 页的预约提醒个人设置。勾选到场提醒、改期通知，切换提前量与提醒渠道，预览卡、标签与行内反馈会随操作即时更新；点「返回组件陈列」回到 A 页，设置仍然保留；点「保存并去发现活动」跳到发现首页。全部为演示数据，不会真实发送通知。"
+    }
+  ],
+  "frames": [
+    {
+      "id": "mb-f-discover",
+      "name": "01 发现首页",
+      "board": "01 · 发现与预约主流程",
+      "source": "frames/mb-f-discover/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "mb-f-detail",
+      "name": "02 活动详情",
+      "board": "01 · 发现与预约主流程",
+      "source": "frames/mb-f-detail/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "mb-f-book",
+      "name": "03 选场次",
+      "board": "01 · 发现与预约主流程",
+      "source": "frames/mb-f-book/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "mb-f-success",
+      "name": "04 预约成功",
+      "board": "01 · 发现与预约主流程",
+      "source": "frames/mb-f-success/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "mb-f-tickets",
+      "name": "05 票夹",
+      "board": "01 · 发现与预约主流程",
+      "source": "frames/mb-f-tickets/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "mb-f-filter",
+      "name": "浮层 · 本周速览",
+      "board": "01 · 发现与预约主流程",
+      "source": "frames/mb-f-filter/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "mb-f-dark",
+      "name": "06 深色详情",
+      "board": "02 · 深色、组件与令牌",
+      "source": "frames/mb-f-dark/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "mb-f-components",
+      "name": "07 组件规范",
+      "board": "02 · 深色、组件与令牌",
+      "source": "frames/mb-f-components/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "mb-f-tokens",
+      "name": "08 色彩与令牌",
+      "board": "02 · 深色、组件与令牌",
+      "source": "frames/mb-f-tokens/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "mb-kit-a",
+      "name": "A · 控件陈列",
+      "board": "移动组件实战",
+      "source": "frames/mb-kit-a/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": [
+            {
+              "id": "mb-kit-next",
+              "library": "Vant",
+              "definition": "kit-vant-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "下一步 · 去设预约提醒"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "mb-kit-b"
+                }
+              ]
+            },
+            {
+              "id": "mb-kit-next-alt",
+              "library": "Vant",
+              "definition": "kit-vant-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "次要"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "mb-kit-b"
+                }
+              ]
+            },
+            {
+              "id": "mb-kit-off",
+              "library": "Vant",
+              "definition": "kit-vant-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "禁用"
+                },
+                "variant": "",
+                "state": "禁用"
+              },
+              "to": []
+            },
+            {
+              "id": "kit-ionic-s",
+              "library": "Ionic",
+              "definition": "kit-ionic-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "Ionic"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "kit-ios-segment",
+              "library": "自研 iOS",
+              "definition": "kit-ios-segment",
+              "name": "分段选择",
+              "overrides": {
+                "values": {
+                  "text": "提醒清单",
+                  "slot": "安静时段"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "kit-vant-cell",
+              "library": "Vant",
+              "definition": "kit-vant-cell",
+              "name": "列表单元格",
+              "overrides": {
+                "values": {
+                  "text": "单元格 · 提醒方式",
+                  "slot": "应用内通知 · 点这里展开查看说明"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "kit-ios-cell",
+              "library": "自研 iOS",
+              "definition": "kit-ios-cell",
+              "name": "列表单元格",
+              "overrides": {
+                "values": {
+                  "text": "单元格 · 提前量",
+                  "slot": "默认提前 1 天 · 可在 B 页更改"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mb-kit-b",
+      "name": "B · 预约提醒",
+      "board": "移动组件实战",
+      "source": "frames/mb-kit-b/index.html",
+      "active": [
+        "Ionic",
+        "Vant",
+        "自研 iOS",
+        "城浪 · 组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": [
+            {
+              "id": "mb-kit-arrive",
+              "library": "Vant",
+              "definition": "kit-vant-check",
+              "name": "复选框",
+              "overrides": {
+                "values": {
+                  "text": "到场提醒 · 出发前提醒我"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "mb-kit-change",
+              "library": "自研 iOS",
+              "definition": "kit-ios-check",
+              "name": "复选框",
+              "overrides": {
+                "values": {
+                  "text": "改期与取消通知"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "mb-kit-lead",
+              "library": "Vant",
+              "definition": "kit-vant-select",
+              "name": "选择器",
+              "overrides": {
+                "values": {
+                  "text": "提前 1 天",
+                  "slot": "提前 2 小时"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "mb-kit-channel",
+              "library": "自研 iOS",
+              "definition": "kit-ios-select",
+              "name": "选择器",
+              "overrides": {
+                "values": {
+                  "text": "应用内通知",
+                  "slot": "仅票夹角标"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "mb-kit-try",
+              "library": "Vant",
+              "definition": "kit-vant-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "保存并去发现活动"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "mb-f-discover"
+                }
+              ]
+            },
+            {
+              "id": "mb-kit-prev",
+              "library": "自研 iOS",
+              "definition": "kit-ios-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回组件陈列"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "mb-kit-a"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+# PI-Desktop 宿主测试
+
+Windows 10.0.26300 / Node 22.19.0 / PI-Desktop 0.25.2-beta.6 / 本地基线 c2590a253。原汇总 2026-12-27T11:27:58.547Z。
+
+- 宿主 apps/desktop：`node --test test/*.test.mjs`，6569 项：6484 通过、63 失败、9 取消、13 跳过。
+- 同一基线用 git archive HEAD 在临时目录还原宿主源码，共用已安装的 node_modules 和依赖包 dist。首轮基线对照仅重跑上一条涉及失败或取消的 33 个文件，`node --test --test-concurrency=3 <33 files>`：272 项，197 通过、63 失败、9 取消、3 跳过。这不是基线全量测试。
+- 专项：`node --test test/{composer-draft-*,plugin-runtime-risk,plugin-session-*,composer-plugin-*,plugin-composer-*,plugin-panel-*,plugin-project*,plugin-view-*,submitted-references}.test.mjs`，205/205（`host-focused.log`）。另一次定向测试 `host-target.log` 为 132/132，用例名均在上述 205 项内，不累加。
+- packages/plugin-sdk 与 packages/shared 分别执行 `./node_modules/.bin/vitest run`，448/448、1612/1612；桌面 tsc --noEmit 及 electron-vite build 成功。
+
+## 基线差异与补测
+
+- 按相对文件、行号、TAP 名称及 `failureType` 比对，候选（`host-unit.log`）与首轮基线（`baseline.log`）均涉及 33 个文件，各有 73 条 `not ok`，其中 72 条相同。唯一差异在 `test/remote-provider-sync.test.mjs`，两侧均为 `testCodeFailure`。
+- 候选第 31 行的用例 “selected providers flow through SSH stdin, the CLI, the live socket and host RPC; repeated import stays idempotent” 报 `ADMIN_UNAVAILABLE`。首轮基线无法导入 `apps/pi-host/src/admin-socket.ts`（`ERR_MODULE_NOT_FOUND`），只报告文件级 `test/remote-provider-sync.test.mjs`（1:1，退出码 1），未执行该用例。
+- 基线单文件补测（`baseline-provider.log`）：4 项，3 通过、1 失败、0 取消、0 跳过。第 31 行同名用例以相同错误码 `ADMIN_UNAVAILABLE` 失败。用补测替代首轮该文件的记录后，候选 73 条非通过记录均可在基线对照中找到；补测不计入首轮总数。此对照不能证明其他文件无回归，也不代表所有失败的根因相同。
+
+## 候选失败与取消（文件:行 / TAP 名称 / 类别）
+
+路径相对 `apps/desktop`，文件级名称统一使用正斜杠。73 条中有 61 条 `testCodeFailure`、1 条 `hookFailed`、2 条 `subtestsFailed` 和 9 条 `cancelledByParent`。两条 `subtestsFailed` 中，聊天错误消息的父测试计入失败，渲染器崩溃回退的父套件（`type: suite`）不计入测试数，故 TAP 汇总为 63 失败、9 取消。
+
+- `test/agent-extensions.test.mjs:85` • optional dependencies and overrides cannot escape the registry before npm runs • `testCodeFailure`
+- `test/chat-error-message.test.mjs:28` • assistant error messages expose readable provider details and one Continue action • `subtestsFailed`
+- `test/chat-error-message.test.mjs:51` • network failures show the transport errno beside the error code • `cancelledByParent`
+- `test/compaction-summary-user-path.test.mjs:49` • checkpoint summaries backfill, toggle independently, respect scroll and reset on leaving a retained pane • `testCodeFailure`
+- `test/computer-use-composer.test.mjs:13` • an active computer-use grant keeps Stop separate from the composer controls • `testCodeFailure`
+- `test/computer-use-permission-user-path.test.mjs:213` • computer-use Settings handles permissions and the live grant follows debits, rebinds and Stop • `testCodeFailure`
+- `test/config-sync-user-path.test.mjs:289` • S3 settings user path preserves credentials, modes, history and legacy data • `testCodeFailure`
+- `test/confirmed-quit-teardown.test.mjs:1` • test/confirmed-quit-teardown.test.mjs • `testCodeFailure`
+- `test/drive-root-path-containment.test.mjs:52` • a posix filesystem root contains a relative path • `testCodeFailure`
+- `test/image-model-disclosure-user-path.test.mjs:13` • image-model marking explains chat exclusion and remains visible when Advanced is collapsed • `testCodeFailure`
+- `test/jev-api-key-check.test.mjs:116` • the default timeout is bounded • `cancelledByParent`
+- `test/jev-api-key-check.test.mjs:99` • a silent service is reported as a timeout • `cancelledByParent`
+- `test/logger-routing.test.mjs:152` • logger bounds and redacts messages, paths, credentials, and arbitrary data • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:117` • the DMG is submitted to Apple before it is stapled • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:139` • stapling retries only after Apple accepts the DMG • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:160` • DMG validation retries a temporary CloudKit connection failure • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:182` • DMG validation fails closed after the configured retry limit • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:204` • a rejected DMG is never stapled and the Apple log is fetched • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:223` • a failed submission fails the run and dumps the Apple log • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:242` • the notarization step fails closed without team-scoped credentials • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:278` • macOS release verification requires a notarized Developer ID app and DMG • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:327` • macOS release verification rejects a Developer ID app without notarization • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:357` • macOS release verification accepts the prefixed identity form • `testCodeFailure`
+- `test/macos-release-verification.test.mjs:390` • macOS release verification rejects a different signing identity • `testCodeFailure`
+- `test/macos-signing-diagnostics.test.mjs:339` • inventory counts the signing payload of a release directory • `testCodeFailure`
+- `test/macos-signing-watchdog.test.mjs:154` • a hard timeout kills the process group, dumps diagnostics and exits 124 • `testCodeFailure`
+- `test/mermaid-export-user-path.test.mjs:12` • Mermaid preview copies standalone SVG and downloads the same diagram • `testCodeFailure`
+- `test/plugin-fs-scope.test.mjs:748` • the project's other folders are not an escape hatch • `testCodeFailure`
+- `test/plugin-settings-json-user-path.test.mjs:92` • JSON settings keep their type through the real sheet save/reopen/reset path • `testCodeFailure`
+- `test/plugin-websocket.test.mjs:296` • a timed-out connect refuses and leaves nothing behind • `cancelledByParent`
+- `test/plugin-websocket.test.mjs:314` • the real ws transport carries text and binary frames over loopback • `cancelledByParent`
+- `test/plugin-websocket.test.mjs:464` • a plugin without net.websocket cannot connect, and the attempt is audited • `cancelledByParent`
+- `test/plugin-websocket.test.mjs:486` • a host outside manifest.net.domains never reaches the socket layer • `cancelledByParent`
+- `test/plugin-websocket.test.mjs:528` • unloading a plugin releases its sockets • `cancelledByParent`
+- `test/plugin-websocket.test.mjs:542` • socket events are delivered to the owning plugin only • `cancelledByParent`
+- `test/provider-retry-settings-user-path.test.mjs:127` • Agent Behavior edits provider retry rules independently from infinite retry • `testCodeFailure`
+- `test/remote-host-artifact-transfer.test.mjs:115` • system SSH file transport preserves binary stdin • `testCodeFailure`
+- `test/remote-host-artifact-transfer.test.mjs:27` • verified bytes stream over SSH, temporary local bytes are removed, cleanup is idempotent • `testCodeFailure`
+- `test/remote-host-bootstrap-script.test.mjs:248` • the generated script installs, starts, and prints the ready/pairing lines • `testCodeFailure`
+- `test/remote-host-bootstrap-script.test.mjs:275` • a checksum mismatch fails the script before anything is installed • `testCodeFailure`
+- `test/remote-host-bootstrap-script.test.mjs:394` • a fully verified release is reused without a download • `testCodeFailure`
+- `test/remote-host-bootstrap-script.test.mjs:412` • refuses changed-manifest reuse and preserves installed contents on download failure • `testCodeFailure`
+- `test/remote-host-bootstrap-script.test.mjs:412` • refuses damaged reuse and preserves installed contents on download failure • `testCodeFailure`
+- `test/remote-host-bootstrap-script.test.mjs:412` • refuses different-release reuse and preserves installed contents on download failure • `testCodeFailure`
+- `test/remote-host-ssh-password.test.mjs:142` • a password target reaches ssh through the askpass helper and nowhere else • `testCodeFailure`
+- `test/remote-host-ssh-password.test.mjs:181` • a key-authenticated transport is handed no askpass material • `testCodeFailure`
+- `test/remote-host-ssh-password.test.mjs:199` • each command gets its own credential, and none outlives it • `testCodeFailure`
+- `test/remote-host-ssh-password.test.mjs:219` • dispose removes credential material that no child has reclaimed • `testCodeFailure`
+- `test/remote-host-ssh-password.test.mjs:253` • createSshAskpass writes a 0600 secret in a 0700 directory and cleans up • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:175` • exec passes the command as one argv entry behind the common options • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:222` • execWithInput runs the script through `sh -s` with the body on stdin • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:255` • execWithInput honors a non-shell command and keeps JSON out of argv • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:268` • execWithInput enforces a combined stdout/stderr cap without echoing input • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:279` • a non-zero exit becomes a typed error carrying both streams • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:303` • the stdout of that error is redacted of a live pairing token • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:326` • a command outliving timeoutMs is killed, not awaited • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:362` • forward rejects fast, with the ssh diagnostic, when ssh exits instead • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:387` • forward resolves once the port answers and close() is idempotent • `testCodeFailure`
+- `test/remote-host-ssh-transport.test.mjs:416` • dispose reaps a live forward and leaves a finished exec alone • `testCodeFailure`
+- `test/remote-host-supervisor.test.mjs:106` • legacy installed bundle can use system Node without installing • `testCodeFailure`
+- `test/remote-host-supervisor.test.mjs:85` • stopped installed Host starts at a fresh port, then running reuse preserves PID and credentials • `testCodeFailure`
+- `test/remote-provider-sync.test.mjs:31` • selected providers flow through SSH stdin, the CLI, the live socket and host RPC; repeated import stays idempotent • `testCodeFailure`
+- `test/renderer-crash-loop.test.mjs:183` • a corrupt marker still counts as spent without being rewritten • `hookFailed`
+- `test/renderer-crash-loop.test.mjs:85` • renderer crash-loop fallback (\#2595) • `subtestsFailed`
+- `test/settings-font-size.test.mjs:23` • Appearance card renders a font-size row after the font family picker • `testCodeFailure`
+- `test/settings-general.test.mjs:135` • settings destinations own one subject each • `testCodeFailure`
+- `test/sidebar-project-label.test.mjs:16` • sidebar project and temporary labels share the trailing meta slot with session actions • `testCodeFailure`
+- `test/storage-maintenance.test.mjs:237` • cold migration copies real data, verifies hashes, preserves secret permissions and reports stages • `testCodeFailure`
+- `test/storage-maintenance.test.mjs:466` • storage preferences round-trip pending work atomically and reject malformed pointers • `testCodeFailure`
+- `test/transcript-content-recycling-user-path.test.mjs:226` • prose recycling follows the reader in a real renderer, without reading geometry on input or changing a hidden pane • `testCodeFailure`
+- `test/transcript-reading-hold-user-path.test.mjs:225` • the reading hold defers automatic close and follows the reader in a real renderer • `testCodeFailure`
+- `test/update-cache.test.mjs:33` • default updater cache base mirrors electron-updater on supported platforms • `testCodeFailure`
+- `test/update-cache.test.mjs:60` • cache override requires an absolute path and uses app-update.yml's directory name • `testCodeFailure`
+
+## 通过的宿主专项用例
+
+- ok 1 - draft keys isolate the home slot from a session id
+- ok 2 - draft revisions distinguish edit-and-restore and remain isolated by key
+- ok 3 - prune and reset discard revision entries without reusing old versions
+- ok 4 - home snapshots keep file references owned by the empty session id
+- ok 5 - the module cache survives a Composer remount
+- ok 6 - adopting a home draft preserves its workspace owner
+- ok 7 - draft writes without workspace metadata retain the existing owner
+- ok 8 - pruning drops deleted sessions and keeps home plus the live key
+- ok 9 - deleting a slot does not clear a different session
+- ok 10 - adopting the home draft moves the live snapshot onto the created session
+- ok 11 - flushing a scheduled adopt uses the Composer persist that rewrote home
+- ok 12 - composer hydrates from the shared cache and persists across unmount and hidden windows
+- ok 13 - composer handles home drafts, deleted sessions, and async sends by key
+- ok 14 - picker and paste retain bytes in the owner until the first send
+- ok 15 - native non-image references require the original local project and are never previewed as bytes
+- ok 16 - a partial import failure removes only new metadata and leaves both keys retryable
+- ok 17 - removed draft keys and keys from a previous document expire
+- ok 18 - a plugin sees every chip as one mark char, in order, and only its own send text
+- ok 19 - the signature follows the draft, its key and its own references only
+- ok 20 - a replacement moves chips by id, adds the caller's marks and keeps the rest
+- ok 21 - a replacement is refused for a dropped anchor, a bad id, a chip token or too many marks
+- ok 22 - idle drafts skip editor reads and an observed ABA change still invalidates a write
+- ok 23 - the generation moves with every change of the live draft, switches included
+- ok 24 - insertText replaces the selection and focuses; the bridge reads its write until the render
+- ok 25 - replaceDraft checks composer, gesture, focus, generation and anchors, in that order
+- ok 26 - a subscriber gets the draft now and after each change, null when no composer takes input
+- ok 27 - attachments are staged into the session's draft, listed and removed per plugin
+- ok 28 - attachments.add refuses home, a full plugin, a failed stage and a session switch
+- ok 29 - work view appends two native marks before render without reading or replacing the selection
+- ok 30 - a mark shows its label as given and sends its text in place
+- ok 31 - up to eight marks are chips of their own; the ninth opens the fold
+- ok 32 - further marks join the one fold, which keeps every text they send
+- ok 33 - the limit counts marks of every plugin, and only chips still in the text
+- ok 34 - draft snapshots keep a reference's plugin part and compare it
+- ok 35 - a trigger opens on an owned symbol at a line start or after whitespace
+- ok 36 - a full-width symbol counts as its ASCII trigger
+- ok 37 - no trigger inside a word, for an unowned symbol, or across a chip
+- ok 38 - an answer keeps its good items and drops each one breaking a limit
+- ok 39 - an answer is cut at the item cap, and no array is no answer
+- ok 40 - a provider is asked with the trigger and query, sync or async
+- ok 41 - a throwing, rejecting, silent or malformed provider collapses to null and is logged
+- ok 42 - a superseded query aborts the provider, drops late output and does not warn
+- ok 43 - an answer after the timeout is ignored
+- ok 44 - declarative controls mount without a renderer and follow the project and enable state
+- ok 45 - suggestion controls use the owner's left slot and disappear with the group
+- ok 46 - the toolbar is the host's own until a plugin adds a control
+- ok 47 - an installed plugin's Composer action appears after the model picker
+- ok 48 - controls follow the host's left row and lead its right row, in registration order
+- ok 49 - a control leaves its side as soon as it is disposed
+- ok 50 - a suggestion crosses from the plugin process with the text the shell draws
+- ok 51 - the host bounds the text and the lifetime instead of refusing them
+- ok 52 - a suggestion for a session the shell is not showing is a miss, not a throw
+- ok 53 - without the grant the call fails, and no suggestion is offered
+- ok 54 - a plugin's own clear reaches the shell, and a malformed call does not
+- ok 55 - declared Composer action runs in the plugin process with only draft input
+- ok 56 - transform invocation requires a grant and rejects undeclared action ids
+- ok 57 - prompt-enhancement plugin installation migrates legacy host preferences before onLoad
+- ok 58 - only the authenticated async invoke route reserves view.captureRegion
+- ok 59 - panel and docked view capture only their own viewport and return a live PNG
+- ok 60 - CSS edges use sender zoom and native output is resized to the requested size
+- ok 61 - rejects malformed, oversized, targeting and out-of-view requests before capture
+- ok 62 - rejects subframes, navigation, unrelated documents and invisible or revoked senders
+- ok 63 - limits overlap globally and per sender, discards stale results and releases slots after failure
+- ok 64 - a panel keeps its plugin while its page is still there
+- ok 65 - a call from a page that is already gone is settled, never reported
+- ok 66 - releasing the page of a closed surface leaves late calls foreign
+- ok 67 - shutdown waits for a page to go, then releases the listener
+- ok 68 - a page that refuses to close cannot hold up a shutdown
+- ok 69 - an already destroyed page does not subscribe at all
+- ok 70 - panel windows and docked views bind bridge identity to the page
+- ok 71 - the bridge settles a call from a page that is gone
+- ok 72 - PanelOperationSerializer serializes operations on the same plugin ID
+- ok 73 - PanelOperationSerializer runs operations for different plugins concurrently
+- ok 74 - PanelOperationSerializer continues processing after an operation failure
+- ok 75 - teardownPanelWindow forces destruction when a page refuses to close
+- ok 76 - teardownPanelWindow leaves window registered when not forced and page refuses close
+- ok 77 - a panel page that never settles still fails the open request (\#998)
+- ok 78 - a panel page that loads before its budget shows normally
+- ok 79 - a panel page that fails its own load keeps the original error
+- ok 80 - the panel load budget is a generous, seconds-scale default
+- ok 81 - the open path races the page load against that budget (\#998)
+- ok 82 - plugin panels match the cross-platform main-window chrome contract
+- ok 83 - plugin panel window controls stay private, bounded, and accessible
+- ok 84 - plugin panels expose host-owned dropped-file authorization
+- ok 85 - plugin panel close does not read destroyed webContents
+- ok 86 - plugin content is offset below the strict 46px host drag band
+- ok 87 - plugin panel documents use the compact global scrollbar contract
+- ok 88 - paint-through panels let page content draw and receive pointer events
+- ok 89 - checked-in plugin panels follow the host chrome contract
+- ok 90 - floating widgets are transparent, chromeless, and still dismissible
+- ok 91 - process grants are independent, owner-bound, revocable and generation-local
+- ok 92 - workspace switch cannot revive old ids; linked and replaced roots fail closed
+- ok 93 - strict input, both grants, activation and both userSelected declarations required
+- ok 94 - a projectless session can browse projects from the plugin command and panel bridge
+- ok 95 - a host without a projects provider returns an empty list
+- ok 96 - durable rows retain individual identities and roots, sorted by recency regardless of pins
+- ok 97 - missing or failing group metadata preserves every project with its own primary root
+- ok 98 - unavailable, empty, malformed and failed project hosts resolve to empty lists
+- ok 99 - host replacement while listing discards the old host's response
+- ok 100 - remote projects expose only opaque identities and registered roots
+- ok 101 - equal last-opened timestamps use numeric ids without mutating host order
+- ok 102 - plugin runtime exposes gated high-risk host APIs
+- ok 103 - large-file host reads stay behind the fs.read gateway
+- ok 104 - native plugin notifications stay behind the existing notify permission
+- ok 105 - workspace deletion and panel operations stay bounded
+- ok 106 - the plugins page shows the file scope behind a file permission
+- ok 107 - plugin panels use sandboxed isolated host windows
+- ok 108 - plugins page includes marketplace install and auto-update controls
+- ok 109 - plugins page refreshes installed update metadata when it opens
+- ok 110 - shared protocol declares marketplace and package install IPC
+- ok 111 - plugins page can refresh the official marketplace repository
+- ok 112 - marketplace detail pane renders readme changelog and versions
+- ok 113 - marketplace blocks install for a version with no published package
+- ok 114 - marketplace package downloads stay inside the host allowlist
+- ok 115 - a withdrawn version is never offered and never silently disabled
+- ok 116 - verified trust is not something a catalog entry can grant itself
+- ok 117 - PERMISSION_RISK mirrors every permission tier in the permissions matrix (\#1480)
+- ok 118 - a session verb needs its own grant and .all wins over .own
+- ok 119 - one verb's grant never lends reach to another
+- ok 120 - message-level writes name their grant and have no .own form
+- ok 121 - an acceptable message-level payload passes every shape
+- ok 122 - the session id is required before anything else is considered
+- ok 123 - message rows are bounded like the importer bounds them
+- ok 124 - a message array is capped at the host ceiling
+- ok 125 - truncate needs exactly one bound and a sane count
+- ok 126 - plugin session API enforces own permissions and declared sources
+- ok 127 - plugin session payload validation rejects invalid roles before host dispatch
+- ok 128 - plugin can explicitly create a project id and import into it
+- ok 129 - project binding requires the project permission
+- ok 130 - plugin session read, update, and delete permissions are independent
+- ok 131 - plugin auto-title APIs require the narrow permission and forward only bounded inputs
+- ok 132 - plugin auto-title APIs are refused without session.autoTitle
+- ok 133 - plugin usage listTurns requires usage.read and forwards the plugin id
+- ok 134 - plugin usage listTurns is refused without the usage.read permission
+- ok 135 - session .all grants reach the host as scope all while .own stays own
+- ok 136 - a plugin cannot choose its own session scope
+- ok 137 - message-level writes need an .all grant and forward the host scope
+- ok 138 - message-level writes are refused without an .all grant
+- ok 139 - message-level write bounds are rejected before host dispatch
+- ok 140 - local sessions expose distinct usable directories without inheriting a project
+- ok 141 - stale selections, out-of-tree paths and symlinked directories fail closed
+- ok 142 - session artifacts are selected by the host, permission-gated and safe across A-B-A changes
+- ok 143 - artifact notifications disclose only the selected session and revision
+- ok 144 - a plugin can discover only the selected directory with a workspace read grant
+- ok 145 - session snapshot reports the selection and the running turn
+- ok 146 - session snapshot goes idle on turn end and drops a turn the host forgot
+- ok 147 - an unchanged snapshot is announced once
+- ok 148 - plugin session follow reads the snapshot and refuses a stale reveal
+- ok 149 - revealView only names work panel views, so a sidebar page cannot be raised
+- ok 150 - revealing a work-panel view requires the view permission
+- ok 151 - a docked view reads the same snapshot through the panel bridge
+- ok 152 - a project-scoped plugin cannot follow or reveal outside its project
+- ok 153 - turn start times stay bounded when a turn ends without a notice
+- ok 154 - broadcastEvent's filter keeps an out-of-scope plugin from receiving the session push
+- ok 155 - the session-push gate restarts with the renderer's boot id and the payload carries it
+- ok 156 - the session-push gate accepts a new renderer boot and still rejects an older sequence within it (\#1753)
+- ok 157 - plugin session mutations use the host-owned renderer refresh event
+- ok 158 - plugin native bounds follow position-only renderer layout changes
+- ok 159 - a plugin view destroyed by Electron clears its registration and can reopen
+- ok 160 - moving a live view preserves the page, honors visibility and releases the native window
+- ok 161 - only a trusted gesture in a view can request a placement change
+- ok 162 - the subject travels under one parameter and one event name
+- ok 163 - a view created with a subject loads it in the entry URL
+- ok 164 - a view created with no subject loads a plain entry URL
+- ok 165 - reserved characters in a subject survive the round trip
+- ok 166 - the query does not disturb the plugin's own asset references
+- ok 167 - an absent or blank subject is the same as no subject
+- ok 168 - an already loaded view is told, never navigated
+- ok 169 - a view whose first document has not run yet is restarted instead
+- ok 170 - the same subject a second time does nothing at all
+- ok 171 - no subject is never a request to reset the view
+- ok 172 - a first subject is delivered on whichever channel the view can read
+- ok 173 - the view host routes every request through those rules
+- ok 174 - pi.browser keeps its own location channel
+- ok 175 - only full main-frame navigation detaches the visible plugin view
+- ok 176 - window reload wiring detaches the cached view without closing its page
+- ok 177 - two explicit opens of the same file reuse a tab but carry different commands
+- ok 178 - a new identity delivers the same path to a loaded view without navigation
+- ok 179 - duplicate automatic plan display preserves a later manual open
+- ok 180 - an identical pending or acknowledged command is not reset by state restoration
+- ok 181 - replacing a launcher with an existing file-view delivers the new command
+- ok 182 - late delivery receipts cannot consume a newer click or another session
+- ok 183 - a failed request remains retryable; a new click has independent identity
+- ok 184 - cold identity and reserved path characters round trip together
+- ok 185 - pending selection receipts cannot overwrite a newer retained request
+- ok 186 - a repeated automatic proposal does not reopen a user-collapsed panel
+- ok 187 - a stale project view response cannot replace the current project's view catalog
+- ok 188 - a project change without a replacement request cannot apply old views
+- ok 189 - stale errors cannot clear a successful newer view refresh
+- ok 190 - the default factor leaves a plugin page at its author size
+- ok 191 - the Appearance type scale and the window zoom compose
+- ok 192 - the composed factor is stable for an unchanged pair
+- ok 193 - an unusable factor falls back instead of poisoning the page zoom
+- ok 194 - an unscoped view keeps the single global page it always had
+- ok 195 - a project page is shared by the project's conversations and named in its URL
+- ok 196 - a session page belongs to one local conversation
+- ok 197 - pages are released with the conversation or project they serve
+- ok 198 - switching conversations of one project keeps the project view on screen
+- ok 199 - only a project view that is on screen follows the switch
+- ok 200 - scaleBoundsToDip leaves a 100% zoom rect unchanged
+- ok 201 - scaleBoundsToDip multiplies CSS pixels by zoomFactor
+- ok 202 - scaleBoundsToDip multiplies out for zoom-in and clamps negatives
+- ok 203 - scaleBoundsToDip treats invalid zoom as 1
+- ok 204 - only submitted opaque IDs reach the active granted owner, without unrelated text
+- ok 205 - delegate attribution is scoped to the active task and disappears on stop

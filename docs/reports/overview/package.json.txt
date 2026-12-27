@@ -1,0 +1,89 @@
+{
+  "verifiedAt": "2026-12-27T16:32:29.406Z",
+  "package": "dist/runtime/dist/pi.design.studio-0.2.1.piplug",
+  "sha256": "7ac655e02e4df667a542e9f91cd316633a2278d75ab3468694ec88fa83922ce7",
+  "bytes": 3442546,
+  "identicalToBuiltin": true,
+  "entries": [
+    {
+      "file": "NOTICE.txt",
+      "bytes": 84780
+    },
+    {
+      "file": "composer.mjs",
+      "bytes": 848
+    },
+    {
+      "file": "expert/prompt.md",
+      "bytes": 1591
+    },
+    {
+      "file": "expert/skills/components.md",
+      "bytes": 548
+    },
+    {
+      "file": "expert/skills/flow.md",
+      "bytes": 499
+    },
+    {
+      "file": "expert/skills/layout.md",
+      "bytes": 606
+    },
+    {
+      "file": "expert/skills/review.md",
+      "bytes": 565
+    },
+    {
+      "file": "expert/skills/system.md",
+      "bytes": 548
+    },
+    {
+      "file": "main.js",
+      "bytes": 1251314
+    },
+    {
+      "file": "manifest.json",
+      "bytes": 7307
+    },
+    {
+      "file": "package.json",
+      "bytes": 35
+    },
+    {
+      "file": "resources.json",
+      "bytes": 88888
+    },
+    {
+      "file": "views/assets/editor.js",
+      "bytes": 1741056
+    },
+    {
+      "file": "views/assets/style.css",
+      "bytes": 46830
+    },
+    {
+      "file": "views/index.html",
+      "bytes": 387
+    },
+    {
+      "file": "views/presentation.html",
+      "bytes": 338
+    },
+    {
+      "file": "views/presentation.js",
+      "bytes": 211765
+    },
+    {
+      "file": "views/scrollbars.css",
+      "bytes": 1022
+    },
+    {
+      "file": "views/start.html",
+      "bytes": 957
+    },
+    {
+      "file": "views/start.js",
+      "bytes": 410
+    }
+  ]
+}

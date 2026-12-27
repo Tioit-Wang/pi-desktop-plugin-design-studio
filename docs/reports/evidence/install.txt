@@ -1,0 +1,13 @@
+2026-12-27T13:23:33Z
+PluginPack 0.1.0 sha256=41abaa61c0a0c569fa6aa92cd04b468d18dc01fad8d5100a2a246cba62c216de; simulated previous 0.1.0-simulated.1 (same runtime)
+Installed 0.1.0-simulated.1; upgraded=false
+Installed 0.1.0; upgraded=true
+Reopened saved artboard via sidebar
+Reopened saved artboard via command
+Installed 0.1.0-simulated.1; upgraded=true
+Reopened saved artboard via command
+Installed 0.1.0; upgraded=true
+Reopened saved artboard via command
+PASS DS-01/54: install, upgrade, disable/enable, simulated rollback, restore, uninstall; 11 external project files unchanged
+2026-12-27T13:23:45Z
+exit=0

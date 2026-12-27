@@ -1,0 +1,6 @@
+$ node scripts/electron/presentation.mjs
+2026-12-27T15:05:05.622Z
+PASS DS-42/44: isolated input and conditional toggle; rendered revisions 14 → 15 → 16
+PASS DS-02/44/21: native docking, retained draft and selection, responsive themes, concurrent presentation and sync
+
+exit=0 elapsedMs=14632

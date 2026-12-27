@@ -1,0 +1,1611 @@
+{
+  "summary": {
+    "id": "demo-admin",
+    "name": "企业中台",
+    "revision": 0,
+    "boards": 4,
+    "frames": 10,
+    "flows": 4,
+    "links": 127,
+    "definitions": 22,
+    "assets": 7,
+    "builtins": 15,
+    "libraries": [
+      "Ant Design",
+      "Element Plus",
+      "Bootstrap"
+    ],
+    "business": [
+      "ad-f-overview",
+      "ad-f-orders",
+      "ad-f-detail",
+      "ad-f-detail-ex",
+      "ad-f-ship",
+      "ad-f-result",
+      "ad-f-exception"
+    ],
+    "instances": 51
+  },
+  "pictures": [
+    {
+      "id": "ad-asset-tea",
+      "name": "商品图 · 冷萃茶礼盒",
+      "path": "assets/ad-asset-tea.webp",
+      "sha256": "573da3e90312285647e9a10a327c13505beddc6b2f4da88c91d70824a3b4a230",
+      "uses": [
+        {
+          "frame": "ad-f-overview",
+          "element": "ad-art-qk-0",
+          "alt": "冷萃茶礼盒商品缩略图"
+        },
+        {
+          "frame": "ad-f-overview",
+          "element": "ad-art-qk-3",
+          "alt": "冷萃茶礼盒商品缩略图"
+        },
+        {
+          "frame": "ad-f-orders",
+          "element": "ad-art-o-0",
+          "alt": "冷萃茶礼盒商品缩略图"
+        },
+        {
+          "frame": "ad-f-orders",
+          "element": "ad-art-o-3",
+          "alt": "冷萃茶礼盒商品缩略图"
+        }
+      ]
+    },
+    {
+      "id": "ad-asset-coffee",
+      "name": "商品图 · 挂耳咖啡",
+      "path": "assets/ad-asset-coffee.webp",
+      "sha256": "906c18546f0e56d6100813b98dc9bc315b2c025e07ae3606c1353992e44f4822",
+      "uses": [
+        {
+          "frame": "ad-f-overview",
+          "element": "ad-art-qk-4",
+          "alt": "挂耳咖啡商品缩略图"
+        },
+        {
+          "frame": "ad-f-overview",
+          "element": "ad-art-qk-1",
+          "alt": "挂耳咖啡商品缩略图"
+        },
+        {
+          "frame": "ad-f-orders",
+          "element": "ad-art-o-1",
+          "alt": "挂耳咖啡商品缩略图"
+        },
+        {
+          "frame": "ad-f-orders",
+          "element": "ad-art-o-4",
+          "alt": "挂耳咖啡商品缩略图"
+        }
+      ]
+    },
+    {
+      "id": "ad-asset-aroma",
+      "name": "商品图 · 原木香薰",
+      "path": "assets/ad-asset-aroma.webp",
+      "sha256": "27300f0412cf13a413a5ee8b244ad74b1ccca774a20546df322b283022766a98",
+      "uses": [
+        {
+          "frame": "ad-f-overview",
+          "element": "ad-art-qk-5",
+          "alt": "原木香薰礼盒商品缩略图"
+        },
+        {
+          "frame": "ad-f-orders",
+          "element": "ad-art-o-2",
+          "alt": "原木香薰礼盒商品缩略图"
+        },
+        {
+          "frame": "ad-f-orders",
+          "element": "ad-art-o-5",
+          "alt": "原木香薰礼盒商品缩略图"
+        }
+      ]
+    },
+    {
+      "id": "ad-asset-teaware",
+      "name": "商品图 · 便携茶具",
+      "path": "assets/ad-asset-teaware.webp",
+      "sha256": "1becc22f646807821cc866cfac345f9458526d48f5a201c8e4c060abbfef1a90",
+      "uses": [
+        {
+          "frame": "ad-f-overview",
+          "element": "ad-art-rem-teaware",
+          "alt": "便携茶具套装商品缩略图"
+        },
+        {
+          "frame": "ad-f-orders",
+          "element": "ad-art-o-6",
+          "alt": "便携茶具套装商品缩略图"
+        },
+        {
+          "frame": "ad-f-orders",
+          "element": "ad-art-o-7",
+          "alt": "便携茶具套装商品缩略图"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "ad-flow-main",
+      "name": "订单履约主流程",
+      "start": "ad-f-overview",
+      "description": "从总览进入订单列表，审核通过后填写发货信息，完成发货并返回列表。"
+    },
+    {
+      "id": "ad-flow-exception",
+      "name": "异常订单处理",
+      "start": "ad-f-exception",
+      "description": "在异常工作台选择冻结订单，解除异常后填写发货信息完成发货。"
+    },
+    {
+      "id": "ad-flow-spec",
+      "name": "设计规范导览",
+      "start": "ad-f-components",
+      "description": "在同一画布查看设计令牌、色板字阶与 7 个可复用组件实例。"
+    },
+    {
+      "id": "ad-flow-kits",
+      "name": "组件实战 · 对比与练习",
+      "start": "ad-kit-a",
+      "description": "从 A 对比三套组件，到 B 配置配送策略，再进入订单列表。"
+    }
+  ],
+  "frames": [
+    {
+      "id": "ad-f-overview",
+      "name": "01 履约总览",
+      "board": "01 主流程 · 订单履约",
+      "source": "frames/ad-f-overview/index.html",
+      "active": [
+        "项目组件",
+        "Ant Design",
+        "Element Plus"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": [
+            {
+              "id": "ad-start",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "处理待审核订单"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-orders"
+                }
+              ]
+            },
+            {
+              "id": "ad-go-exception",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "进入异常工作台"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-exception"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "state": "搜索",
+          "bootstrap": 0,
+          "instances": [
+            {
+              "id": "ad-q-reset-2",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "清空搜索"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "state",
+                  "to": ""
+                }
+              ]
+            },
+            {
+              "id": "ad-all-orders",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "查看全部订单"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-orders"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-f-orders",
+      "name": "02 订单列表 · 全部",
+      "board": "01 主流程 · 订单履约",
+      "source": "frames/ad-f-orders/index.html",
+      "active": [
+        "项目组件",
+        "Bootstrap",
+        "Element Plus"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-back-overview",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回总览"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-overview"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-0",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "审核"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-detail"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-1",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "发货"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "overlay",
+                  "to": "ad-f-ship"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-2",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "查看"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-result"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-3",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "审核"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-detail"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-4",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "审核"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-detail"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-5",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "发货"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "overlay",
+                  "to": "ad-f-ship"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-6",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "处理"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-exception"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-7",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "查看"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-result"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "state": "待审核",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-back-overview",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回总览"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-overview"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-0",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "审核"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-detail"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-3",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "审核"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-detail"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-4",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "审核"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-detail"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "state": "待发货",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-back-overview",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回总览"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-overview"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-1",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "发货"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "overlay",
+                  "to": "ad-f-ship"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-5",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "发货"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "overlay",
+                  "to": "ad-f-ship"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "state": "已发货",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-back-overview",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回总览"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-overview"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-2",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "查看"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-result"
+                }
+              ]
+            },
+            {
+              "id": "ad-o-7",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "查看"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-result"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-f-detail",
+      "name": "03 订单详情 · 待审核",
+      "board": "01 主流程 · 订单履约",
+      "source": "frames/ad-f-detail/index.html",
+      "active": [
+        "项目组件",
+        "Ant Design",
+        "Element Plus"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": [
+            {
+              "id": "ad-detail-back",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "订单列表"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-orders"
+                }
+              ]
+            },
+            {
+              "id": "ad-approve",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "审核通过并发货"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "overlay",
+                  "to": "ad-f-ship"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-f-detail-ex",
+      "name": "04 异常订单详情",
+      "board": "02 业务子流 · 异常与发货",
+      "source": "frames/ad-f-detail-ex/index.html",
+      "active": [
+        "项目组件",
+        "Bootstrap",
+        "Ant Design"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-resolve",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "解除异常并发货"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "overlay",
+                  "to": "ad-f-ship"
+                }
+              ]
+            },
+            {
+              "id": "ad-ex-orders",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "订单列表"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-orders"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-f-ship",
+      "name": "05 发货抽屉 · 浮层 480×840",
+      "board": "02 业务子流 · 异常与发货",
+      "source": "frames/ad-f-ship/index.html",
+      "active": [
+        "项目组件",
+        "Bootstrap",
+        "Ant Design",
+        "Element Plus"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-k-receiver",
+              "library": "Ant Design",
+              "definition": "kit-antd-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "请输入收货人姓名"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-k-phone",
+              "library": "Element Plus",
+              "definition": "kit-element-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "手机号"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-k-tracking",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "如 SF1420381952"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-ship-cancel",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "取消"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "back",
+                  "to": ""
+                }
+              ]
+            },
+            {
+              "id": "ad-ship-submit",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "确认发货"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-result"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-f-result",
+      "name": "06 发货完成",
+      "board": "02 业务子流 · 异常与发货",
+      "source": "frames/ad-f-result/index.html",
+      "active": [
+        "项目组件",
+        "Bootstrap",
+        "Ant Design"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-result-orders",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回订单列表"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-orders"
+                }
+              ]
+            },
+            {
+              "id": "ad-result-ex",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "去异常工作台"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-exception"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-f-exception",
+      "name": "07 异常件工作台",
+      "board": "02 业务子流 · 异常与发货",
+      "source": "frames/ad-f-exception/index.html",
+      "active": [
+        "项目组件",
+        "Bootstrap"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-ex-orders",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "订单列表"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-orders"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-f-components",
+      "name": "08 设计规范 · 令牌与组件",
+      "board": "03 设计规范 · 令牌与组件",
+      "source": "frames/ad-f-components/index.html",
+      "active": [
+        "项目组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "ad-kit-a",
+      "name": "A · 对比与选择",
+      "board": "组件实战 · 中台",
+      "source": "frames/ad-kit-a/index.html",
+      "active": [
+        "Bootstrap",
+        "Ant Design",
+        "Element Plus",
+        "项目组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-kit-a-antd-btn-1",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "提交订单"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-antd-btn-2",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "稍后处理"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-antd-btn-3",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "已禁用"
+                },
+                "variant": "",
+                "state": "禁用"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-antd-input",
+              "library": "Ant Design",
+              "definition": "kit-antd-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "收件人 · 周岚"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-antd-select",
+              "library": "Ant Design",
+              "definition": "kit-antd-select",
+              "name": "选择器",
+              "overrides": {
+                "values": {
+                  "text": "标准配送",
+                  "slot": "加急配送"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-antd-check",
+              "library": "Ant Design",
+              "definition": "kit-antd-check",
+              "name": "复选框",
+              "overrides": {
+                "values": {
+                  "text": "同步物流通知"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-antd-card",
+              "library": "Ant Design",
+              "definition": "kit-antd-card",
+              "name": "内容卡片",
+              "overrides": {
+                "values": {
+                  "text": "配送策略",
+                  "slot": "满 99 元免运费，次日达"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-element-btn-1",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "提交订单"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-element-btn-2",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "稍后处理"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-element-btn-3",
+              "library": "Element Plus",
+              "definition": "kit-element-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "已禁用"
+                },
+                "variant": "",
+                "state": "禁用"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-element-input",
+              "library": "Element Plus",
+              "definition": "kit-element-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "收件人 · 周岚"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-element-select",
+              "library": "Element Plus",
+              "definition": "kit-element-select",
+              "name": "选择器",
+              "overrides": {
+                "values": {
+                  "text": "标准配送",
+                  "slot": "加急配送"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-element-check",
+              "library": "Element Plus",
+              "definition": "kit-element-check",
+              "name": "复选框",
+              "overrides": {
+                "values": {
+                  "text": "同步物流通知"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-element-card",
+              "library": "Element Plus",
+              "definition": "kit-element-card",
+              "name": "内容卡片",
+              "overrides": {
+                "values": {
+                  "text": "收货提醒",
+                  "slot": "签收前 1 小时短信通知"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-bootstrap-btn-1",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "提交订单"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-bootstrap-btn-2",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "稍后处理"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-bootstrap-btn-3",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "已禁用"
+                },
+                "variant": "",
+                "state": "禁用"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-bootstrap-input",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "请输入收件人"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-bootstrap-select",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-select",
+              "name": "选择器",
+              "overrides": {
+                "values": {
+                  "text": "标准配送",
+                  "slot": "加急配送"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-bootstrap-check",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-check",
+              "name": "开关",
+              "overrides": {
+                "values": {
+                  "text": "收货提醒"
+                },
+                "variant": "",
+                "state": "选中"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-a-bootstrap-range",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-range",
+              "name": "滑块",
+              "overrides": {
+                "values": {
+                  "number": "45"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-next",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "进入练习 · 配送策略"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-kit-b"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ad-kit-b",
+      "name": "B · 动手练习",
+      "board": "组件实战 · 中台",
+      "source": "frames/ad-kit-b/index.html",
+      "active": [
+        "Bootstrap",
+        "Ant Design",
+        "Element Plus",
+        "项目组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "ad-kit-prev",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回 A · 继续对比"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-kit-a"
+                }
+              ]
+            },
+            {
+              "id": "ad-kit-receiver",
+              "library": "Ant Design",
+              "definition": "kit-antd-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "请输入收货人"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-phone",
+              "library": "Ant Design",
+              "definition": "kit-antd-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "请输入手机号"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-notify",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-check",
+              "name": "开关",
+              "overrides": {
+                "values": {
+                  "text": "签收前提醒"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-cover",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-range",
+              "name": "滑块",
+              "overrides": {
+                "values": {
+                  "number": "100"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "ad-kit-try",
+              "library": "Ant Design",
+              "definition": "kit-antd-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "应用配置并去订单列表"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "ad-f-orders"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

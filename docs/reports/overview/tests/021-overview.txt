@@ -1,0 +1,4 @@
+mobile 0.23834537097833225 [] []
+landing 0.2124384236453202 [] []
+admin 0.2197452229299363 [] []
+PASS overview: natural dock, live frames, initial fit, no overlap or clipped annotations

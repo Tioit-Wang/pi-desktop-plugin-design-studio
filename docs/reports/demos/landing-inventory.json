@@ -1,0 +1,938 @@
+{
+  "summary": {
+    "id": "demo-landing",
+    "name": "企业落地页",
+    "revision": 0,
+    "boards": 4,
+    "frames": 8,
+    "flows": 4,
+    "links": 57,
+    "definitions": 16,
+    "assets": 5,
+    "builtins": 13,
+    "libraries": [
+      "shadcn/ui",
+      "Native",
+      "Bootstrap"
+    ],
+    "business": [
+      "lp-home",
+      "lp-product",
+      "lp-book",
+      "lp-success"
+    ],
+    "instances": 38
+  },
+  "pictures": [
+    {
+      "id": "lp-asset-scene-assembly",
+      "name": "应用场景摄影 · 3C 精密装配",
+      "path": "assets/lp-asset-scene-assembly.webp",
+      "sha256": "12fb7b67324b4f82066f2852c76405c18f23aa0e9ff14a12f792157861a9501d",
+      "uses": [
+        {
+          "frame": "lp-home",
+          "element": "lp-scene-1-photo",
+          "alt": "3C 精密装配工位：机械臂在产线上完成贴装与锁付作业的演示图片"
+        },
+        {
+          "frame": "lp-mobile",
+          "element": "lp-scene-1-photo",
+          "alt": "3C 精密装配工位：机械臂在产线上完成贴装与锁付作业的演示图片"
+        }
+      ]
+    },
+    {
+      "id": "lp-asset-scene-inspection",
+      "name": "应用场景摄影 · 汽车电子检测",
+      "path": "assets/lp-asset-scene-inspection.webp",
+      "sha256": "5e19427301a521c9603fa570a371627f787a7b1943c80fee35f4332ca46c9508",
+      "uses": [
+        {
+          "frame": "lp-home",
+          "element": "lp-scene-2-photo",
+          "alt": "汽车电子检测工位：机械臂配合视觉完成接插件下线检测的演示图片"
+        },
+        {
+          "frame": "lp-mobile",
+          "element": "lp-scene-2-photo",
+          "alt": "汽车电子检测工位：机械臂配合视觉完成接插件下线检测的演示图片"
+        }
+      ]
+    },
+    {
+      "id": "lp-asset-scene-lab",
+      "name": "应用场景摄影 · 实验室自动化",
+      "path": "assets/lp-asset-scene-lab.webp",
+      "sha256": "59691cdc5ea8b80538673f21e70b9b5be864e360e5b9d92bbadc4e9a288f6ad6",
+      "uses": [
+        {
+          "frame": "lp-home",
+          "element": "lp-scene-3-photo",
+          "alt": "实验室自动化场景：机械臂在样品台前完成取样与分装的演示图片"
+        },
+        {
+          "frame": "lp-mobile",
+          "element": "lp-scene-3-photo",
+          "alt": "实验室自动化场景：机械臂在样品台前完成取样与分装的演示图片"
+        }
+      ]
+    }
+  ],
+  "flows": [
+    {
+      "id": "lp-flow-tour",
+      "name": "官网主路径 · 浏览到预约",
+      "start": "lp-home",
+      "device": "desktop",
+      "description": "从首屏「预约演示」进入表单，填写并提交后查看回执，可返回修改或回到首页。"
+    },
+    {
+      "id": "lp-flow-phone",
+      "name": "手机端 · 响应式预约",
+      "start": "lp-home",
+      "device": "phone",
+      "description": "在 390 手机视口下浏览响应式首页，并走完预约到回执的全流程；手机画布与桌面首页共享同一份源码。"
+    },
+    {
+      "id": "lp-flow-direct",
+      "name": "预约直达 · 校验与回执",
+      "start": "lp-book",
+      "device": "desktop",
+      "description": "直接打开预约表单：先空提交查看错误提示，再填写姓名与电话提交，查看带所填信息的回执。"
+    },
+    {
+      "id": "lp-flow-kits",
+      "name": "组件实战 · 认识组件到业务预约",
+      "start": "lp-kit-a",
+      "device": "desktop",
+      "description": "先在 01 认识组件页对照 shadcn/ui 与 Bootstrap 的真实实例，点「进入 02 业务实战」后配置客户咨询：填联系人、选机型与时段、拖动演示时长并观察实时摘要刷新；再点「带资料去预约」带着已填资料进入官网真实预约表单，或随时返回 01 继续对照。"
+    }
+  ],
+  "frames": [
+    {
+      "id": "lp-home",
+      "name": "01 首页 · 首屏",
+      "board": "官网 · 桌面端主路径",
+      "source": "frames/lp-home/index.html",
+      "active": [
+        "Native",
+        "Bootstrap",
+        "shadcn/ui",
+        "项目组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": [
+            {
+              "id": "lp-start",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "预约演示"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-book"
+                }
+              ]
+            },
+            {
+              "id": "lp-hero-product",
+              "library": "Native",
+              "definition": "kit-native-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "了解 M1 机器人"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-product"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lp-product",
+      "name": "02 产品 · M1 / M1-L",
+      "board": "官网 · 桌面端主路径",
+      "source": "frames/lp-product/index.html",
+      "active": [
+        "Native",
+        "Bootstrap",
+        "shadcn/ui",
+        "项目组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "lp-product-book",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "预约演示"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-book"
+                }
+              ]
+            },
+            {
+              "id": "lp-product-home",
+              "library": "Native",
+              "definition": "kit-native-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回首页"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-home"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "state": "long",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "lp-product-book",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "预约演示"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-book"
+                }
+              ]
+            },
+            {
+              "id": "lp-product-home",
+              "library": "Native",
+              "definition": "kit-native-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回首页"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-home"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lp-book",
+      "name": "03 预约演示 · 表单",
+      "board": "官网 · 桌面端主路径",
+      "source": "frames/lp-book/index.html",
+      "active": [
+        "Native",
+        "Bootstrap",
+        "shadcn/ui",
+        "项目组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "lp-field-name",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "如：陈工"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "input",
+                  "action": "set",
+                  "to": ""
+                }
+              ]
+            },
+            {
+              "id": "lp-field-company",
+              "library": "Native",
+              "definition": "kit-native-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "如：苏州明启精密"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-field-phone",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "手机或座机"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "input",
+                  "action": "set",
+                  "to": ""
+                }
+              ]
+            },
+            {
+              "id": "lp-field-interest",
+              "library": "Native",
+              "definition": "kit-native-select",
+              "name": "选择器",
+              "overrides": {
+                "values": {
+                  "text": "M1 标准版",
+                  "slot": "M1-L 长臂版"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-field-note",
+              "library": "Native",
+              "definition": "kit-native-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "如：3C 装配上下料，节拍要求 3 s"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-field-consent",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-check",
+              "name": "开关",
+              "overrides": {
+                "values": {
+                  "text": "我同意墨线使用以上信息联系我安排演示（演示数据，不会真实提交或外发）。"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-book-submit",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "提交预约"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-success"
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                },
+                {
+                  "trigger": "click",
+                  "action": "set",
+                  "to": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lp-success",
+      "name": "04 预约成功 · 回执",
+      "board": "转化 · 回执与手机端",
+      "source": "frames/lp-success/index.html",
+      "active": [
+        "Native",
+        "Bootstrap",
+        "shadcn/ui",
+        "项目组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "lp-success-home",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回首页"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-home"
+                }
+              ]
+            },
+            {
+              "id": "lp-success-back",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回修改预约"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "back",
+                  "to": ""
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lp-mobile",
+      "name": "05 手机端 · 响应式首页",
+      "board": "转化 · 回执与手机端",
+      "source": "frames/lp-home/index.html",
+      "active": [
+        "Native",
+        "Bootstrap",
+        "shadcn/ui",
+        "项目组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": [
+            {
+              "id": "lp-start",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "预约演示"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-hero-product",
+              "library": "Native",
+              "definition": "kit-native-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "了解 M1 机器人"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lp-spec",
+      "name": "06 组件与设计规范板",
+      "board": "规范 · 组件与设计契约",
+      "source": "frames/lp-spec/index.html",
+      "active": [
+        "Native",
+        "Bootstrap",
+        "shadcn/ui",
+        "项目组件"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 0,
+          "instances": []
+        }
+      ]
+    },
+    {
+      "id": "lp-kit-a",
+      "name": "07 认识组件 · 实例对照",
+      "board": "组件实战 · 官网",
+      "source": "frames/lp-kit-a/index.html",
+      "active": [
+        "shadcn/ui",
+        "Bootstrap"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "lp-kit-a-btn-default",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "预约演示"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-btn-secondary",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "了解方案"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-btn-disabled",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "已提交"
+                },
+                "variant": "",
+                "state": "禁用"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-input",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "请输入公司名称"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-select",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-select",
+              "name": "选择器",
+              "overrides": {
+                "values": {
+                  "text": "按时间排序",
+                  "slot": "按名称排序"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-check",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-check",
+              "name": "复选框",
+              "overrides": {
+                "values": {
+                  "text": "接收演示通知"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-card",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-card",
+              "name": "内容卡片",
+              "overrides": {
+                "values": {
+                  "text": "最近更新",
+                  "slot": "所有内容已同步"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-bbtn-default",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "提交预约"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-bbtn-secondary",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "返回修改"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-bbtn-disabled",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "已约满"
+                },
+                "variant": "",
+                "state": "禁用"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-binput",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "请输入公司名称"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-bselect",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-select",
+              "name": "选择器",
+              "overrides": {
+                "values": {
+                  "text": "按时间排序",
+                  "slot": "按名称排序"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-bcheck",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-check",
+              "name": "开关",
+              "overrides": {
+                "values": {
+                  "text": "接收演示通知"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-a-brange",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-range",
+              "name": "滑块",
+              "overrides": {
+                "values": {
+                  "number": "45"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-next",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "进入 02 业务实战 →"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-kit-b"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lp-kit-b",
+      "name": "08 业务实战 · 客户咨询",
+      "board": "组件实战 · 官网",
+      "source": "frames/lp-kit-b/index.html",
+      "active": [
+        "shadcn/ui",
+        "Bootstrap"
+      ],
+      "states": [
+        {
+          "state": "默认",
+          "bootstrap": 1,
+          "instances": [
+            {
+              "id": "lp-kit-name",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "如：陈工"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-phone",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "手机或座机"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-company",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "如：苏州明启精密"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-minutes",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-range",
+              "name": "滑块",
+              "overrides": {
+                "values": {
+                  "number": "45"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-note",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-input",
+              "name": "输入框",
+              "overrides": {
+                "values": {
+                  "text": "如：3C 装配上下料，节拍要求 3 s"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-consent",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-check",
+              "name": "开关",
+              "overrides": {
+                "values": {
+                  "text": "同意顾问回访，仅用于本次演示安排（演示数据）"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": []
+            },
+            {
+              "id": "lp-kit-try",
+              "library": "Bootstrap",
+              "definition": "kit-bootstrap-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "带资料去预约 →"
+                },
+                "variant": "",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-book"
+                }
+              ]
+            },
+            {
+              "id": "lp-kit-prev",
+              "library": "shadcn/ui",
+              "definition": "kit-shadcn-button",
+              "name": "按钮",
+              "overrides": {
+                "values": {
+                  "text": "← 返回 01 认识组件"
+                },
+                "variant": "次要",
+                "state": "默认"
+              },
+              "to": [
+                {
+                  "trigger": "click",
+                  "action": "navigate",
+                  "to": "lp-kit-a"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

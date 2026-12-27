@@ -1,0 +1,12 @@
+
+> pi-desktop-plugin-design-studio@0.2.1 build
+> node scripts/build.mjs --builtin --upgrade-fixture
+
+src/demos/bootstrap.generated.ts is up to date (Bootstrap 5.3.9)
+Verified 10 offline demo images (394012 bytes encoded)
+pi.design.studio@0.2.1: 47 offline resources; 61 dependency notices
+Bundled: C:\Code\PiPlugProjects\host-design-studio\apps\desktop\resources\plugins\pi.design.studio
+
+> pi-desktop-plugin-design-studio@0.2.1 typecheck
+> tsc --noEmit
+

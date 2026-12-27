@@ -1,0 +1,65 @@
+import {test,expect,type Page} from '@playwright/test'
+import {readFile} from 'node:fs/promises'
+
+async function open(page:Page,tab:string){
+  await page.getByTestId('resources').click()
+  await page.getByText(tab,{exact:true}).first().click()
+}
+test.beforeEach(async({page})=>{await page.goto('/?sample=1');await expect(page.getByTestId('frame-home')).toBeVisible()})
+
+test('DS-36 DS-40 移动商店新建、编辑规范、模板导出与升级预览',async({page,context})=>{
+  await open(page,'模板')
+  await context.setOffline(true)
+  const panel=page.getByTestId('templates-panel')
+  await panel.getByTestId('create-atelier').click()
+  await expect(page.getByTestId('frame-home')).toHaveCount(0)
+  if(!await panel.isVisible())await open(page,'模板')
+  const category=panel.getByLabel('模板分类')
+  await category.selectOption('AI 指引')
+  await panel.getByLabel('移动端路径评审').fill('检查取件码的对比度')
+  await panel.getByText('追加到设计规范').first().click()
+  await panel.getByText('保存为模板').click()
+  await panel.getByLabel('模板名称').fill('个人器物店')
+  await panel.getByText('保存快照').click()
+  await expect(panel).toContainText('3 张画布 · 4 个交互')
+  const task=page.waitForEvent('download')
+  await panel.getByText('导出模板').click()
+  const file=await task
+  const bundle=JSON.parse(await readFile(await file.path(),'utf8'))
+  expect(bundle.files['project.json'].design).toContain('检查取件码')
+  const input=panel.getByLabel('模板包')
+  await input.setInputFiles(await file.path())
+  await panel.getByText('确认导入').click()
+  await input.setInputFiles({name:'update.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify({...bundle,release:2,name:'升级器物店'}))})
+  await expect(panel).toContainText('更新预览 · v1 → v2')
+  await panel.getByText('取消',{exact:true}).click()
+  await expect(panel).toContainText('个人器物店 · v1')
+  await panel.getByText('新建副本').click()
+  await expect(page.locator('[data-testid^="frame-node-"]')).toHaveCount(3)
+})
+
+test('DS-37 平台与可渲染样板预览独立，明确应用后更新',async({page})=>{
+  await open(page,'风格')
+  const panel=page.getByTestId('styles-panel')
+  await panel.getByLabel('平台预览').selectOption('android')
+  await panel.getByText('夜航仪表').click()
+  await expect(panel).toContainText('操作高度 48 px')
+  await expect(panel.frameLocator('iframe').getByRole('heading')).toHaveText('今日能量')
+  await panel.getByText('应用平台规范').click()
+  await panel.getByText('应用风格',{exact:true}).click()
+  await expect(panel).toContainText('android / signal')
+  await panel.getByLabel('平台预览').selectOption('ipados')
+  await panel.getByText('重置预览').click()
+  await expect(panel.getByLabel('平台预览')).toHaveValue('android')
+})
+
+test('DS-40 离线清单及不兼容包拒绝',async({page,context})=>{
+  await open(page,'模板');await context.setOffline(true)
+  const panel=page.getByTestId('templates-panel')
+  await panel.getByLabel('模板分类').selectOption('资源清单')
+  await expect(panel).toContainText(/Bootstrap · 5\.3\.\d+/)
+  await expect(panel).toContainText('内置 · 离线')
+  await panel.getByLabel('模板包').setInputFiles({name:'bad.json',mimeType:'application/json',buffer:Buffer.from('{"format":"design-studio/template","version":99}')})
+  await expect(panel.getByRole('alert')).toContainText('不兼容')
+  await expect(page.getByTestId('frame-home')).toBeVisible()
+})

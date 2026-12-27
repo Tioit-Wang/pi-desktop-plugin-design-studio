@@ -1,0 +1,7 @@
+Isolated collaboration: 2026-12-27T16:36:31.777Z { electron: '43.6.0', chromium: '150.0.7871.250' }
+PNG cursors: { width: 1125, height: 934, evidence: [ 97, 98 ] }
+PASS expert: Skill, Task, dual cursors, three-way merge and scoped group undo
+PNG composer: { width: 460, height: 271, evidence: [ 143, 214, 165, 182 ] }
+PASS ordinary: 4 mixed references + attachment, 2 edits, duplicate denied, group undo (R7 → R10)
+Loopback requests: 101 completed at 2026-12-27T16:36:46.813Z
+PASS DS-04/27–31/52: native composer, expert/UI delegate, ordinary Agent, references, merge, rejection, Stop and turn undo

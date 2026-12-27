@@ -1,0 +1,9 @@
+[
+  {"id":"mobile","name":"移动端","width":375,"height":812,"top":24,"bottom":16,"touch":44,"gutter":18,"guide":"单手触达 · 主要操作靠下，内容纵向滚动"},
+  {"id":"ios","name":"iOS","width":390,"height":844,"top":47,"bottom":34,"touch":44,"gutter":20,"guide":"大标题、分组列表 · 下方留出手势区域"},
+  {"id":"ipados","name":"iPadOS","width":1194,"height":834,"top":24,"bottom":20,"touch":44,"gutter":28,"guide":"主从分栏 · 收窄窗口时折叠侧栏"},
+  {"id":"macos","name":"macOS","width":1280,"height":800,"top":28,"bottom":0,"touch":28,"gutter":24,"guide":"紧凑工具栏 · 保留窗口控制区，支持键盘聚焦"},
+  {"id":"android","name":"Android","width":412,"height":915,"top":24,"bottom":24,"touch":48,"gutter":16,"guide":"层级化表面与悬浮操作 · 适配系统返回"},
+  {"id":"windows","name":"Windows","width":1366,"height":768,"top":32,"bottom":0,"touch":32,"gutter":24,"guide":"命令栏、导航轨 · 密集数据行保留焦点轮廓"},
+  {"id":"web","name":"Web","width":1440,"height":960,"top":0,"bottom":0,"touch":40,"gutter":32,"guide":"内容限宽 · 键盘可达，窄屏重排网格"}
+]

@@ -1,0 +1,21 @@
+{
+  "time": "2026-12-27T16:33:41.705Z",
+  "command": "node scripts/electron/visual.mjs",
+  "targetDiff": {
+    "changed": 1239,
+    "total": 236488
+  },
+  "siblingDiff": {
+    "changed": 0,
+    "total": 236488
+  },
+  "themeDiff": {
+    "changed": 0,
+    "total": 236488
+  },
+  "restored": {
+    "changed": 0,
+    "total": 236488
+  },
+  "reopened": true
+}

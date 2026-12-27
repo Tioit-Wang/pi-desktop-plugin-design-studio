@@ -1,0 +1,97 @@
+import {test,expect,type Page,type Locator} from '@playwright/test'
+
+const inspect=(page:Page)=>page.getByTestId('editor-inspector')
+const preview=(page:Page)=>page.getByTestId('frame-home').frameLocator('iframe')
+const field=(page:Page,name:string)=>inspect(page).getByLabel(name,{exact:true})
+async function enter(input:Locator,value:string) {await input.fill(value);await input.press('Enter')}
+async function source(page:Page,text:string) {
+  const editor=page.getByTestId('source-editor').locator('.cm-content')
+  await editor.click();await page.keyboard.press('Control+a');await page.keyboard.insertText(text)
+}
+async function loadForm(page:Page) {
+  await page.getByTestId('mode-source').click()
+  await source(page,'<main data-ds-id="root"><div data-ds-id="form"><h1 data-ds-id="hero">登录</h1><button data-ds-id="cta">继续</button></div><div data-ds-id="other">帮助</div></main>')
+  await expect(page.getByTestId('source-editor').getByRole('status')).toHaveText('已同步')
+  await page.getByTestId('mode-design').click()
+}
+async function drag(page:Page,target:Locator,dx:number) {
+  await target.scrollIntoViewIfNeeded()
+  const box=(await target.boundingBox())!
+  await page.mouse.move(box.x+box.width/2,box.y+box.height/2);await page.mouse.down()
+  await page.mouse.move(box.x+box.width/2+dx,box.y+box.height/2,{steps:8});await page.mouse.up()
+}
+
+test.beforeEach(async({page})=>{await page.goto('/?sample=1')})
+
+test('DS-22-B1 图层搜索、隐藏恢复、锁定和解除锁定',async({page})=>{
+  const search=page.getByLabel('搜索图层'),hero=page.getByTestId('layer-hero'),row=hero.locator('..')
+  await search.fill('hero');await expect(page.getByTestId('layer-cta')).toHaveCount(0)
+  await hero.click();await expect(field(page,'文本内容')).toHaveValue('发现山野')
+  await row.getByRole('button',{name:'锁定',exact:true}).click();await expect(field(page,'文本内容')).toBeDisabled()
+  await row.getByRole('button',{name:'解锁',exact:true}).click();await expect(field(page,'文本内容')).toBeEnabled()
+  await row.getByRole('button',{name:'隐藏',exact:true}).click();await expect(preview(page).locator('h1')).toBeHidden()
+  await row.getByRole('button',{name:'显示',exact:true}).click();await expect(preview(page).locator('h1')).toBeVisible()
+})
+test('DS-22-B2 同层多选、编组、逐层退出、解组和跨父级',async({page})=>{
+  await loadForm(page)
+  const hero=page.getByTestId('layer-hero'),cta=page.getByTestId('layer-cta')
+  await hero.click();await cta.click({modifiers:['Shift']})
+  await expect(inspect(page)).toContainText('已选 2 个图层')
+  await page.locator('.de-layer-actions').getByRole('button',{name:'编组',exact:true}).click()
+  await expect(preview(page).locator('main > div > div > h1')).toHaveText('登录')
+  await hero.click();await hero.press('Escape');await expect(field(page,'图层名称')).toHaveValue('编组')
+  await page.locator('.de-layer-actions').getByRole('button',{name:'取消编组'}).click()
+  await cta.click();await page.getByLabel('换父级').selectOption('other')
+  await expect(preview(page).locator('main > div').last().locator('button')).toHaveText('继续')
+})
+test('DS-23-B1 网格、间距表达式、子项跨度、文本写回与撤销',async({page})=>{
+  await loadForm(page);await page.getByTestId('layer-form').click()
+  await inspect(page).getByRole('button',{name:'Grid',exact:true}).click()
+  await enter(field(page,'列间距'),'4 * (2 + 3)')
+  const form=preview(page).locator('main > div').first()
+  await expect(form).toHaveCSS('display','grid');await expect(form).toHaveCSS('column-gap','20px')
+  await page.getByTestId('layer-hero').click();await enter(field(page,'跨列'),'2')
+  await expect(form.locator('h1')).toHaveCSS('grid-column-start','span 2')
+  await field(page,'文本内容').fill('账号登录');await field(page,'文本内容').press('Control+Enter')
+  await expect(form.locator('h1')).toHaveText('账号登录');await page.getByTestId('undo').click();await expect(form.locator('h1')).toHaveText('登录')
+})
+test('DS-24-B1 拖动圆角和色标，多重阴影与非法值回退',async({page})=>{
+  await page.getByTestId('layer-hero').click()
+  const hero=preview(page).locator('h1')
+  await enter(field(page,'圆角'),'6');await drag(page,inspect(page).locator('[aria-label="拖动圆角"]'),10)
+  await expect(hero).toHaveCSS('border-top-left-radius','16px')
+  await enter(field(page,'圆角'),'-3');await expect(field(page,'圆角')).toHaveValue('16px')
+  await inspect(page).getByRole('button',{name:'线性渐变'}).click()
+  await drag(page,inspect(page).getByLabel('拖动色标 1'),40)
+  await expect(field(page,'色标位置 1')).not.toHaveValue('0%')
+  await expect(hero).toHaveCSS('background-image',/linear-gradient/)
+  await inspect(page).getByLabel('添加阴影').click();await inspect(page).getByLabel('复制阴影').click()
+  await field(page,'阴影类型 2').selectOption('in');await enter(field(page,'阴影模糊 2'),'24')
+  await expect(hero).toHaveCSS('box-shadow',/24px.*inset|inset.*24px/)
+  await page.getByTestId('layer-cta').click();await page.getByTestId('layer-hero').click();await expect(field(page,'阴影模糊 2')).toHaveValue('24px')
+})
+test('DS-24-B2 明确切换共享作用域，局部编辑不波及同类元素',async({page})=>{
+  await page.getByTestId('mode-source').click()
+  await source(page,'<div data-ds-id="root" style="--highlight:#00aa66"><button data-ds-id="hero" class="btn">登录</button><button data-ds-id="cta" class="btn">取消</button></div>')
+  await expect(page.getByTestId('source-editor').getByRole('status')).toHaveText('已同步')
+  await page.getByTestId('mode-design').click();await page.getByTestId('layer-hero').click()
+  await enter(field(page,'文字颜色'),'#ff0000');const buttons=preview(page).locator('button')
+  await expect(buttons.first()).toHaveCSS('color','rgb(255, 0, 0)');await expect(buttons.last()).not.toHaveCSS('color','rgb(255, 0, 0)')
+  await field(page,'样式作用域').selectOption('.btn');await enter(field(page,'字号'),'29px')
+  await expect(buttons.first()).toHaveCSS('font-size','29px');await expect(buttons.last()).toHaveCSS('font-size','29px')
+  await field(page,'填充颜色变量').selectOption('highlight')
+  await expect(buttons.last()).toHaveCSS('background-color','rgb(0, 170, 102)')
+})
+test('DS-25-B1 源码定位、错误版本保护、跨模式恢复和修正同步',async({page})=>{
+  await page.getByTestId('layer-hero').click();await page.getByTestId('mode-source').click()
+  const editor=page.getByTestId('source-editor')
+  await expect(editor.locator('.cm-selectionBackground').first()).toBeVisible()
+  await source(page,'<h1 data-ds-id="hero">坏稿')
+  await expect(editor.getByRole('alert')).toBeVisible();await expect(preview(page).locator('h1')).toHaveText('发现山野')
+  await page.getByTestId('mode-design').click();await page.getByTestId('mode-source').click()
+  await expect(editor.locator('.cm-content')).toContainText('坏稿');await expect(editor.getByRole('alert')).toBeVisible()
+  await source(page,'<h1 data-ds-id="hero">改稿完成</h1>\n<button data-ds-id="cta">下一步</button>')
+  await expect(editor.getByRole('status')).toHaveText('已同步');await expect(preview(page).locator('h1')).toHaveText('改稿完成')
+  await editor.locator('.cm-line').last().click();await page.keyboard.press('Home');await page.keyboard.press('ArrowRight')
+  await expect(page.getByTestId('layer-cta')).toHaveAttribute('aria-pressed','true')
+})

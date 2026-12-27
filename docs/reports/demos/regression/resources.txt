@@ -1,0 +1,16 @@
+$ node scripts/electron/resources.mjs
+2026-12-27T15:05:42.228Z
+Reader Chrome 159.0.8154.113 Electron 43.6.0
+PASS DS-32: extraction without libraries, shared dependency, duplicate, priority, inheritance, disable, component board
+PASS DS-34 UI / DS-35: theme chains and cycle guards, Bootstrap CSS, native interactions, Vant adaptation, downloaded HTML
+PASS DS-38: atomic batch and deduplication, font fallback UI, icon aliases, replacement, deletion guard, reload, global asset
+PASS DS-45/47: format loss summaries, rejected inputs, snippet, directory, asset and offline ZIP navigation, sources unchanged
+PASS DS-46: unsliced PNG/WebP alpha, 50% alpha element crop, white host background when unchecked
+PASS DS-38/46: real font omission and refusal, host crop pixels, labels, JPEG/WebP, vector SVG, duplicate names, multipage PDF, slicing, size rejection
+PASS DS-40/53 inventory: 41 offline records, 16 component lists, 11 templates/guides
+PASS DS-36/40: edited mobile shop, template round trip, original untouched, upgrade preview, incompatible/license/path/link rejection
+PASS DS-47/53: exported HTML, prototype, read-only viewer zoom, boards, playback, corrupted ZIP rejection and reimport playback
+PASS DS-48/53: read-only ordinary Agent read pinned V1 after V2, changed-only ZIP and indirect dependencies, workspace unchanged
+PASS DS-34: expert read the saved DESIGN.md and resolved button token through the native reference
+
+exit=0 elapsedMs=38672

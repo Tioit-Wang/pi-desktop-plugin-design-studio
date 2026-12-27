@@ -1,0 +1,5 @@
+$ node scripts/electron/smoke.mjs
+2026-12-27T15:03:35.316Z
+PASS DS-01/20/51: bundled Studio, create, edit, undo, save and reopen
+
+exit=0 elapsedMs=7453

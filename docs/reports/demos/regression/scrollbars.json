@@ -1,0 +1,58 @@
+{
+  "time": "2026-12-27T15:07:12.398Z",
+  "command": "node scripts/electron/scrollbars.mjs",
+  "results": [
+    {
+      "theme": "light",
+      "viewport": {
+        "x": 1013,
+        "y": 137,
+        "width": 307,
+        "height": 603
+      },
+      "idle": {
+        "range": 788,
+        "overflowX": 0,
+        "gutter": 6,
+        "bar": "6px",
+        "thumb": "rgba(0, 0, 0, 0)",
+        "doc": [
+          0,
+          0
+        ]
+      },
+      "changes": 1032,
+      "moved": 2064,
+      "dragged": 230,
+      "focusPixels": 1032
+    },
+    {
+      "theme": "dark",
+      "viewport": {
+        "x": 1013,
+        "y": 137,
+        "width": 307,
+        "height": 603
+      },
+      "idle": {
+        "range": 788,
+        "overflowX": 0,
+        "gutter": 6,
+        "bar": "6px",
+        "thumb": "rgba(0, 0, 0, 0)",
+        "doc": [
+          0,
+          0
+        ]
+      },
+      "changes": 1032,
+      "moved": 2064,
+      "dragged": 230,
+      "focusPixels": 1032
+    }
+  ],
+  "shortPanelOverflow": [
+    0,
+    0
+  ]
+}

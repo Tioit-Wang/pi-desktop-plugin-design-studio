@@ -1,0 +1,1 @@
+PASS wide-layout: wide 450/710, key -16, new tab 360, manual sidebar reopen
