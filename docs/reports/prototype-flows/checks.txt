@@ -1,0 +1,19 @@
+1..427
+# tests 427
+# suites 0
+# pass 427
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26773.6912
+DS-49 10 {"values":{"coldMs":1425.4000000059605,"warmMs":717.9000000059605,"selectionP95Ms":76.89999999850988,"propertyP95Ms":83.39999999850988,"panFps":77.1899392888118,"zoomFps":50.09850830284267},"targets":{"coldMs":3000,"warmMs":2000,"selectionP95Ms":50,"propertyP95Ms":100,"panFps":60,"zoomFps":60},"misses":["selectionP95Ms","zoomFps"]}
+DS-49 50 {"values":{"coldMs":693.7000000029802,"warmMs":497.20000000298023,"selectionP95Ms":38,"propertyP95Ms":49.600000001490116,"panFps":79.2167334223409,"zoomFps":65.21579834395837},"targets":{"coldMs":3000,"warmMs":2000,"selectionP95Ms":50,"propertyP95Ms":100,"panFps":60,"zoomFps":60},"misses":[]}
+DS-49 100 {"values":{"coldMs":623.2999999970198,"warmMs":485,"selectionP95Ms":36.100000001490116,"propertyP95Ms":47.899999998509884,"panFps":81.77892125333089,"zoomFps":70.04564772548403},"targets":{"coldMs":3000,"warmMs":2000,"selectionP95Ms":50,"propertyP95Ms":100,"panFps":45,"zoomFps":45},"misses":[]}
+DS-49 300 {"values":{"coldMs":897,"warmMs":768.6000000014901,"selectionP95Ms":53.600000001490116,"propertyP95Ms":64.29999999701977,"panFps":80.05036877136175,"zoomFps":63.57142857142857},"targets":{"coldMs":3000,"warmMs":2000,"selectionP95Ms":50,"propertyP95Ms":100,"panFps":45,"zoomFps":45},"misses":["selectionP95Ms"]}
+  90 passed (2.4m)
+PASS overview: natural dock, live frames, initial fit, no overlap or clipped annotations
+PASS DS-42/44: isolated input and conditional toggle; rendered revisions 14 → 15 → 16
+PASS DS-02/44/21: native docking, retained draft and selection, responsive themes, concurrent presentation and sync
+PASS DS-01/20/51: bundled Studio, create, edit, undo, save and reopen
+PASS wide-layout: wide 450/710, key -16, new tab 360, manual sidebar reopen

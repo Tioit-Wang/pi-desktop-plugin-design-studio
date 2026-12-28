@@ -140,6 +140,9 @@ export function mount(root:HTMLElement, initial:Snapshot, factory:typeof engine,
     }
     post(layer,{handlers:links.map(({trigger,elementId})=>({trigger,elementId})),duration,smart,scroll:link?.targetElement})
     layer.iframe.style.visibility='visible'
+    // The trigger lives in an inert iframe. Move keyboard focus to the new
+    // top layer so Escape works before the first click inside the overlay.
+    if(layers.length>1 && layers.at(-1)===layer) layer.iframe.focus({preventScroll:true})
     for(const timer of links.filter(l=>l.trigger==='load'||l.trigger==='delay')) {
       timers.push(window.setTimeout(()=>{
         if(layers.at(-1)!==layer) return

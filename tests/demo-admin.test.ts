@@ -39,7 +39,8 @@ test('DEMO-ADMIN 元信息、模型校验与演示规模', () => {
   assert.equal(p.libraries[0], '项目组件');
   assert.ok(p.design.length > 60 && Object.keys(p.tokens).length >= 24);
   const json = JSON.stringify(p);
-  assert.ok(Buffer.byteLength(json) < 320_000, `工程体积 ${Buffer.byteLength(json)} 过大`);
+  // 新增搜索空态、抽屉校验页与提交成功后的已发货详情状态页，仍保持轻量。
+  assert.ok(Buffer.byteLength(json) < 340_000, `工程体积 ${Buffer.byteLength(json)} 过大`);
 });
 
 test('DEMO-ADMIN 链接全部可执行、每页 ID 唯一且素材合法', () => {

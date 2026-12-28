@@ -38,8 +38,11 @@ function packages(input, root) {
     const archived = {
       '0.1.0': '41abaa61c0a0c569fa6aa92cd04b468d18dc01fad8d5100a2a246cba62c216de',
       '0.2.0': '120ce0cec92ddfdb2065f81bf36e58c34dab96bcf23aa2175c04cd32b0d14b34',
+      '0.2.1': '7ac655e02e4df667a542e9f91cd316633a2278d75ab3468694ec88fa83922ce7',
     };
     assert.equal(digest(oldBytes), archived[previous.version]);
+  }
+  if (!simulated && ['0.1.0','0.2.0'].includes(previous.version)) {
     const [studio, library] = expected.contributes.views;
     assert.equal(studio.wideSplit, true);
     assert.equal(library.dockTarget, studio.id);

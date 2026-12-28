@@ -59,6 +59,13 @@ export function engine(project:Snapshot) {
   }
   function condition(context:Record<string,unknown>,expr:string) {
     if(!expr.trim()) return true
+    const trimmed=/^(!?)trimmed\(([\w.-]+)\)$/.exec(expr.trim())
+    if(trimmed) {
+      if(!validPath(trimmed[2])) return false
+      const value=lookup(context,trimmed[2])
+      const present=typeof value==='string' && value.trim().length>0
+      return trimmed[1] ? !present : present
+    }
     const m=/^(!?)([\w.-]+)\s*(?:(==|!=|>=|<=|>|<)\s*(.+))?$/.exec(expr.trim())
     if(!m || !validPath(m[2])) return false
     const a=lookup(context,m[2]), b=literal(m[4]||'',context)

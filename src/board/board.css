@@ -65,11 +65,18 @@
 .dsb-follow{position:absolute;left:24px;top:24px;z-index:11}
 .dsb-wire{position:absolute;display:flex;align-items:center;transform:translate(-50%,-50%);z-index:7;color:var(--accent);padding:1px}
 .dsb-wire button{height:22px;min-width:22px;padding:3px;cursor:crosshair}
+.dsb-wire button:first-child:not(.dsb-bundle){max-width:110px;overflow:hidden;justify-content:flex-start}
 .dsb-wire button+button{cursor:pointer}.dsb-wire button+button:hover{color:var(--danger)}
 .dsb-targets{position:absolute;z-index:12;right:16px;top:24px;max-height:46%;overflow:auto;width:188px;display:grid;padding:8px;gap:5px}
 .dsb-targets header{display:flex;justify-content:space-between;align-items:center;padding-left:8px;font-weight:550}
 .dsb-targets small{display:block;padding:4px 8px;color:var(--muted)}
 .dsb-targets div button{display:block;text-align:left;width:100%;overflow:hidden;text-overflow:ellipsis}
+.dsb-wire .dsb-bundle{cursor:pointer;padding:0 6px;gap:3px;font-size:11px}
+.dsb-bundle span{color:var(--danger)}
+.dsb-targets.dsb-routes{width:min(360px,calc(100% - 32px));overscroll-behavior:contain}
+.dsb-routes>div{display:grid;grid-template-columns:minmax(0,1fr) 28px;align-items:center}
+.dsb-routes>div button:first-child{cursor:crosshair;height:auto;white-space:normal;overflow-wrap:anywhere;padding:6px;line-height:1.5}
+.dsb-routes>div svg{vertical-align:middle;margin-right:4px}
 .dsb-ruler{position:absolute;z-index:9;left:0;top:0;overflow:hidden;background:var(--panel);color:var(--muted);font-size:10px;font-variant-numeric:tabular-nums}
 .dsb-ruler span{position:absolute;line-height:16px;padding-inline:3px;border-inline-start:1px solid var(--border)}
 .dsb-ruler.dsb-x{width:100%;height:17px;border-bottom:1px solid var(--border);cursor:ns-resize}

@@ -16,7 +16,7 @@ const FLOW_ID = 'mb-flow-kits'
 const KIT_LIB = '城浪 · 组件'
 
 /** 预约提醒演示数据初始值（全部为虚构示例，与原型引擎的 kit.* 模拟数据一一对应）。 */
-const KIT_DATA = { arrive: false, change: false, lead: '提前 1 天', channel: '应用内通知' }
+const KIT_DATA = { arrive: false, change: false, lead: '提前 1 天', channel: '应用内通知', segList: true, segQuiet: false }
 
 const css = (...parts: string[]) => parts.join('')
 
@@ -33,6 +33,23 @@ const bindCheck = (html: string, path: string): string =>
 const bindSelect = (html: string, path: string): string =>
   html.replace(/<select\b/, `<select data-ds-bind="${path}"`)
 
+/**
+ * 分段选择同样用真实原生控件：给内置 kit-ios-segment 的两个原生 checkbox 分别绑定
+ * kit.segList / kit.segQuiet，再由输入事件链接保证同一时刻只勾选一段（见 LINKS）。
+ * 只新增 data-ds-bind 属性，保留主组件标记、参数覆盖与内置样式；主组件重渲染时
+ * data-ds-bind 会被 instances.ts 的运行时属性继承保留。
+ */
+const bindSegment = (html: string, paths: [string, string]): string => {
+  let index = 0
+  const out = html.replace(/<input type="checkbox"/g, tag => {
+    const path = paths[index++]
+    if (!path) throw Error('分段选择实例的原生 checkbox 数量超出预期')
+    return `${tag} data-ds-bind="${path}"`
+  })
+  if (index !== paths.length) throw Error(`分段选择实例应有 ${paths.length} 个原生 checkbox，实际 ${index}`)
+  return out
+}
+
 // ───────────────────────── 公共外壳（城浪风格：墨线、硬投影、纸白卡片、安全区） ─────────────────────────
 
 const BASE_CSS = `.kg{min-height:100vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);padding-bottom:0}.kg .homebar{margin-top:auto;height:var(--safe-bottom);flex:none}.kg .sb{color:var(--ink)}.kg-bar{padding-top:0;min-height:48px}.kg-brand{display:flex;align-items:center;gap:9px;min-width:0}.kg-mark{display:grid;place-items:center;flex:none;width:34px;height:34px;border:2px solid var(--ink);border-radius:10px;background:var(--sun);box-shadow:2px 2px 0 var(--ink);color:var(--ink)}.kg-mark--teal{background:var(--teal)}.kg-brand b{display:block;font:900 16px/1.15 var(--font-sans);letter-spacing:.01em}.kg-brand em{display:block;margin-top:1px;font:700 8.5px/1.4 var(--font-mono);letter-spacing:.13em;color:var(--muted)}.kg-pill{flex:none;display:inline-flex;align-items:center;height:26px;padding:0 10px;border:2px solid var(--ink);border-radius:999px;background:var(--card);box-shadow:2px 2px 0 var(--teal);font:800 10px/1 var(--font-mono);letter-spacing:.03em;white-space:nowrap}.kg-head{padding:2px var(--gutter) 0}.kg-head h1{margin:5px 0 4px;font:900 27px/1.16 var(--font-sans);letter-spacing:-.01em}.kg-head h1 em{display:inline-block;margin-left:2px;padding:0 7px 1px;border:2px solid var(--ink);border-radius:10px;background:var(--teal);box-shadow:2px 2px 0 var(--ink);line-height:1.12;transform:rotate(-1.5deg)}.kg-head p{font:600 11.5px/1.45 var(--font-sans);color:var(--muted)}.kg-stack{display:flex;flex-direction:column;gap:9px;padding:10px var(--gutter) 10px}.kg-card{padding:11px 12px 12px;border:2px solid var(--ink);border-radius:18px;background:var(--card);box-shadow:4px 4px 0 var(--ink)}.kg-ch{display:flex;align-items:baseline;gap:7px;margin-bottom:8px}.kg-ch i{font:800 10px/1 var(--font-mono);letter-spacing:.06em;color:var(--teal-deep)}.kg-ch h2{font:900 14.5px/1.2 var(--font-sans);letter-spacing:-.01em}.kg-src{margin-left:auto;font:700 9px/1 var(--font-mono);letter-spacing:.04em;color:var(--muted);white-space:nowrap}`
@@ -42,9 +59,9 @@ const LIB_CSS = `.lib-vant{--primary:#1989fa}.lib-ios{--primary:#007aff}.lib-ion
 
 // ───────────────────────── A 页 · 控件陈列 ─────────────────────────
 
-const A_CSS = `.kg-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.kg-s{display:flex;flex-direction:column;gap:4px;min-width:0}.kg-s small{font:700 9px/1.3 var(--font-sans);color:var(--muted);text-align:center;white-space:nowrap}.kg-libs{display:flex;flex-direction:column;gap:7px}.kg-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.kg-steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}.kg-steps b{display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--ink);border-radius:7px;background:var(--sun);box-shadow:1.5px 1.5px 0 var(--ink);font:800 11px/1 var(--font-mono)}.kg-steps span{font:600 11px/1.5 var(--font-sans);color:var(--ink)}.kg-steps strong{font-weight:900;color:var(--teal-deep)}.kg-tip{margin:7px 2px 0;font:600 9.5px/1.5 var(--font-sans);color:var(--muted)}`
+const A_CSS = `.kg-samples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}.kg-s{display:flex;flex-direction:column;gap:4px;min-width:0}.kg-s small{font:700 9px/1.3 var(--font-sans);color:var(--muted);text-align:center;white-space:nowrap}.kg-libs{display:flex;flex-direction:column;gap:7px}.kg-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.kg-steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:8px;align-items:start}.kg-steps b{display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--ink);border-radius:7px;background:var(--sun);box-shadow:1.5px 1.5px 0 var(--ink);font:800 11px/1 var(--font-mono)}.kg-steps span{font:600 11px/1.5 var(--font-sans);color:var(--ink)}.kg-steps strong{font-weight:900;color:var(--teal-deep)}.kg-tip{margin:7px 2px 0;font:600 9.5px/1.5 var(--font-sans);color:var(--muted)}.kg-libs label{background:transparent!important;box-shadow:none!important;border-radius:8px;cursor:pointer;transition:background-color var(--motion-base) ease,box-shadow var(--motion-base) ease}.kg-libs label:has(input:checked){background:#fff!important;box-shadow:0 1px 4px #0002!important}`
 
-const aHtml = (): string => doc('移动组件实战 · 控件陈列 · 城浪 CITYWAVE', css(CORE_CSS, BASE_CSS, LIB_CSS, A_CSS), `<main class="screen kg kga" data-ds-id="mb-kit-a">${statusBar()}<div class="appbar kg-bar"><div class="kg-brand"><span class="kg-mark">${ic('spark', 18)}</span><span><b>移动组件实战</b><em>KIT LAB · A 陈列</em></span></div><span class="kg-pill">A · 控件陈列</span></div><header class="kg-head"><span class="eyebrow">BUILT-IN ADAPTATIONS · 真库控件</span><h1>真库控件，<em>放进城浪里</em></h1><p>Vant 与自研 iOS 的内置设计适配：可点、可改、可离线导出。</p></header><div class="kg-stack"><section class="kg-card"><header class="kg-ch"><i>01</i><h2>按钮</h2><span class="kg-src">Vant / Ionic · 设计适配</span></header><div class="lib-vant">${kit('kit-vant-button', 'mb-kit-next', { text: '下一步 · 去设预约提醒' })}</div><div class="kg-samples"><div class="kg-s lib-vant">${kit('kit-vant-button', 'mb-kit-next-alt', { text: '次要' }, '次要')}<small>Vant · 变体 次要</small></div><div class="kg-s lib-vant">${kit('kit-vant-button', 'mb-kit-off', { text: '禁用' }, '', '禁用')}<small>Vant · 状态 禁用</small></div><div class="kg-s lib-ionic">${kit('kit-ionic-button', 'kit-ionic-s', { text: 'Ionic' }, '次要')}<small>Ionic · 变体 次要</small></div></div></section><section class="kg-card"><header class="kg-ch"><i>02</i><h2>单元格 &amp; 分段选择</h2><span class="kg-src">自研 iOS / Vant · 设计适配</span></header><div class="kg-libs"><div class="lib-ios">${kit('kit-ios-segment', 'kit-ios-segment', { text: '提醒清单', slot: '安静时段' })}</div><div class="lib-vant">${kit('kit-vant-cell', 'kit-vant-cell', { text: '单元格 · 提醒方式', slot: '应用内通知 · 点这里展开查看说明' })}</div><div class="lib-ios">${kit('kit-ios-cell', 'kit-ios-cell', { text: '单元格 · 提前量', slot: '默认提前 1 天 · 可在 B 页更改' })}</div></div><p class="kg-tip">分段选择与单元格都是内置定义：点单元格标题可展开查看内容。</p></section><section class="kg-card"><header class="kg-ch"><i>03</i><h2>在「资源 → 组件」里修改</h2><span class="kg-src">HOW TO</span></header><ol class="kg-steps"><li><b>1</b><span>打开左侧「<strong>资源</strong>」→ 顶部「<strong>组件</strong>」，在「浏览组件库」选择 <strong>Vant</strong> 或 <strong>自研 iOS</strong>。</span></li><li><b>2</b><span>点选组件，改参数 text / slot、变体「次要」或状态「默认 / 选中 / 禁用」后插入；选中实例点「编辑选中实例」，改主组件并保存后全部实例同步。</span></li><li><b>3</b><span>以上为离线设计适配（可编辑 HTML 与样式），不含官方框架运行时，也不代表官方出品。</span></li></ol></section></div><div class="homebar"><i></i></div></main>`)
+const aHtml = (): string => doc('移动组件实战 · 控件陈列 · 城浪 CITYWAVE', css(CORE_CSS, BASE_CSS, LIB_CSS, A_CSS), `<main class="screen kg kga" data-ds-id="mb-kit-a">${statusBar()}<div class="appbar kg-bar"><div class="kg-brand"><span class="kg-mark">${ic('spark', 18)}</span><span><b>移动组件实战</b><em>KIT LAB · A 陈列</em></span></div><span class="kg-pill">A · 控件陈列</span></div><header class="kg-head"><span class="eyebrow">BUILT-IN ADAPTATIONS · 真库控件</span><h1>真库控件，<em>放进城浪里</em></h1><p>Vant 与自研 iOS 的内置设计适配：可点、可改、可离线导出。</p></header><div class="kg-stack"><section class="kg-card"><header class="kg-ch"><i>01</i><h2>按钮</h2><span class="kg-src">Vant / Ionic · 设计适配</span></header><div class="lib-vant">${kit('kit-vant-button', 'mb-kit-next', { text: '下一步 · 去设预约提醒' })}</div><div class="kg-samples"><div class="kg-s lib-vant">${kit('kit-vant-button', 'mb-kit-next-alt', { text: '次要' }, '次要')}<small>Vant · 变体 次要</small></div><div class="kg-s lib-vant">${kit('kit-vant-button', 'mb-kit-off', { text: '禁用' }, '', '禁用')}<small>Vant · 状态 禁用</small></div><div class="kg-s lib-ionic">${kit('kit-ionic-button', 'kit-ionic-s', { text: 'Ionic' }, '次要')}<small>Ionic · 变体 次要</small></div></div></section><section class="kg-card"><header class="kg-ch"><i>02</i><h2>单元格 &amp; 分段选择</h2><span class="kg-src">自研 iOS / Vant · 设计适配</span></header><div class="kg-libs"><div class="lib-ios">${bindSegment(kit('kit-ios-segment', 'kit-ios-segment', { text: '提醒清单', slot: '安静时段' }), ['kit.segList', 'kit.segQuiet'])}</div><div class="lib-vant">${kit('kit-vant-cell', 'kit-vant-cell', { text: '单元格 · 提醒方式', slot: '应用内通知 · 点这里展开查看说明' })}</div><div class="lib-ios">${kit('kit-ios-cell', 'kit-ios-cell', { text: '单元格 · 提前量', slot: '默认提前 1 天 · 可在 B 页更改' })}</div></div><p class="kg-tip">分段选择与单元格都是内置定义：分段选择为真实单选互斥（点选后写回模拟数据），点单元格标题可展开查看内容。</p></section><section class="kg-card"><header class="kg-ch"><i>03</i><h2>在「资源 → 组件」里修改</h2><span class="kg-src">HOW TO</span></header><ol class="kg-steps"><li><b>1</b><span>打开左侧「<strong>资源</strong>」→ 顶部「<strong>组件</strong>」，在「浏览组件库」选择 <strong>Vant</strong> 或 <strong>自研 iOS</strong>。</span></li><li><b>2</b><span>点选组件，改参数 text / slot、变体「次要」或状态「默认 / 选中 / 禁用」后插入；选中实例点「编辑选中实例」，改主组件并保存后全部实例同步。</span></li><li><b>3</b><span>以上为离线设计适配（可编辑 HTML 与样式），不含官方框架运行时，也不代表官方出品。</span></li></ol></section></div><div class="homebar"><i></i></div></main>`)
 
 // ───────────────────────── B 页 · 预约提醒个人设置 ─────────────────────────
 
@@ -58,11 +75,22 @@ const bHtml = (): string => doc('预约提醒个人设置 · 移动组件实战 
 const nav = (id: string, from: string, to: string, transition: string, duration: number): Link =>
   ({ id, from, elementId: id, to, trigger: 'click', action: 'navigate', transition, duration })
 
+/** 原生控件 input 事件写回：可按 event.input 条件执行，用于分段选择的互斥约束。 */
+const inputSet = (id: string, from: string, elementId: string, expr: string, when: string): Link =>
+  ({ id, from, elementId, to: '', trigger: 'input', action: 'set', transition: 'none', duration: 0, value: JSON.stringify({ when, value: expr }) })
+
 const LINKS: Link[] = [
   nav('mb-kit-next', A, B, 'slide', 320),
   nav('mb-kit-next-alt', A, B, 'slide', 320),
+  // Ionic 次要按钮同样是 A→B 的真实入口，不再是无响应的样本
+  ({ id: 'mb-kit-ionic', from: A, elementId: 'kit-ionic-s', to: B, trigger: 'click', action: 'navigate', transition: 'slide', duration: 320 }),
   nav('mb-kit-prev', B, A, 'left', 260),
   nav('mb-kit-try', B, DISCOVER, 'slide', 320),
+  // 分段选择互斥：选中一段时清掉另一段；重复点击已选段时把自身重新勾回（等价单选语义）
+  inputSet('mb-l-kit-seg-list-on', A, 'kit-ios-segment-n2', 'kit.segQuiet = false', 'input'),
+  inputSet('mb-l-kit-seg-list-keep', A, 'kit-ios-segment-n2', 'kit.segList = true', '!input'),
+  inputSet('mb-l-kit-seg-quiet-on', A, 'kit-ios-segment-n4', 'kit.segList = false', 'input'),
+  inputSet('mb-l-kit-seg-quiet-keep', A, 'kit-ios-segment-n4', 'kit.segQuiet = true', '!input'),
 ]
 
 const FLOW: Flow = {
@@ -70,7 +98,7 @@ const FLOW: Flow = {
   name: '移动组件实战：从控件陈列到预约提醒',
   start: A,
   device: 'phone',
-  description: '打开后先看 A 页的按钮、单元格与分段选择陈列：点 Vant 主按钮或次要按钮都能进入 B 页的预约提醒个人设置。勾选到场提醒、改期通知，切换提前量与提醒渠道，预览卡、标签与行内反馈会随操作即时更新；点「返回组件陈列」回到 A 页，设置仍然保留；点「保存并去发现活动」跳到发现首页。全部为演示数据，不会真实发送通知。',
+  description: '打开后先看 A 页的按钮、单元格与分段选择陈列：点 Vant 主按钮、次要按钮或 Ionic 次要按钮都能进入 B 页的预约提醒个人设置。分段选择为真实单选互斥；勾选到场提醒、改期通知，切换提前量与提醒渠道，预览卡、标签与行内反馈会随操作即时更新；点「返回组件陈列」回到 A 页，设置仍然保留；点「保存并去发现活动」跳到发现首页。全部为演示数据，不会真实发送通知。',
 }
 
 // ───────────────────────── 画布与画板标注 ─────────────────────────

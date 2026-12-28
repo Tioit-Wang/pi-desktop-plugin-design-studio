@@ -127,7 +127,7 @@ const escAttr = (value: string): string => value.replaceAll('&', '&amp;').replac
  * 手写实例：按主组件模板插值，保留主组件的组件标记与覆盖值；
  * 为每个后代节点补上稳定的 mb- 前缀 data-ds-id，行为与设计器插入的实例一致。
  */
-export function inst(componentId: string, id: string, values: Record<string, string>, variant = ''): string {
+export function inst(componentId: string, id: string, values: Record<string, string>, variant = '', state: '默认' | '禁用' = '默认'): string {
   const def = COMPONENTS.find(c => c.id === componentId)
   if (!def) throw Error('未知组件：' + componentId)
   const merged = {...def.props, ...values}
@@ -137,7 +137,7 @@ export function inst(componentId: string, id: string, values: Record<string, str
     return merged[key]
   })
   if (/\{\{|\}\}/.test(html)) throw Error(`组件 ${componentId} 存在未替换参数`)
-  const overrides = escAttr(JSON.stringify({values, variant, state: '默认'}))
+  const overrides = escAttr(JSON.stringify({values, variant, state}))
   const start = html.search(/<[a-zA-Z]/)
   const end = html.indexOf('>', start)
   let root = html.slice(start, end)
@@ -145,6 +145,12 @@ export function inst(componentId: string, id: string, values: Record<string, str
   else root = root.replace(/^<([a-zA-Z][\w-]*)/, `<$1 data-ds-id="${id}"`)
   if (root.endsWith('/')) root = root.slice(0, -1).trimEnd() + ` data-ds-component="${componentId}" data-ds-overrides="${overrides}" /`
   else root += ` data-ds-component="${componentId}" data-ds-overrides="${overrides}"`
+  if (state === '禁用') {
+    // 与 renderInstance 的「禁用」状态（instances.ts）保持同一语义：真实 disabled + inert + aria-disabled，并压低透明度
+    root = root.replace(/ style="([^"]*)"/, (_, style: string) => ` style="${style};opacity:.55"`)
+    root += ' aria-disabled="true" inert'
+    if (/^<(?:button|input|select|textarea|fieldset|option)\b/i.test(root)) root += ' disabled'
+  }
   let n = 0
   const leaf = new Set(['path', 'rect', 'circle', 'ellipse', 'line', 'polyline', 'polygon', 'g'])
   const rest = html.slice(end).replace(/<([a-zA-Z][\w-]*)(?=[\s/>])/g, (tag, name: string, offset: number, source: string) => {

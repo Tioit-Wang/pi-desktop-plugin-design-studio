@@ -14,6 +14,7 @@ h1,h2,h3,h4,p,ul,dl,dd,dt,figure{margin:0}
 .mono{font-family:var(--font-mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
 .eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:.2em;color:var(--text-2);text-transform:uppercase}
 .eyebrow i{display:inline-block;flex:none;width:8px;height:8px;background:var(--accent)}
+.top-anchor{display:block;width:0;height:0}
 .site-head{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:clamp(12px,2.6vw,40px);height:var(--nav-h);padding:0 clamp(20px,4.6vw,72px);background:var(--bg);border-bottom:1px solid var(--border)}
 .brand{display:inline-flex;align-items:center;gap:10px;flex:none;padding:6px 4px;border:0;border-radius:6px;background:none;color:var(--text)}
 .brand svg{width:30px;height:30px;flex:none}

@@ -1,8 +1,8 @@
 {
-  "verifiedAt": "2026-12-27T16:32:29.406Z",
-  "package": "dist/runtime/dist/pi.design.studio-0.2.1.piplug",
-  "sha256": "7ac655e02e4df667a542e9f91cd316633a2278d75ab3468694ec88fa83922ce7",
-  "bytes": 3442546,
+  "verifiedAt": "2026-12-28T01:50:23.733Z",
+  "package": "dist/runtime/dist/pi.design.studio-0.2.2.piplug",
+  "sha256": "164fb6eef97332a0a19e1019335ad5c7cc5a37e62cffeae9c08bb8179bd7faa9",
+  "bytes": 3457403,
   "identicalToBuiltin": true,
   "entries": [
     {
@@ -39,7 +39,7 @@
     },
     {
       "file": "main.js",
-      "bytes": 1251314
+      "bytes": 1263283
     },
     {
       "file": "manifest.json",
@@ -55,11 +55,11 @@
     },
     {
       "file": "views/assets/editor.js",
-      "bytes": 1741056
+      "bytes": 1743148
     },
     {
       "file": "views/assets/style.css",
-      "bytes": 46830
+      "bytes": 47415
     },
     {
       "file": "views/index.html",
@@ -71,7 +71,7 @@
     },
     {
       "file": "views/presentation.js",
-      "bytes": 211765
+      "bytes": 211976
     },
     {
       "file": "views/scrollbars.css",

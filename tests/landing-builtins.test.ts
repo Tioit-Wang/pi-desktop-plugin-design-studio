@@ -536,3 +536,77 @@ test('设计契约补记业务使用方式；工程合法、确定性、幂等�
   broken.boards[0].frames = broken.boards[0].frames.filter(f => f.id !== 'lp-book');
   assert.throws(() => useLandingKits(broken), /缺少画布 lp-book/);
 });
+
+
+test('表单点击与回车都用 !trimmed 拒绝纯空白，正常输入仍可提交；品牌回顶落在页面顶部锚点', () => {
+  const draft = structuredClone(p);
+  draft.boards[0].frames.push({ id: 'lp-kit-a', name: '教学画布', x: 0, y: 0, width: 1440, height: 900, html: '<div data-ds-id="lp-kit-a-root">教学画布</div>' });
+  const linkOf = (id: string) => draft.links.find(l => l.id === id)!;
+  assert.equal(JSON.parse(linkOf('lp-l-err-name').value!).when, '!trimmed(lead.name)');
+  assert.equal(JSON.parse(linkOf('lp-l-err-phone').value!).when, '!trimmed(lead.phone)');
+  assert.equal(JSON.parse(linkOf('lp-l-enter-err-name').value!).when, '!trimmed(lead.name)');
+  assert.equal(JSON.parse(linkOf('lp-l-enter-err-phone').value!).when, '!trimmed(lead.phone)');
+
+  const api = engine(snapshot(draft));
+  const setBind = (run: ReturnType<typeof api.start>, binding: string, value: string) => {
+    const el = listElements(normalizeHtml(frame('lp-book', draft).html)).find(e => e.attrs['data-ds-bind'] === binding && e.tag === 'input');
+    assert.ok(el, `缺少输入控件 ${binding}`);
+    run.dispatch({ trigger: 'input', ids: [el!.id], binding, value });
+  };
+  const clickSubmit = (run: ReturnType<typeof api.start>) =>
+    run.dispatch({ trigger: 'click', ids: ['lp-book-submit', 'lp-form-actions', 'lp-book-form'] });
+  const pressEnter = (run: ReturnType<typeof api.start>, value: string) =>
+    run.dispatch({ trigger: 'key', ids: ['lp-book-form'], key: 'Enter', value });
+
+  // 点击提交：姓名只有空白 → 拦截并置 invalid
+  let run = api.start('lp-flow-direct');
+  setBind(run, 'lead.name', ' \t\u3000 '); setBind(run, 'lead.phone', '13800001234');
+  let r = clickSubmit(run);
+  assert.equal(r.visual, undefined, '纯空白姓名不应跳转');
+  assert.equal(run.current(), 'lp-book');
+  assert.equal(run.context('lp-book').invalid, true);
+  // 电话只有空白 → 拦截
+  setBind(run, 'lead.name', '钱工'); setBind(run, 'lead.phone', '  \t ');
+  r = clickSubmit(run);
+  assert.equal(r.visual, undefined, '纯空白电话不应跳转');
+  assert.equal(run.current(), 'lp-book');
+  assert.equal(run.context('lp-book').invalid, true);
+  // 正常姓名与电话 → 跳转回执
+  setBind(run, 'lead.name', '钱工'); setBind(run, 'lead.phone', '13600002222');
+  assert.equal(clickSubmit(run).visual?.to, 'lp-success');
+  assert.equal(run.current(), 'lp-success');
+
+  // 回车提交：同一组 trimmed 条件生效
+  run = api.start('lp-flow-direct');
+  setBind(run, 'lead.name', '  '); setBind(run, 'lead.phone', '13600002222');
+  r = pressEnter(run, '13600002222');
+  assert.equal(r.visual, undefined, '纯空白姓名回车不应跳转');
+  assert.equal(run.current(), 'lp-book');
+  assert.equal(run.context('lp-book').invalid, true);
+  setBind(run, 'lead.name', '孙工'); setBind(run, 'lead.phone', '\u3000 ');
+  r = pressEnter(run, '\u3000 ');
+  assert.equal(r.visual, undefined, '纯空白电话回车不应跳转');
+  assert.equal(run.context('lp-book').invalid, true);
+  setBind(run, 'lead.name', '孙工'); setBind(run, 'lead.phone', '13900003333');
+  assert.equal(pressEnter(run, '13900003333').visual?.to, 'lp-success');
+  assert.equal(run.current(), 'lp-success');
+
+  // 品牌回顶：滚动目标是页头之前的零高度顶部锚点（粘性页头自身在滚动后仍可见，scrollIntoView 不会滚动）
+  const brand = p.links.find(l => l.id === 'lp-l-nav-brand')!;
+  assert.equal(brand.action, 'scroll');
+  assert.equal(brand.targetElement, 'lp-home-top-anchor');
+  const home = frame('lp-home').html;
+  const anchor = byId(home, 'lp-home-top-anchor');
+  assert.ok(anchor, '首页缺少顶部锚点 lp-home-top-anchor');
+  assert.equal(anchor!.tag, 'span');
+  assert.equal(anchor!.attrs['aria-hidden'], 'true');
+  assert.ok(byId(home, 'lp-home-top')?.attrs.class?.includes('site-head'), '粘性页头节点 lp-home-top 保留');
+  assert.ok(home.indexOf('lp-home-top-anchor') < home.indexOf('data-ds-id="lp-home-top">'), '顶部锚点应位于页头之前');
+  assert.ok(home.includes('.top-anchor{display:block;width:0;height:0}'), '锚点不得占据版式高度');
+  assert.ok(home.includes('.site-head{position:sticky;top:0;'), '桌面粘性页头视觉保留');
+  // 引擎层面：回顶动作仍保持视觉动作且不离开首页
+  const homeRun = api.start('lp-flow-tour');
+  const scrollResult = homeRun.dispatch({ trigger: 'click', ids: ['lp-nav-brand', 'lp-home-top'] });
+  assert.equal(scrollResult.visual?.id, 'lp-l-nav-brand');
+  assert.equal(homeRun.current(), 'lp-home');
+});

@@ -156,7 +156,7 @@ test('关键路径 lp-start 是实质主流程入口（真实组件实例）', (
   for (const id of ['lp-l-err-name', 'lp-l-err-phone']) {
     const l = p.links.find(x => x.id === id)!;
     const { when, value } = JSON.parse(l.value!);
-    assert.equal(when, id === 'lp-l-err-name' ? '!lead.name' : '!lead.phone');
+    assert.equal(when, id === 'lp-l-err-name' ? '!trimmed(lead.name)' : '!trimmed(lead.phone)');
     assert.equal(value, 'invalid = true');
   }
   assert.equal(p.links.find(l => l.id === 'lp-l-done-back')?.action, 'back');

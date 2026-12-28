@@ -1,4 +1,6 @@
-# 设计工坊 · Design Studio 0.2.1
+# 设计工坊 · Design Studio 0.2.2
+
+[0.2.2 原型与预览联动验收](docs/reports/prototype-flows/index.md) · 仅跳转和打开浮层绘制画布连线，点击数字可逐条重连或删除。切换流程会定位启动画布；在预览里选择另一流程，返回后编辑器同步定位。
 
 [0.2.1 总览与宿主分栏验收](docs/reports/overview/index.md) · [手机示例前后对照](docs/reports/overview/mobile-compare.png)
 
@@ -33,7 +35,7 @@
 | 环境 | 用途及限制 |
 |---|---|
 | PI-Desktop 0.25.2-beta.6，专用分支 `feat/design-studio-builtin-df5ee548`，Electron 43.6.0，Windows x64 | 本次实际联调环境。工作面板已有内置版时，直接在插件管理中启用，不要重复安装同 ID 的包。|
-| 具有本次通用 API 的未内置宿主 | 从插件管理安装 [0.2.1 安装包](dist/releases/0.2.1/pi.design.studio-0.2.1.piplug)，确认来源及权限后启用。从侧栏或命令“设计工坊：打开”进入。|
+| 具有本次通用 API 的未内置宿主 | 从插件管理安装 [0.2.2 安装包](dist/releases/0.2.2/pi.design.studio-0.2.2.piplug)，确认来源及权限后启用。从侧栏或命令“设计工坊：打开”进入。|
 | 未含这些扩展的旧宿主、其他系统 | 未验证兼容。插件包不包含宿主补丁，不能靠安装包获得多根目录授权、区域截图、原生引用和独立窗口等宿主能力。|
 | Chrome 159，Vite 开发环境 | `npm run dev`，用于本地编辑、浏览器存储和静态导出。不能替代原生会话、宿主目录与 live 截图。|
 
@@ -61,6 +63,7 @@ npm run typecheck
 npm run build -- --builtin --upgrade-fixture
 DS_REQUIRE_RUNTIME=1 npm test
 npm run e2e
+node scripts/electron/prototype-flows.mjs
 for s in overview wide-layout starters smoke external-undo projects manual presentation collaboration resources visual capture scrollbars; do node scripts/electron/$s.mjs || break; done
 node --import tsx scripts/electron/performance.mjs 10 50 100 300
 ```
@@ -69,7 +72,7 @@ node --import tsx scripts/electron/performance.mjs 10 50 100 300
 
 ```bash
 node scripts/verify-builtin.mjs
-node scripts/electron/install.mjs dist/runtime/dist/*.piplug dist/releases/0.2.0/pi.design.studio-0.2.0.piplug
+node scripts/electron/install.mjs dist/runtime/dist/*.piplug dist/releases/0.2.1/pi.design.studio-0.2.1.piplug
 npm run tasks -- --detail
 ```
 

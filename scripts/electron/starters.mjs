@@ -12,7 +12,7 @@ import { journeys } from './starter-journeys.mjs';
 import { guide, editButton } from './starter-kits.mjs';
 import { inventory } from './starter-inventory.mjs';
 
-const out = 'docs/reports/overview/starters';
+const out = process.argv[2] || 'docs/reports/prototype-flows/starters';
 mkdirSync(out, {recursive:true});
 const starters = [['landing','企业落地页','lp-start'], ['mobile','手机软件（手机参考）','mb-start'], ['admin','企业中台','ad-start']];
 const run = await bootStudio();
@@ -122,7 +122,7 @@ async function homeScreens() {
 let second;
 try {
   const manifest=JSON.parse(readFileSync(fileURLToPath(new URL('../manifest.json',entry)),'utf8'));
-  assert.equal(manifest.version,'0.2.1');
+  assert.equal(manifest.version,json(new URL('../../manifest.json',import.meta.url)).version);
   console.log('Built-in',manifest.id,manifest.version,entry, await app.evaluate(()=>({electron:process.versions.electron,chrome:process.versions.chrome})));
   const roots=join(dataRoot(run),'projects');
   assert.deepEqual(readdirSync(roots).sort(),starters.map(([key])=>`demo-${key}`).sort());
@@ -134,7 +134,7 @@ try {
   for(const [key,title,start] of starters){
     const dir=local(run,title), meta=verifyFiles(dir), initial=tree(dir);
     assert.equal(meta.id,`demo-${key}`);assert.equal(meta.revision,0);
-    inventory(dir,key);
+    inventory(dir,key,out);
     const f=board(dir).frames[0], flows=json(join(dir,meta.flows));
     console.log('Project',meta.id,meta.boards.length,'boards',flows.map(f=>f.name),Object.keys(initial).length,'files');
     await w.open(title);
@@ -166,13 +166,17 @@ try {
       await expect(w.button('返回上页')).toBeDisabled();
       await verifyArt(body,`${key}/${id}`);
     }
-    await w.button('返回设计').click();await w.home();
+    await w.button('返回设计').click();
+    await expect(w.active).toHaveAttribute('data-frame-id',flows.at(-1).start);
+    await w.home();
     assert.deepEqual(tree(dir),initial,'preview should not edit source files');
   }
   // Only mutate after the read-only journeys and their disk checks have passed.
   for(const [key,title,start] of starters.filter(([key])=>key!=='mobile')) {
     const dir=local(run,title);
     await w.open(title);
+    if(!await studio.locator('.de-layers').isVisible()) await w.ui('layers').click();
+    await studio.getByLabel('当前画板',{exact:true}).selectOption(board(dir).id);
     await editButton(w,key,board(dir).frames[0].id,start,shot);
     await w.saved();
     const html=text(frameFile(dir,board(dir).frames[0].id));
@@ -181,6 +185,8 @@ try {
   }
   const [landing,mobile,admin]=starters.map(d=>d[1]);
   await w.open(landing);
+  await expect(w.active).toHaveAttribute('data-frame-id','lp-home');
+  await expect(w.sheet.locator('[data-ds-id="lp-start"]')).toHaveText('验收副本');
   await w.ui('add-text').click();
   const inserted=w.sheet.getByText('双击编辑文字',{exact:true});
   await expect(inserted).toHaveCount(1);

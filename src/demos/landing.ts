@@ -55,7 +55,7 @@ const LINKS: Link[] = [
   /* ---- 首页 lp-home：主路径 lp-start → 预约表单 ---- */
   L('lp-l-start', 'lp-home', 'click', 'navigate', 'lp-book', { elementId: 'lp-start', ...fade(260) }),
   L('lp-l-hero-product', 'lp-home', 'click', 'navigate', 'lp-product', { elementId: 'lp-hero-product', ...fade(260) }),
-  L('lp-l-nav-brand', 'lp-home', 'click', 'scroll', '', { elementId: 'lp-nav-brand', targetElement: 'lp-home-top' }),
+  L('lp-l-nav-brand', 'lp-home', 'click', 'scroll', '', { elementId: 'lp-nav-brand', targetElement: 'lp-home-top-anchor' }),
   L('lp-l-nav-product', 'lp-home', 'click', 'navigate', 'lp-product', { elementId: 'lp-nav-product', transition: 'slide', duration: 300 }),
   L('lp-l-nav-scenes', 'lp-home', 'click', 'scroll', '', { elementId: 'lp-nav-scenes', targetElement: 'lp-home-scenes' }),
   L('lp-l-nav-tech', 'lp-home', 'click', 'scroll', '', { elementId: 'lp-nav-tech', targetElement: 'lp-home-tech' }),
@@ -77,12 +77,12 @@ const LINKS: Link[] = [
   /* ---- 预约表单 lp-book：点击「提交预约」或按回车（key Enter）→ 条件校验（达标才跳转）→ 成功回执 ---- */
   L('lp-l-submit', 'lp-book', 'click', 'navigate', 'lp-success', { elementId: 'lp-book-submit', value: JSON.stringify({ value: '', when: '!invalid' }), ...fade(260) }),
   L('lp-l-reset', 'lp-book', 'click', 'set', '', { elementId: 'lp-book-submit', value: 'invalid = false' }),
-  L('lp-l-err-name', 'lp-book', 'click', 'set', '', { elementId: 'lp-book-submit', value: JSON.stringify({ value: 'invalid = true', when: '!lead.name' }) }),
-  L('lp-l-err-phone', 'lp-book', 'click', 'set', '', { elementId: 'lp-book-submit', value: JSON.stringify({ value: 'invalid = true', when: '!lead.phone' }) }),
+  L('lp-l-err-name', 'lp-book', 'click', 'set', '', { elementId: 'lp-book-submit', value: JSON.stringify({ value: 'invalid = true', when: '!trimmed(lead.name)' }) }),
+  L('lp-l-err-phone', 'lp-book', 'click', 'set', '', { elementId: 'lp-book-submit', value: JSON.stringify({ value: 'invalid = true', when: '!trimmed(lead.phone)' }) }),
   L('lp-l-enter', 'lp-book', 'key', 'navigate', 'lp-success', { elementId: 'lp-book-form', targetElement: 'Enter', value: JSON.stringify({ value: '', when: '!invalid' }), ...fade(260) }),
   L('lp-l-enter-reset', 'lp-book', 'key', 'set', '', { elementId: 'lp-book-form', targetElement: 'Enter', value: 'invalid = false' }),
-  L('lp-l-enter-err-name', 'lp-book', 'key', 'set', '', { elementId: 'lp-book-form', targetElement: 'Enter', value: JSON.stringify({ value: 'invalid = true', when: '!lead.name' }) }),
-  L('lp-l-enter-err-phone', 'lp-book', 'key', 'set', '', { elementId: 'lp-book-form', targetElement: 'Enter', value: JSON.stringify({ value: 'invalid = true', when: '!lead.phone' }) }),
+  L('lp-l-enter-err-name', 'lp-book', 'key', 'set', '', { elementId: 'lp-book-form', targetElement: 'Enter', value: JSON.stringify({ value: 'invalid = true', when: '!trimmed(lead.name)' }) }),
+  L('lp-l-enter-err-phone', 'lp-book', 'key', 'set', '', { elementId: 'lp-book-form', targetElement: 'Enter', value: JSON.stringify({ value: 'invalid = true', when: '!trimmed(lead.phone)' }) }),
   L('lp-l-fix-name', 'lp-book', 'input', 'set', '', { elementId: 'lp-field-name', value: 'invalid = false' }),
   L('lp-l-fix-phone', 'lp-book', 'input', 'set', '', { elementId: 'lp-field-phone', value: 'invalid = false' }),
   L('lp-l-slot-wed', 'lp-book', 'click', 'set', '', { elementId: 'lp-slot-wed', value: 'lead.slot = 周三 10:00' }),
@@ -201,7 +201,7 @@ const DESIGN = `# 墨线 INKLINE · 官网设计契约
 ## 交互与可访问性
 - 所有可点击元素都是真实 button，带中文文本或 aria-label；当前页导航项用 aria-current="page" 的 span 呈现，不做假链接。
 - 焦点环 2px 橙红、偏移 3px；橙红底与深色底上改用深墨或纸白，保证可见。
-- 表单：姓名与电话必填，错误用文字条说明（不依赖颜色），输入即清除错误；点击「提交预约」或按回车提交，提交链路用 click / key 触发（不依赖沙箱允许表单提交），只写入当前会话的模拟数据。
+- 表单：姓名与电话必填（只含空白字符视为未填写），错误用文字条说明（不依赖颜色），输入即清除错误；点击「提交预约」或按回车提交，提交链路用 click / key 触发（不依赖沙箱允许表单提交），只写入当前会话的模拟数据。
 - 画布状态：产品页的 M1 / M1-L 切换使用「切换页面状态」动作；手机端 lp-mobile 通过 linkedTo 关联 lp-home。
 
 ## 演示数据

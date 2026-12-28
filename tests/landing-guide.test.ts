@@ -668,3 +668,34 @@ test('与业务页内置组件接入兼容：useLandingKits → addLandingGuide 
   assert.equal(run.current(), 'lp-success');
   assert.equal((run.context('lp-success').lead as Record<string, unknown>).name, '陈工');
 });
+
+
+test('390 手机入口：两张教学画布具备同源响应式降级，桌面 1440 固定版式与操作按钮保留', () => {
+  const p = studioProject();
+  for (const id of ['lp-kit-a', 'lp-kit-b']) {
+    const raw = frameOf(p, id).html;
+    // 桌面 1440 固定画布与投影保留
+    assert.ok(raw.includes('.gd{display:flex;flex-direction:column;width:1440px;height:900px;'), `${id} 桌面 1440 固定版式被改动`);
+    assert.ok(raw.includes('@media (max-width:760px){'), `${id} 缺少手机视口响应式降级`);
+    const mobile = raw.slice(raw.indexOf('@media (max-width:760px){'), raw.indexOf('@media (prefers-reduced-motion:reduce)'));
+    assert.ok(mobile.length > 0, `${id} 手机响应式块为空`);
+    for (const rule of [
+      '.gd{width:100%;max-width:100%;height:auto;min-height:100vh;margin:0}',
+      '.gd-head{height:auto;min-height:56px;padding:10px 16px;flex-wrap:wrap',
+      '.gd-panels{display:flex;flex-direction:column',
+      '.gd-next{flex-direction:column;align-items:stretch',
+      '.gd-b-grid{display:flex;flex-direction:column',
+      '.gd-fields{grid-template-columns:minmax(0,1fr)',
+      '.gd-consent{flex-wrap:wrap',
+      '.gd-fact b{white-space:normal;overflow-wrap:anywhere}',
+    ]) assert.ok(mobile.includes(rule), `${id} 手机响应式缺少 ${rule}`);
+    // 手机端不隐藏任何跳转 / 操作按钮（仅折叠装饰性英文与步骤连接线）
+    for (const action of ['lp-kit-next', 'lp-kit-prev', 'lp-kit-try', 'lp-kit-sample']) {
+      assert.ok(!new RegExp(`[^}]*${action}[^{]*\{[^}]*display\s*:\s*none`).test(mobile), `${id} 手机端不应隐藏 ${action}`);
+    }
+  }
+  // 两张教学画布共享同一份 GUIDE_CSS：响应式规则逐字一致
+  const cssOf = (html: string) => html.match(/<style>([\s\S]*?)<\/style>/)?.[1] ?? '';
+  assert.equal(cssOf(frameOf(p, 'lp-kit-a').html), cssOf(frameOf(p, 'lp-kit-b').html), '两张教学画布应共享同一份样式');
+  assert.equal(validateProject(structuredClone(p)).id, 'demo-landing');
+});

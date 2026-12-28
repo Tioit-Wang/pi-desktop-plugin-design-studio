@@ -3,9 +3,16 @@ import {Play, Plus, Trash2} from 'lucide-react'
 import {framesOf,getFrame,uid,type StudioProps,type Link,type Flow,type Project} from '../model'
 import {listElements,normalizeHtml,patchElement} from '../document'
 import {engine} from './engine'
+import {needsFrame,startSelection} from './routes'
 import {bootstrap,selectedFlows as selected,snapshot} from './export'
 import {mount,playerCSS} from './player'
 import './panel.css'
+
+function focusStart(props:StudioProps,start?:string) {
+  if(!start || start===props.frame?.id) return
+  const target=startSelection(props.project,start)
+  if(target) props.select(target)
+}
 
 const rules=engine({id:'',flows:[],links:[],screens:[],data:{}})
 const options=(labels:Record<string,string>)=>Object.entries(labels).map(([id,text])=><option key={id} value={id}>{text}</option>)
@@ -22,9 +29,18 @@ function Choice({label,value,items,change}:{label:string;value:string;items:Reco
 function elements(html:string) {
   try {return listElements(html)} catch {return []}
 }
+const namesByFrame=new WeakMap<NonNullable<StudioProps['frame']>,Record<string,string>>()
+function triggerNames(source:StudioProps['frame']) {
+  if(!source) return {}
+  const cached=namesByFrame.get(source)
+  if(cached) return cached
+  const names=Object.fromEntries([source.html,...Object.values(source.states||{})].flatMap(html=>elements(html).map(n=>[n.id,`${n.name.slice(0,20)} · ${n.id}`])))
+  namesByFrame.set(source,names)
+  return names
+}
 function LinkEditor({link,props,frames}:{link:Link;props:StudioProps;frames:Record<string,string>}) {
   const {project,commit}=props, source=getFrame(project,link.from), {value,when}=rules.options(link)
-  const names=Object.fromEntries([source?.html,...Object.values(source?.states||{})].flatMap(html=>elements(html||'').map(n=>[n.id,`${n.name.slice(0,20)} · ${n.id}`])))
+  const names=triggerNames(source)
   function patch(change:Partial<Link>) {
     commit('修改原型交互',p=>{
       const next=p.links.find(l=>l.id===link.id)!
@@ -34,8 +50,10 @@ function LinkEditor({link,props,frames}:{link:Link;props:StudioProps;frames:Reco
     })
   }
   const payload=(val:string,expr=when)=>patch({value:expr?JSON.stringify({value:val,when:expr}):val})
-  const destination=['navigate','overlay'].includes(link.action)
+  const destination=needsFrame(link.action)
   const broken=!source || (link.elementId && !Object.hasOwn(names,link.elementId)) || (destination&&!Object.hasOwn(frames,link.to))
+    || (link.action==='scroll' && (!link.targetElement || !Object.hasOwn(names,link.targetElement)))
+    || (link.action==='state' && value && !Object.hasOwn(source?.states||{},value))
   return <article data-testid="prototype-link">
     <div className="row"><strong>{broken?'断开的交互':source?.name}</strong><button className="icon" aria-label="删除交互" onClick={()=>commit('删除原型交互',p=>{p.links=p.links.filter(l=>l.id!==link.id)})}><Trash2 size={15}/></button></div>
     <Choice label="来源画布" items={frames} value={link.from} change={from=>patch({from,elementId:''})}/>
@@ -68,7 +86,10 @@ export function PrototypePanel(props:StudioProps) {
   const [flowId,setFlow]=useState(selected.get(project.id)),[state,setState]=useState(''),[name,setName]=useState('')
   const frames=Object.fromEntries(project.boards.flatMap(b=>b.frames.map(f=>[f.id,`${b.name} / ${f.name}`])))
   const flow=project.flows.find(f=>f.id===flowId)||project.flows[0]
-  const choose=(id:string)=>{setFlow(id);selected.set(project.id,id)}
+  const choose=(id:string)=>{
+    setFlow(id);selected.set(project.id,id)
+    focusStart(props,project.flows.find(f=>f.id===id)?.start)
+  }
   function addFlow() {
     const start=frame?.id||framesOf(project)[0]?.id
     if(!start) return notify('请先创建画布')
@@ -96,11 +117,16 @@ export function PrototypePanel(props:StudioProps) {
       {flow?<>
         <Choice label="当前流程" value={flow.id} items={Object.fromEntries(project.flows.map(f=>[f.id,f.name]))} change={choose}/>
         <Field label="流程名称" value={flow.name} onSave={name=>name.trim()?editFlow({name:name.trim()}):notify('名称不能为空')}/>
-        <Choice label="启动画布" items={frames} value={flow.start} change={start=>editFlow({start})}/>
+        <Choice label="启动画布" items={frames} value={flow.start} change={start=>{editFlow({start});focusStart(props,start)}}/>
         <Choice label="默认设备" items={devices} value={flow.device||'frame'} change={device=>editFlow({device})}/>
         <Field label="说明" value={flow.description||''} onSave={description=>editFlow({description})}/>
         <div className="row"><button className="btn primary" onClick={()=>{choose(flow.id);props.setMode('preview')}}><Play size={14}/> 播放流程</button>
-        <button className="btn" onClick={()=>commit('删除原型流程',p=>{p.flows=p.flows.filter(f=>f.id!==flow.id)})}>删除流程</button></div>
+        <button className="btn" onClick={()=>{
+          const next=project.flows.find(f=>f.id!==flow.id)
+          commit('删除原型流程',p=>{p.flows=p.flows.filter(f=>f.id!==flow.id)})
+          if(next) choose(next.id)
+          else {selected.delete(project.id);setFlow(undefined)}
+        }}>删除流程</button></div>
       </>:<button className="btn" onClick={addFlow}>从当前画布创建流程</button>}
     </section>
     <section><div className="row"><strong>交互 · {links.length}</strong><button className="btn" onClick={add}><Plus size={14}/>添加交互</button></div>
@@ -140,7 +166,11 @@ export function Player(props:StudioProps & {onPresent?:()=>void}) {
     const {project,onPresent}=latest.current
     previous.current=project
     const player=mount(root.current!,snapshot(project,selected.get(project.id)),engine,bootstrap(),{
-      exit:()=>latest.current.setMode('design'),select:id=>{if(id)selected.set(project.id,id)},
+      exit:()=>latest.current.setMode('design'),select:id=>{
+        if(!id) return
+        selected.set(project.id,id)
+        focusStart(latest.current,latest.current.project.flows.find(f=>f.id===id)?.start)
+      },
       present:onPresent?()=>latest.current.onPresent?.():undefined})
     instance.current=player
     return ()=>{player.dispose();instance.current=null}

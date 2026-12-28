@@ -1,0 +1,154 @@
+Rendered cover-landing-0 {"width":1440,"height":900,"overflowX":0,"overflowY":1924,"images":4,"chars":1186,"raw":false,"broken":false}
+Rendered cover-mobile-0 {"width":390,"height":844,"overflowX":0,"overflowY":163,"images":4,"chars":346,"raw":false,"broken":false}
+Rendered cover-mobile-1 {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":1,"chars":283,"raw":false,"broken":false}
+Rendered cover-mobile-2 {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":0,"chars":278,"raw":false,"broken":false}
+Rendered cover-admin-0 {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":6,"chars":787,"raw":false,"broken":false}
+Home scroll dark { range: 520, x: 0, root: [ 0, 0 ], thumb: 'rgba(0, 0, 0, 0)' } revealed 1641 moved 2411
+Home scroll light { range: 520, x: 0, root: [ 0, 0 ], thumb: 'rgba(0, 0, 0, 0)' } revealed 1641 moved 2411
+Host files {"id":"demo-landing","name":"企业落地页","revision":0,"boards":4,"frames":8,"flows":4,"links":57,"definitions":16,"assets":5,"builtins":13,"libraries":["shadcn/ui","Native","Bootstrap"],"business":["lp-home","lp-product","lp-book","lp-success"],"instances":38}
+Rendered landing-design {"width":1440,"height":900,"overflowX":0,"overflowY":1924,"images":4,"chars":1186,"raw":false,"broken":false}
+Rendered landing-start {"width":1440,"height":900,"overflowX":0,"overflowY":1924,"images":4,"chars":1186,"raw":false,"broken":false}
+Rendered landing-kit-a {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":1013,"raw":false,"broken":false}
+Rendered landing-kit-b {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":1145,"raw":false,"broken":false}
+Rendered landing-kit-edited {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":1160,"raw":false,"broken":false}
+PASS library walkthrough landing lp-kit-a → lp-kit-b → lp-kit-a → lp-kit-b → lp-book {"one":{"ids":["kit-shadcn-button","kit-shadcn-button","kit-shadcn-button","kit-shadcn-input","kit-shadcn-select","kit-shadcn-check","kit-shadcn-card","kit-bootstrap-button","kit-bootstrap-button","kit-bootstrap-button","kit-bootstrap-input","kit-bootstrap-select","kit-bootstrap-check","kit-bootstrap-range","kit-shadcn-button"],"version":["5.3.9"],"license":true,"bootstrap":["#0d6efd","#0d6efd","#0d6efd","#0d6efd","#0d6efd","#0d6efd","#0d6efd"],"clickable":2,"missing":0},"two":{"ids":["kit-shadcn-input","kit-shadcn-input","kit-shadcn-input","kit-bootstrap-range","kit-shadcn-input","kit-bootstrap-check","kit-bootstrap-button","kit-shadcn-button"],"version":["5.3.9"],"license":true,"bootstrap":["#0d6efd","#0d6efd","#0d6efd"],"clickable":1,"missing":0}}
+clicked lp-nav-scenes
+Rendered landing-applications {"width":1440,"height":900,"overflowX":0,"overflowY":1924,"images":4,"chars":1186,"raw":false,"broken":false}
+clicked lp-nav-brand
+clicked lp-foot-product
+Rendered landing-product {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":600,"raw":false,"broken":false}
+clicked lp-model-long
+Rendered landing-long {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":590,"raw":false,"broken":false}
+clicked lp-product-book
+Rendered landing-form {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":516,"raw":false,"broken":false}
+clicked lp-book-submit
+clicked lp-book-submit
+Rendered landing-error {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":551,"raw":false,"broken":false}
+clicked lp-book-submit
+clicked lp-slot-thu
+clicked lp-book-submit
+Rendered landing-success {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":414,"raw":false,"broken":false}
+clicked lp-success-back
+clicked lp-book-back
+Rendered landing-responsive {"width":390,"height":844,"overflowX":0,"overflowY":3516,"images":4,"chars":1128,"raw":false,"broken":false}
+clicked lp-learn
+Rendered landing-phone-kit-a {"width":390,"height":844,"overflowX":0,"overflowY":1029,"images":0,"chars":996,"raw":false,"broken":false}
+clicked lp-kit-next
+Rendered landing-phone-kit-b {"width":390,"height":844,"overflowX":0,"overflowY":1263,"images":0,"chars":1128,"raw":false,"broken":false}
+clicked lp-kit-prev
+clicked lp-start
+Rendered landing-responsive-form {"width":390,"height":844,"overflowX":0,"overflowY":581,"images":0,"chars":462,"raw":false,"broken":false}
+Rendered landing/lp-flow-tour {"width":1440,"height":900,"overflowX":0,"overflowY":1924,"images":4,"chars":1186,"raw":false,"broken":false}
+Rendered landing/lp-flow-phone {"width":390,"height":844,"overflowX":0,"overflowY":3516,"images":4,"chars":1128,"raw":false,"broken":false}
+Rendered landing/lp-flow-direct {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":516,"raw":false,"broken":false}
+Rendered landing/lp-flow-kits {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":1013,"raw":false,"broken":false}
+Host files {"id":"demo-mobile","name":"手机软件（手机参考）","revision":0,"boards":3,"frames":11,"flows":6,"links":80,"definitions":14,"assets":5,"builtins":10,"libraries":["Vant","Ionic","自研 iOS"],"business":[],"instances":13}
+Rendered mobile-design {"width":390,"height":844,"overflowX":0,"overflowY":163,"images":4,"chars":346,"raw":false,"broken":false}
+Rendered mobile-start {"width":390,"height":844,"overflowX":0,"overflowY":163,"images":4,"chars":346,"raw":false,"broken":false}
+Rendered mobile-kit-a {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":0,"chars":519,"raw":false,"broken":false}
+Rendered mobile-kit-b {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":0,"chars":400,"raw":false,"broken":false}
+Rendered mobile-kit-edited {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":0,"chars":404,"raw":false,"broken":false}
+PASS library walkthrough mobile mb-kit-a → mb-kit-b → mb-kit-a → mb-kit-b → mb-f-discover {"one":{"ids":["kit-vant-button","kit-vant-button","kit-vant-button","kit-ionic-button","kit-ios-segment","kit-vant-cell","kit-ios-cell"],"version":[],"license":true,"bootstrap":[],"clickable":0,"missing":0},"two":{"ids":["kit-vant-check","kit-ios-check","kit-vant-select","kit-ios-select","kit-vant-button","kit-ios-button"],"version":[],"license":true,"bootstrap":[],"clickable":0,"missing":0}}
+clicked mb-fav-photo
+Rendered mobile-hotlist {"width":390,"height":844,"overflowX":0,"overflowY":163,"images":4,"chars":346,"raw":false,"broken":false}
+clicked mb-fav-photo
+clicked mb-tab-filter
+Rendered mobile-filter {"width":350,"height":520,"overflowX":0,"overflowY":0,"images":0,"chars":135,"raw":false,"broken":false}
+clicked mb-tab-filter
+Rendered mobile-filter-reopened {"width":350,"height":520,"overflowX":0,"overflowY":0,"images":0,"chars":135,"raw":false,"broken":false}
+clicked mb-fc-live
+clicked mb-fd-huangpu
+clicked mb-ff-night
+clicked mb-filter-done
+clicked mb-cat-all
+clicked mb-start
+Rendered mobile-detail {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":1,"chars":284,"raw":false,"broken":false}
+clicked mb-detail-fav
+clicked mb-book
+clicked mb-slot-sun
+clicked mb-minus
+clicked mb-minus
+clicked mb-plus
+clicked mb-plus
+clicked mb-plus
+clicked mb-plus
+clicked mb-plus
+clicked mb-plus
+Rendered mobile-booking {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":0,"chars":277,"raw":false,"broken":false}
+clicked mb-confirm
+Rendered mobile-success {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":0,"chars":161,"raw":false,"broken":false}
+clicked mb-goto-tickets
+Rendered mobile-tickets {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":1,"chars":236,"raw":false,"broken":false}
+clicked mb-ticket-cancel
+Rendered mobile-empty {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":1,"chars":64,"raw":false,"broken":false}
+clicked mb-ticket-restore
+clicked mb-tabt-discover
+clicked mb-tab-tickets
+clicked mb-ticket-cancel
+clicked mb-empty-discover
+clicked mb-start
+clicked mb-book
+clicked mb-confirm
+clicked mb-goto-tickets
+Rendered mobile-dark {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":0,"chars":285,"raw":false,"broken":false}
+clicked mb-dark-book
+clicked mb-book-back
+clicked mb-sp-tokens
+Rendered mobile-tokens {"width":390,"height":844,"overflowX":0,"overflowY":571,"images":0,"chars":732,"raw":false,"broken":false}
+clicked mb-tok-components
+Rendered mobile-spec {"width":390,"height":844,"overflowX":0,"overflowY":653,"images":2,"chars":798,"raw":false,"broken":false}
+clicked mb-sp-btn-1
+clicked mb-sp-btn-2
+clicked kit-ionic-s
+Rendered mobile/mb-flow-book {"width":390,"height":844,"overflowX":0,"overflowY":163,"images":4,"chars":346,"raw":false,"broken":false}
+Rendered mobile/mb-flow-fav {"width":390,"height":844,"overflowX":0,"overflowY":163,"images":4,"chars":346,"raw":false,"broken":false}
+Rendered mobile/mb-flow-empty {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":1,"chars":236,"raw":false,"broken":false}
+Rendered mobile/mb-flow-dark {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":0,"chars":285,"raw":false,"broken":false}
+Rendered mobile/mb-flow-components {"width":390,"height":844,"overflowX":0,"overflowY":653,"images":2,"chars":798,"raw":false,"broken":false}
+Rendered mobile/mb-flow-kits {"width":390,"height":844,"overflowX":0,"overflowY":0,"images":0,"chars":519,"raw":false,"broken":false}
+Host files {"id":"demo-admin","name":"企业中台","revision":0,"boards":4,"frames":10,"flows":4,"links":155,"definitions":22,"assets":7,"builtins":15,"libraries":["Ant Design","Element Plus","Bootstrap"],"business":["ad-f-overview","ad-f-orders","ad-f-detail","ad-f-detail-ex","ad-f-ship","ad-f-result","ad-f-exception"],"instances":51}
+Rendered admin-design {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":6,"chars":787,"raw":false,"broken":false}
+Rendered admin-start {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":6,"chars":787,"raw":false,"broken":false}
+Rendered admin-kit-a {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":1134,"raw":false,"broken":false}
+Rendered admin-kit-b {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":763,"raw":false,"broken":false}
+Rendered admin-kit-edited {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":763,"raw":false,"broken":false}
+PASS library walkthrough admin ad-kit-a → ad-kit-b → ad-kit-a → ad-kit-b → ad-f-orders {"one":{"ids":["kit-antd-button","kit-antd-button","kit-antd-button","kit-antd-input","kit-antd-select","kit-antd-check","kit-antd-card","kit-element-button","kit-element-button","kit-element-button","kit-element-input","kit-element-select","kit-element-check","kit-element-card","kit-bootstrap-button","kit-bootstrap-button","kit-bootstrap-button","kit-bootstrap-input","kit-bootstrap-select","kit-bootstrap-check","kit-bootstrap-range","kit-antd-button"],"version":["5.3.9"],"license":true,"bootstrap":["#0d6efd","#0d6efd","#0d6efd","#0d6efd","#0d6efd","#0d6efd","#0d6efd"],"clickable":2,"missing":0},"two":{"ids":["kit-antd-button","kit-antd-input","kit-antd-input","kit-bootstrap-check","kit-bootstrap-range","kit-antd-button"],"version":["5.3.9"],"license":true,"bootstrap":["#0d6efd","#0d6efd"],"clickable":0,"missing":0}}
+clicked ad-search
+Rendered admin-search {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":8,"chars":299,"raw":false,"broken":false}
+clicked ad-q-reset-2
+clicked ad-start
+Rendered admin-orders {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":8,"chars":814,"raw":false,"broken":false}
+clicked ad-tab-ship
+clicked ad-tab-done
+clicked ad-tab-review
+clicked ad-o-0
+Rendered admin-detail {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":551,"raw":false,"broken":false}
+clicked ad-approve
+Rendered admin-shipping {"width":480,"height":840,"overflowX":0,"overflowY":0,"images":0,"chars":227,"raw":false,"broken":false}
+clicked ad-approve
+Rendered admin-after-escape {"width":480,"height":840,"overflowX":0,"overflowY":0,"images":0,"chars":227,"raw":false,"broken":false}
+clicked ad-ship-cancel
+clicked ad-approve
+Rendered admin-reopened {"width":480,"height":840,"overflowX":0,"overflowY":0,"images":0,"chars":227,"raw":false,"broken":false}
+clicked ad-ship-submit
+Rendered admin-error {"width":480,"height":840,"overflowX":0,"overflowY":0,"images":0,"chars":244,"raw":false,"broken":false}
+clicked ad-ship-submit
+clicked ad-ship-submit
+Rendered admin-success {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":1,"chars":442,"raw":false,"broken":false}
+clicked ad-result-orders
+Rendered admin-exceptions {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":638,"raw":false,"broken":false}
+clicked ad-ex-o-0
+Rendered admin-exception-detail {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":611,"raw":false,"broken":false}
+clicked ad-resolve
+Rendered admin-exception-shipping {"width":480,"height":840,"overflowX":0,"overflowY":0,"images":0,"chars":221,"raw":false,"broken":false}
+clicked ad-ship-submit
+Rendered admin-exception-success {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":1,"chars":439,"raw":false,"broken":false}
+Rendered admin-exception-after-shipment {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":613,"raw":false,"broken":false}
+Rendered admin-components {"width":1440,"height":1440,"overflowX":0,"overflowY":0,"images":1,"chars":2111,"raw":false,"broken":false}
+Rendered admin/ad-flow-main {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":6,"chars":787,"raw":false,"broken":false}
+Rendered admin/ad-flow-exception {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":638,"raw":false,"broken":false}
+Rendered admin/ad-flow-spec {"width":1440,"height":1440,"overflowX":0,"overflowY":0,"images":1,"chars":2111,"raw":false,"broken":false}
+Rendered admin/ad-flow-kits {"width":1440,"height":900,"overflowX":0,"overflowY":0,"images":0,"chars":1134,"raw":false,"broken":false}
+PASS Playground shadcn/ui kit-shadcn-button lp-start → lp-book override, undo, redo, save and preview
+PASS Playground Ant Design kit-antd-button ad-start → ad-f-orders override, undo, redo, save and preview
+PASS: three real projects, live covers, light/dark thumb pixels, journeys, edit/undo/redo, isolated disk writes, process restart, restore and forgotten project

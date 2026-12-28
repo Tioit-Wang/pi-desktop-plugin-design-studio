@@ -1,0 +1,99 @@
+{
+  "results": [
+    {
+      "key": "mobile",
+      "id": "mb-flow-book",
+      "start": "mb-f-discover",
+      "device": "phone",
+      "next": "mb-flow-fav"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-fav",
+      "start": "mb-f-discover",
+      "device": "phone",
+      "next": "mb-flow-empty"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-empty",
+      "start": "mb-f-tickets",
+      "device": "phone",
+      "next": "mb-flow-dark"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-dark",
+      "start": "mb-f-dark",
+      "device": "phone",
+      "next": "mb-flow-components"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-components",
+      "start": "mb-f-components",
+      "device": "phone",
+      "next": "mb-flow-kits"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-kits",
+      "start": "mb-kit-a",
+      "device": "phone",
+      "next": "mb-flow-book"
+    },
+    {
+      "key": "admin",
+      "id": "ad-flow-main",
+      "start": "ad-f-overview",
+      "next": "ad-flow-exception"
+    },
+    {
+      "key": "admin",
+      "id": "ad-flow-exception",
+      "start": "ad-f-exception",
+      "next": "ad-flow-spec"
+    },
+    {
+      "key": "admin",
+      "id": "ad-flow-spec",
+      "start": "ad-f-components",
+      "next": "ad-flow-kits"
+    },
+    {
+      "key": "admin",
+      "id": "ad-flow-kits",
+      "start": "ad-kit-a",
+      "next": "ad-flow-main"
+    },
+    {
+      "key": "landing",
+      "id": "lp-flow-tour",
+      "start": "lp-home",
+      "device": "desktop",
+      "next": "lp-flow-phone"
+    },
+    {
+      "key": "landing",
+      "id": "lp-flow-phone",
+      "start": "lp-home",
+      "device": "phone",
+      "next": "lp-flow-direct"
+    },
+    {
+      "key": "landing",
+      "id": "lp-flow-direct",
+      "start": "lp-book",
+      "device": "desktop",
+      "next": "lp-flow-kits"
+    },
+    {
+      "key": "landing",
+      "id": "lp-flow-kits",
+      "start": "lp-kit-a",
+      "device": "desktop",
+      "next": "lp-flow-tour"
+    }
+  ],
+  "issues": []
+}

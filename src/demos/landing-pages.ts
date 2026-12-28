@@ -206,6 +206,7 @@ function header(page: Page): string {
 /* ------------------------------------------------------------------ 首页 */
 export function homeHtml(): string {
   return `<style>${BASE_CSS + HOME_CSS}</style>
+<span class="top-anchor" data-ds-id="lp-home-top-anchor" aria-hidden="true"></span>
 ${header('home')}
 <main data-ds-id="lp-home-main">
 <section class="hero" data-ds-id="lp-hero">

@@ -5,7 +5,7 @@ import { parse } from 'parse5';
 import { json, text, verifyFiles } from './projects-ui.mjs';
 
 // Read the host's private on-disk files, not a second factory invocation.
-export function inventory(root, key) {
+export function inventory(root, key, out) {
   const project=verifyFiles(root);
   const defs=json(join(root,project.components));
   const libraries=json(join(root,project.libraries));
@@ -64,5 +64,5 @@ export function inventory(root, key) {
     builtins:defs.filter(c=>c.id.startsWith('kit-')).length,libraries:[...used],business:[...business],
     instances:frames.reduce((count,f)=>count+f.states[0].instances.length,0)};
   console.log('Host files',JSON.stringify(summary));
-  writeFileSync(`docs/reports/overview/${key}-inventory.json`,JSON.stringify({summary,pictures,flows,frames},null,2)+'\n');
+  writeFileSync(join(out,`${key}-inventory.json`),JSON.stringify({summary,pictures,flows,frames},null,2)+'\n');
 }

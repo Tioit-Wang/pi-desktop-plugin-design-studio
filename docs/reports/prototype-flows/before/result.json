@@ -1,0 +1,260 @@
+{
+  "results": [
+    {
+      "key": "mobile",
+      "id": "mb-flow-book",
+      "start": "mb-f-discover",
+      "device": "phone",
+      "next": "mb-flow-fav"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-fav",
+      "start": "mb-f-discover",
+      "device": "phone",
+      "next": "mb-flow-empty"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-empty",
+      "start": "mb-f-tickets",
+      "device": "phone",
+      "next": "mb-flow-dark"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-dark",
+      "start": "mb-f-dark",
+      "device": "phone",
+      "next": "mb-flow-components"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-components",
+      "start": "mb-f-components",
+      "device": "phone",
+      "next": "mb-flow-kits"
+    },
+    {
+      "key": "mobile",
+      "id": "mb-flow-kits",
+      "start": "mb-kit-a",
+      "device": "phone",
+      "next": "mb-flow-book"
+    },
+    {
+      "key": "admin",
+      "id": "ad-flow-main",
+      "start": "ad-f-overview",
+      "next": "ad-flow-exception"
+    },
+    {
+      "key": "admin",
+      "id": "ad-flow-exception",
+      "start": "ad-f-exception",
+      "next": "ad-flow-spec"
+    },
+    {
+      "key": "admin",
+      "id": "ad-flow-spec",
+      "start": "ad-f-components",
+      "next": "ad-flow-kits"
+    },
+    {
+      "key": "admin",
+      "id": "ad-flow-kits",
+      "start": "ad-kit-a",
+      "next": "ad-flow-main"
+    },
+    {
+      "key": "landing",
+      "id": "lp-flow-tour",
+      "start": "lp-home",
+      "device": "desktop",
+      "next": "lp-flow-phone"
+    },
+    {
+      "key": "landing",
+      "id": "lp-flow-phone",
+      "start": "lp-home",
+      "device": "phone",
+      "next": "lp-flow-direct"
+    },
+    {
+      "key": "landing",
+      "id": "lp-flow-direct",
+      "start": "lp-book",
+      "device": "desktop",
+      "next": "lp-flow-kits"
+    },
+    {
+      "key": "landing",
+      "id": "lp-flow-kits",
+      "start": "lp-kit-a",
+      "device": "desktop",
+      "next": "lp-flow-tour"
+    }
+  ],
+  "issues": [
+    {
+      "board": "mb-b-flow",
+      "missing": 48,
+      "expected": 14,
+      "actual": 62
+    },
+    {
+      "board": "mb-b-system",
+      "missing": 2,
+      "expected": 3,
+      "actual": 5
+    },
+    {
+      "start": "mb-f-discover",
+      "flow": "mb-flow-book"
+    },
+    {
+      "return": "mb-f-discover",
+      "flow": "mb-flow-fav"
+    },
+    {
+      "start": "mb-f-discover",
+      "flow": "mb-flow-fav"
+    },
+    {
+      "return": "mb-f-tickets",
+      "flow": "mb-flow-empty"
+    },
+    {
+      "start": "mb-f-tickets",
+      "flow": "mb-flow-empty"
+    },
+    {
+      "return": "mb-f-dark",
+      "flow": "mb-flow-dark"
+    },
+    {
+      "start": "mb-f-dark",
+      "flow": "mb-flow-dark"
+    },
+    {
+      "return": "mb-f-components",
+      "flow": "mb-flow-components"
+    },
+    {
+      "start": "mb-f-components",
+      "flow": "mb-flow-components"
+    },
+    {
+      "return": "mb-kit-a",
+      "flow": "mb-flow-kits"
+    },
+    {
+      "start": "mb-kit-a",
+      "flow": "mb-flow-kits"
+    },
+    {
+      "return": "mb-f-discover",
+      "flow": "mb-flow-book"
+    },
+    {
+      "board": "ad-board-flow",
+      "missing": 31,
+      "expected": 39,
+      "actual": 70
+    },
+    {
+      "board": "ad-board-sub",
+      "missing": 23,
+      "expected": 20,
+      "actual": 43
+    },
+    {
+      "board": "ad-board-kit",
+      "missing": 10,
+      "expected": 3,
+      "actual": 13
+    },
+    {
+      "start": "ad-f-overview",
+      "flow": "ad-flow-main"
+    },
+    {
+      "return": "ad-f-exception",
+      "flow": "ad-flow-exception"
+    },
+    {
+      "start": "ad-f-exception",
+      "flow": "ad-flow-exception"
+    },
+    {
+      "return": "ad-f-components",
+      "flow": "ad-flow-spec"
+    },
+    {
+      "start": "ad-f-components",
+      "flow": "ad-flow-spec"
+    },
+    {
+      "return": "ad-kit-a",
+      "flow": "ad-flow-kits"
+    },
+    {
+      "start": "ad-kit-a",
+      "flow": "ad-flow-kits"
+    },
+    {
+      "return": "ad-f-overview",
+      "flow": "ad-flow-main"
+    },
+    {
+      "board": "lp-board-site",
+      "missing": 16,
+      "expected": 19,
+      "actual": 35
+    },
+    {
+      "board": "lp-board-flow",
+      "missing": 1,
+      "expected": 4,
+      "actual": 5
+    },
+    {
+      "board": "lp-board-kits",
+      "missing": 14,
+      "expected": 3,
+      "actual": 17
+    },
+    {
+      "start": "lp-home",
+      "flow": "lp-flow-tour"
+    },
+    {
+      "return": "lp-home",
+      "flow": "lp-flow-phone"
+    },
+    {
+      "start": "lp-home",
+      "flow": "lp-flow-phone"
+    },
+    {
+      "return": "lp-book",
+      "flow": "lp-flow-direct"
+    },
+    {
+      "start": "lp-book",
+      "flow": "lp-flow-direct"
+    },
+    {
+      "return": "lp-kit-a",
+      "flow": "lp-flow-kits"
+    },
+    {
+      "start": "lp-kit-a",
+      "flow": "lp-flow-kits"
+    },
+    {
+      "return": "lp-home",
+      "flow": "lp-flow-tour"
+    }
+  ]
+}

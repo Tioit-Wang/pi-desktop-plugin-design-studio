@@ -7,6 +7,7 @@ import { catalog, kits } from '../src/components/catalog'
 import { validateProject } from '../src/core'
 import { framesOf, type Frame, type Link, type Project } from '../src/model'
 import { listElements, normalizeHtml, validateHtml } from '../src/document'
+import { editInstance, instanceAt } from '../src/components/instances'
 import { snapshot } from '../src/prototype/export'
 import { engine } from '../src/prototype/engine'
 
@@ -59,7 +60,7 @@ test('MG-01 第三画板独立追加，原两张画板、链接、流程与数�
   assert.deepEqual(p.assets, before.assets)
   assert.deepEqual(Object.keys(p.data).filter(k => k !== 'kit').sort(), ['fav', 'filter', 'order'])
   assert.deepEqual(p.data.fav, before.data.fav)
-  assert.deepEqual(p.data.kit, { arrive: false, change: false, lead: '提前 1 天', channel: '应用内通知' }, '演示数据初始值')
+  assert.deepEqual(p.data.kit, { arrive: false, change: false, lead: '提前 1 天', channel: '应用内通知', segList: true, segQuiet: false }, '演示数据初始值')
 
   const board = result.boards.find(b => b.id === 'mb-b-kit')!
   assert.ok(board, '第三画板存在')
@@ -266,7 +267,7 @@ test('MG-06 原型引擎实测：A→B、勾选/选择写回数据并驱动反�
   assert.equal(step.visual?.to, B)
   assert.equal(run.current(), B)
   data = run.context(B) as Record<string, Record<string, unknown>>
-  assert.deepEqual(data.kit, { arrive: true, change: true, lead: '提前 2 小时', channel: '仅票夹角标' }, '再次进入 B 页数据完整回填')
+  assert.deepEqual(data.kit, { arrive: true, change: true, lead: '提前 2 小时', channel: '仅票夹角标', segList: true, segQuiet: false }, '再次进入 B 页数据完整回填')
 
   // B → 发现页
   step = run.dispatch({ trigger: 'click', ids: ['mb-kit-try'] })
@@ -288,4 +289,101 @@ test('MG-07 未注册前的纯追加也能通过校验；注册后才补齐主�
   assert.ok(validated.components.every(c => c.id.startsWith('mb-c-')), '未调用 registerKits 前不新增主组件')
   assert.ok(raw.libraries.includes('城浪 · 组件'))
   assert.ok(!raw.libraries.includes('Vant'), 'registerKits 之前不声明 Vant 库')
+})
+
+test('MG-08 A 页分段选择：原生 checkbox 绑定 kit.seg*，输入事件互斥且保持组件可编辑', () => {
+  const inputs = els(A).filter(el => el.tag === 'input')
+  assert.deepEqual(inputs.map(el => [el.id, el.attrs['data-ds-bind'], 'checked' in el.attrs]), [
+    ['kit-ios-segment-n2', 'kit.segList', true],
+    ['kit-ios-segment-n4', 'kit.segQuiet', false],
+  ], '两个原生 checkbox 分别绑定互斥数据，静态默认选中态与初始数据一致')
+  for (const el of inputs) assert.equal(el.attrs.type, 'checkbox')
+  const root = els(A).find(el => el.id === 'kit-ios-segment')!
+  assert.equal(root.attrs['data-ds-component'], 'kit-ios-segment')
+  assert.deepEqual(JSON.parse(root.attrs['data-ds-overrides']!).values, { text: '提醒清单', slot: '安静时段' })
+  assert.match(html(A), /label:has\(input:checked\)/, '选中态样式随原生勾选移动')
+  assert.match(html(A), /分段选择为真实单选互斥/, '保留教学说明')
+
+  const run = rules.start(FLOW)
+  assert.equal(run.current(), A)
+  const send = (id: string, value: boolean, binding: string) => {
+    const res = run.dispatch({ trigger: 'input', ids: [id, 'kit-ios-segment', A], value, binding })
+    assert.equal(res.changed, true)
+    const kit = (run.context(A) as Record<string, Record<string, unknown>>).kit
+    return { list: Boolean(kit.segList), quiet: Boolean(kit.segQuiet) }
+  }
+  assert.deepEqual(send('kit-ios-segment-n4', true, 'kit.segQuiet'), { list: false, quiet: true }, '点第二段互斥清掉第一段')
+  assert.deepEqual(send('kit-ios-segment-n4', false, 'kit.segQuiet'), { list: false, quiet: true }, '再次点击已选段保持选中')
+  assert.deepEqual(send('kit-ios-segment-n2', true, 'kit.segList'), { list: true, quiet: false }, '点第一段清掉第二段')
+  assert.deepEqual(send('kit-ios-segment-n2', false, 'kit.segList'), { list: true, quiet: false }, '再次点击已选第一段保持')
+
+  // 编辑实例后仍是同一主组件，原生绑定与互斥链接的触发元素都保留
+  const clone = structuredClone(result)
+  const options = instanceAt(html(A), 'kit-ios-segment')!.options
+  editInstance(clone, A, 'kit-ios-segment', { ...options, values: { ...options.values, text: '提醒清单', slot: '安静时段' } }, '')
+  const edited = framesOf(clone).find(f => f.id === A)!.html
+  assert.equal(listElements(edited).find(el => el.id === 'kit-ios-segment')!.attrs['data-ds-component'], 'kit-ios-segment')
+  assert.deepEqual(listElements(edited).filter(el => el.tag === 'input').map(el => el.attrs['data-ds-bind']), ['kit.segList', 'kit.segQuiet'])
+  assert.ok(listElements(edited).some(el => el.id === 'kit-ios-segment-n2') && listElements(edited).some(el => el.id === 'kit-ios-segment-n4'), '互斥链接触发元素仍在')
+})
+
+test('MG-09 A 页 Ionic 次要按钮接入真实 A→B 跳转且保留内置变体', () => {
+  const ionic = link('mb-kit-ionic')
+  assert.deepEqual([ionic.from, ionic.elementId, ionic.to, ionic.action, ionic.trigger], [A, 'kit-ionic-s', B, 'navigate', 'click'])
+  const el = els(A).find(el => el.id === 'kit-ionic-s')!
+  assert.equal(el.attrs['data-ds-component'], 'kit-ionic-button')
+  assert.ok(el.attrs['data-ds-overrides']?.includes('次要'))
+  const run = rules.start(FLOW)
+  const res = run.dispatch({ trigger: 'click', ids: ['kit-ionic-s'] })
+  assert.equal(res.visual?.to, B)
+  assert.equal(run.current(), B)
+})
+
+test('MG-10 组件规范：可用按钮跳预约/票夹，已售罄真禁用，规范页与色彩令牌页可往返且组件可编辑', () => {
+  const spec = 'mb-f-components', tokens = 'mb-f-tokens'
+  const [b1, b2, b3] = ['mb-sp-btn-1', 'mb-sp-btn-2', 'mb-sp-btn-3'].map(id => els(spec).find(el => el.id === id)!)
+  for (const el of [b1, b2, b3]) {
+    assert.equal(el.tag, 'button')
+    assert.equal(el.attrs['data-ds-component'], 'mb-c-btn')
+    assert.ok(el.attrs['data-ds-overrides'], '保留组件出处与可编辑覆盖值')
+  }
+  const book = link('mb-l-spec-book'), tickets = link('mb-l-spec-tickets')
+  assert.deepEqual([book.from, book.elementId, book.to], [spec, 'mb-sp-btn-1', 'mb-f-book'])
+  assert.deepEqual([tickets.from, tickets.elementId, tickets.to], [spec, 'mb-sp-btn-2', 'mb-f-tickets'])
+  assert.ok(!result.links.some(l => l.elementId === 'mb-sp-btn-3'), '已售罄不得绑定交互')
+  assert.ok('disabled' in b3.attrs && 'inert' in b3.attrs, '已售罄真实禁用且不可聚焦')
+  assert.equal(b3.attrs['aria-disabled'], 'true')
+  assert.equal(JSON.parse(b3.attrs['data-ds-overrides']!).state, '禁用')
+  assert.match(b3.attrs.style ?? '', /opacity:\.55/)
+  assert.match(html(spec), /已售罄为真实禁用态/, '教学说明标明禁用语义')
+
+  for (const [id, to] of [['mb-sp-btn-1', 'mb-f-book'], ['mb-sp-btn-2', 'mb-f-tickets']] as const) {
+    const run = rules.start('mb-flow-components')
+    assert.equal(run.dispatch({ trigger: 'click', ids: [id] }).visual?.to, to)
+    assert.equal(run.current(), to)
+  }
+
+  const toTokens = link('mb-l-spec-tokens'), toSpec = link('mb-l-tok-components')
+  assert.deepEqual([toTokens.from, toTokens.elementId, toTokens.to], [spec, 'mb-sp-tokens', tokens])
+  assert.deepEqual([toSpec.from, toSpec.elementId, toSpec.to], [tokens, 'mb-tok-components', spec])
+  assert.equal(els(spec).find(el => el.id === 'mb-sp-tokens')!.attrs['aria-label'], '查看色彩与令牌')
+  assert.equal(els(tokens).find(el => el.id === 'mb-tok-components')!.attrs['aria-label'], '返回组件规范')
+  const nav = rules.start('mb-flow-components')
+  assert.equal(nav.dispatch({ trigger: 'click', ids: ['mb-sp-tokens'] }).visual?.to, tokens)
+  assert.equal(nav.current(), tokens)
+  assert.equal(nav.dispatch({ trigger: 'click', ids: ['mb-tok-components'] }).visual?.to, spec)
+  assert.equal(nav.current(), spec)
+  assert.match(result.flows.find(f => f.id === 'mb-flow-components')!.description ?? '', /色彩与令牌/)
+
+  // 编辑实例：文案更新后仍保留主组件、禁用状态与顶部往返入口
+  const clone = structuredClone(result)
+  const options = instanceAt(html(spec), 'mb-sp-btn-3')!.options
+  editInstance(clone, spec, 'mb-sp-btn-3', { ...options, values: { ...options.values, label: '已售罄 · 补货中' } }, '')
+  const edited = framesOf(clone).find(f => f.id === spec)!.html
+  const after = listElements(edited).find(el => el.id === 'mb-sp-btn-3')!
+  assert.equal(after.attrs['data-ds-component'], 'mb-c-btn')
+  assert.ok('disabled' in after.attrs && 'inert' in after.attrs)
+  assert.equal(after.attrs['aria-disabled'], 'true')
+  assert.ok(edited.includes('已售罄 · 补货中'))
+  assert.ok(listElements(edited).some(el => el.id === 'mb-sp-tokens'))
 })

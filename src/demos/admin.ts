@@ -59,7 +59,7 @@ const S_OVER = `.light{background:#fff;color:#3a32c8}.glass{background:#ffffff1c
 .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpis.k3{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi{position:relative;padding:12px 14px 11px;display:flex;flex-direction:column;gap:5px;overflow:hidden}.k-top{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);white-space:nowrap}.k-ico{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--primary-50);color:var(--primary);flex:none}.k-ico .ic{width:15px;height:15px}.k-ico.w{background:var(--warn-bg);color:var(--warn)}.k-ico.v{background:#f0edff;color:#6b4ff0}.k-ico.d{background:var(--danger-bg);color:var(--danger)}.k-ico.o{background:var(--ok-bg);color:var(--ok)}.k-val{font-size:26px;line-height:1.15;font-weight:680;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.k-val small{font-size:12px;font-weight:500;color:var(--muted);margin-left:3px;letter-spacing:0}.k-foot{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k-foot b{font-weight:600}.up{color:var(--ok)}.spark{position:absolute;right:12px;top:44px;width:68px;height:24px;fill:none;stroke:var(--primary);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.85}.spark.v{stroke:var(--violet)}.spark.w{stroke:#d08a1c}.spark.d{stroke:var(--danger)}.spark.o{stroke:var(--ok)}
 .grid2{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(0,1fr);gap:12px}.chart{display:block;width:100%;height:auto}.gl{stroke:var(--line)}.gld{stroke:var(--line);stroke-dasharray:3 5}.ax{font:10.5px var(--font-sans);fill:#8b96b0}.tipt{font:600 10.5px var(--font-sans);fill:#fff}.tip{fill:#111a33}.area{fill:url(#adg)}.lnp{fill:none;stroke:var(--primary);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}.lnv{fill:none;stroke:#d98a1d;stroke-width:2;stroke-dasharray:5 5}.dotp{fill:#fff;stroke:var(--primary);stroke-width:2.6}.dotv{fill:#fff;stroke:#d98a1d;stroke-width:2}
 .dwrap{display:flex;align-items:center;gap:14px}.donut{width:136px;height:136px;flex:none}.donut circle{fill:none;stroke-width:15}.dnum{font:680 25px var(--font-sans);fill:var(--ink)}.dlab{font:10.5px var(--font-sans);fill:var(--muted)}.dnl{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}.dnl li{display:grid;grid-template-columns:10px minmax(0,1fr) auto 44px;align-items:center;gap:7px;font-size:12px}.dnl i{width:8px;height:8px;border-radius:3px}.dnl b{font-weight:600}.dnl small{color:var(--muted);font-size:11.5px;text-align:right}
-.qlist{display:flex;flex-direction:column;max-height:156px;overflow:auto;padding:4px 8px 8px;margin-top:4px;scrollbar-width:thin}.qlist.big{max-height:none;padding:8px 10px 12px}.qrow{display:grid;grid-template-columns:110px minmax(108px,1.1fr) minmax(0,1.5fr) auto auto 16px;align-items:center;gap:10px;min-height:42px;padding:6px 8px;border-radius:9px;font-size:12.5px}.qrow:hover{background:var(--primary-50)}.qrow .ic{color:#9aa5c0;width:14px;height:14px}.qrow b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qrow .qs{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.qrow .qa{font-weight:600}.qrow .qid{font-size:12px;color:var(--primary-600);font-weight:600}`;
+.qlist{display:flex;flex-direction:column;max-height:156px;overflow:auto;padding:4px 8px 8px;margin-top:4px;scrollbar-width:thin}.qlist.big{max-height:none;padding:8px 10px 12px}.qrow{display:grid;grid-template-columns:110px minmax(108px,1.1fr) minmax(0,1.5fr) auto auto 16px;align-items:center;gap:10px;min-height:42px;padding:6px 8px;border-radius:9px;font-size:12.5px}.qrow:hover{background:var(--primary-50)}.qrow .ic{color:#9aa5c0;width:14px;height:14px}.qrow b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qrow .qs{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.qrow .qa{font-weight:600}.qrow .qid{font-size:12px;color:var(--primary-600);font-weight:600}.qmiss{display:flex;flex-direction:column;align-items:center;gap:4px;padding:18px 12px;text-align:center}.qmiss b{font-size:13px}.qmiss p{font-size:12px;color:var(--muted)}`;
 const S_TABLE = `.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);padding:0 4px}.tab{position:relative;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;font-size:13px;color:var(--ink-2);border-radius:8px 8px 0 0}.tab:hover{color:var(--primary-600);background:var(--primary-50)}.tab em{font:600 11px/1 var(--font-mono);padding:3px 6px;border-radius:99px;background:var(--neutral-bg);color:var(--ink-2);font-style:normal}.tab.on{color:var(--primary-600);font-weight:650}.tab.on em{background:var(--primary-100);color:var(--primary-600)}.tab.on:after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:var(--primary)}
 .tscroll{overflow:auto;scrollbar-width:thin}.tbl{width:100%;border-collapse:collapse;table-layout:fixed}.tbl th{padding:10px;text-align:left;font-size:11.5px;font-weight:600;color:var(--muted);background:var(--surface-2);border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:12.5px;vertical-align:middle;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tbl tbody tr:last-child td{border-bottom:0}.tbl tbody tr:hover{background:#f7f8ff}.tbl .r{text-align:right}.tbl th:first-child,.tbl td:first-child{padding-left:16px}.tbl th:last-child,.tbl td:last-child{padding-right:16px}.cust{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.city{display:block;font-size:11.5px;color:var(--muted);font-weight:400}.tbar{display:flex;align-items:center;gap:8px;padding:11px 16px;flex-wrap:wrap}.tbar span{font-size:12px;color:var(--muted)}.tfoot{padding:10px 16px 13px;font-size:11.5px;color:var(--muted);border-top:1px solid var(--line)}`;
 const S_DETAIL = `.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:start}.dcol{display:flex;flex-direction:column;gap:12px;min-width:0}.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:2px}.steps li{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;padding:2px 2px 0}.steps li:before{content:"";position:absolute;top:15px;left:calc(-50% + 19px);right:calc(50% + 19px);height:2px;border-radius:2px;background:var(--line-strong)}.steps li:first-child:before{display:none}.steps li.done:before,.steps li.now:before{background:linear-gradient(90deg,var(--primary),var(--violet))}.sd{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);border:1.5px solid var(--line-strong);color:#98a3bd;z-index:1;font:600 11.5px/1 var(--font-mono)}.sd .ic{width:14px;height:14px}.steps .done .sd{background:linear-gradient(180deg,#5a52ea,var(--primary));border-color:transparent;color:#fff}.steps .now .sd{background:#fff;color:var(--primary);border:2px solid var(--primary)}.steps .err .sd{background:var(--danger-bg);color:var(--danger);border-color:#f0b9c0}.steps b{font-size:12px;font-weight:600;white-space:nowrap}.steps li.todo b{color:var(--muted);font-weight:500}.steps small{font-size:11px;color:var(--muted);white-space:nowrap}
@@ -67,7 +67,7 @@ const S_DETAIL = `.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minm
 .info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 16px}.info div{min-width:0}.info .wide{grid-column:1/-1}.info dt{font-size:11.5px;color:var(--muted);margin-bottom:2px}.info dd{font-size:12.5px;font-weight:500;overflow-wrap:anywhere}
 .log{display:flex;flex-direction:column}.log li{position:relative;padding:0 0 13px 19px}.log li:last-child{padding-bottom:0}.log li:before{content:"";position:absolute;left:3px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--line-strong)}.log li:not(:last-child):after{content:"";position:absolute;left:7px;top:17px;bottom:0;width:1px;background:var(--line)}.log li.ok:before{background:var(--primary)}.log li.warn:before{background:#d98a1d}.log li.bad:before{background:var(--danger)}.log b{display:block;font-size:12.5px;font-weight:600}.log small{display:block;margin-top:1px;font-size:11.5px;color:var(--muted);line-height:1.5}`;
 const S_DRAWER = `.drw{display:flex;flex-direction:column;height:100vh;background:var(--surface);overflow:hidden}.drw-h{display:flex;align-items:center;gap:11px;padding:14px 18px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fafbff,#fff);flex:none}.drw-ic{width:35px;height:35px;border-radius:11px;display:grid;place-items:center;background:var(--primary-50);color:var(--primary);flex:none}.drw-h h2{font-size:15.5px;font-weight:680}.drw-h p{margin-top:2px;font-size:12px;color:var(--muted)}.drw-h p .mono{color:var(--ink-2)}.drw-b{flex:1;min-height:0;overflow:auto;padding:13px 18px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}.drw-f{display:flex;align-items:center;gap:8px;padding:11px 18px;border-top:1px solid var(--line);background:var(--surface-2);flex:none}
-.fld{display:flex;flex-direction:column;gap:5px;min-width:0}.fld span{font-size:12px;font-weight:600;color:var(--ink-2)}.fld em{color:var(--danger);font-style:normal}.fld input,.fld select,.fld textarea{width:100%;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;font-size:12.5px;color:var(--ink);outline:0}.fld textarea{height:60px;padding:8px 10px;resize:none;line-height:1.5}.fld input::placeholder,.fld textarea::placeholder{color:#96a1bb}.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--primary)}.fld-msg{font-size:11.5px;color:var(--muted);line-height:1.45;margin:-4px 0 0}.fld.bad input{border-color:var(--danger)}.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chk{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);cursor:pointer}.chk input{width:16px;height:16px;accent-color:var(--primary);margin:0;flex:none}.chk b{display:block;font-size:12.5px;font-weight:600}.chk small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}.dsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:9px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line)}.dsum small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}.dsum b{display:block;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`;
+.fld{display:flex;flex-direction:column;gap:5px;min-width:0}.fld span{font-size:12px;font-weight:600;color:var(--ink-2)}.fld em{color:var(--danger);font-style:normal}.fld input,.fld select,.fld textarea{width:100%;height:36px;padding:0 10px;border-radius:9px;border:1px solid var(--line-strong);background:#fff;font-size:12.5px;color:var(--ink);outline:0}.fld textarea{height:60px;padding:8px 10px;resize:none;line-height:1.5}.fld input::placeholder,.fld textarea::placeholder{color:#96a1bb}.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--primary)}.fld-msg{font-size:11.5px;color:var(--muted);line-height:1.45;margin:-4px 0 0}.fld.bad input{border-color:var(--danger)}.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chk{display:flex;align-items:center;gap:9px;padding:8px 11px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);cursor:pointer}.chk input{width:16px;height:16px;accent-color:var(--primary);margin:0;flex:none}.chk b{display:block;font-size:12.5px;font-weight:600}.chk small{display:block;font-size:11.5px;color:var(--muted);font-weight:400}.dsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:9px 12px;border-radius:11px;background:var(--surface-2);border:1px solid var(--line)}.dsum small{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}.dsum b{display:block;font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}[data-bad] input{border-color:var(--danger);box-shadow:0 0 0 3px #cf3f4c22}[data-bad] input:focus{border-color:var(--danger)}`;
 const S_RESULT = `.rgrid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:12px;align-items:start}.rside{display:flex;flex-direction:column;gap:12px;min-width:0}.rmain{padding:20px 22px;display:flex;flex-direction:column;gap:15px;background:linear-gradient(180deg,#fff,#fbfbff)}.rhero{display:flex;align-items:center;gap:15px}.rcheck{width:72px;height:72px;flex:none}.rcheck path{stroke-dasharray:60}@keyframes adcheck{from{stroke-dashoffset:60}}.rhero h2{font-size:20px;font-weight:680;letter-spacing:-.01em}.rhero p{margin-top:4px;font-size:12.5px;color:var(--muted)}.seal{width:42px;height:42px;margin-left:auto;flex:none}
 .rinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}.rinfo div{background:var(--surface);padding:10px 12px;min-width:0}.rinfo .wide{grid-column:span 2}.rinfo dt{font-size:11.5px;color:var(--muted);margin-bottom:2px}.rinfo dd{font-size:13px;font-weight:600;overflow-wrap:anywhere}
 .slip{border:1px dashed var(--line-strong);border-radius:12px;padding:12px 14px;background:repeating-linear-gradient(180deg,#fff 0 26px,#fafbff 26px 27px)}.slip .row{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:3px 0;color:var(--muted)}.slip .row b{font-weight:600;color:var(--ink);text-align:right}.code{height:32px;margin:8px 0 5px;border-radius:2px;background:repeating-linear-gradient(90deg,#111a33 0 2px,transparent 2px 4px,#111a33 4px 5px,transparent 5px 8px,#111a33 8px 11px,transparent 11px 13px);opacity:.82}.nex{display:flex;flex-direction:column;gap:8px}.nex div{display:flex;align-items:center;gap:9px;font-size:12.5px}.nex i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--primary-50);color:var(--primary-600);font:600 10.5px/1 var(--font-mono);font-style:normal;flex:none}`;
@@ -404,11 +404,14 @@ function overviewPage(): string {
 function overviewSearchPage(): string {
   const hits = ORDERS.map((o, i) =>
     `<button class="qrow" type="button" data-ds-id="ad-hit-${i}" data-ds-if="orders.${i}.id == $q"><span class="mono qid">${o.id}</span><b>${o.cust}</b><span class="qs">${o.sku}</span>${pill(o.stage)}<span class="qa num">¥${o.amt}</span>${ic('chevron')}</button>`).join('');
+  let miss = `<div class="empty qmiss" data-ds-id="ad-hit-empty"><b>暂无匹配订单</b><p>请输入完整订单号，或更换关键词后重试。</p></div>`;
+  for (let i = ORDERS.length - 1; i >= 0; i--) miss = `<div data-ds-if="orders.${i}.id != $q">${miss}</div>`;
   const main = `<main class="main">
   <div class="phead"><div><h1>订单快查</h1><p>输入完整订单号即时匹配 · 演示数据 8 笔</p></div><span class="push"></span><button class="btn sec sm" type="button" data-ds-id="ad-q-reset-2">清空搜索</button><button class="btn pri sm" type="button" data-ds-id="ad-all-orders" data-ds-component="ad-comp-btn">查看全部订单${ic('arrowRight')}</button></div>
   <section class="card">
     <div class="card-h"><h3>匹配结果</h3><small>关键词：<b class="mono" data-ds-bind="q">SO-24817</b></small><span class="push"></span><span class="chip">${ic('filter')}精确匹配</span></div>
     <div class="qlist big">${hits}</div>
+    ${miss}
   </section>
   <section class="card"><div class="card-b"><p class="fs muted">${ic('search')} 修改上方搜索框会实时筛选；示例订单号：SO-24817、SO-24814、SO-24816、SO-24815、SO-24811。点「清空搜索」返回总览。</p></div></section>
 </main>`;
@@ -526,29 +529,51 @@ function detailPage(stage: DetailStage): string {
 /* ------------------------------------------------------------------ *
  * 页面：04 异常订单详情（异常 base，解除异常后直接开发货浮层）
  * ------------------------------------------------------------------ */
-function detailExPage(): string {
+function detailExPage(resolved = false): string {
+  const topPill = resolved ? '<span class="pill po">已发货</span>' : '<span class="pill pd">异常</span>';
+  const sub = resolved
+    ? `已解除异常 · ${bd('selected.carrier', '顺丰速运')} · 运单 ${bd('selected.tracking', 'SF1420381952', 'mono')}`
+    : `冻结于 ${bd('selected.date', '11-14 20:18')} · ${bd('selected.chan', '直营网店')} · 负责人 ${bd('selected.owner', '待认领')}`;
+  const alert = resolved
+    ? `<div class="alert o" data-ds-id="ad-ex-alert" data-ds-component="ad-comp-alert">${ic('check')}<div><b>异常已解除 · 已发货</b><p>订单已交接 ${bd('selected.carrier', '顺丰速运')}，运单 ${bd('selected.tracking', 'SF1420381952', 'mono')}。</p></div></div>`
+    : `<div class="alert d" data-ds-id="ad-ex-alert" data-ds-component="ad-comp-alert">${ic('alert')}<div><b>${bd('selected.issue', '库存不足')} · 已冻结</b><p>核对库存与收货地址后解除异常；解除后按正常订单发货，无需补建订单。</p></div></div>`;
+  const steps = resolved
+    ? stepsOl(['done', 'done', 'done', 'now'], ['11-14 20:18', '已解除异常', '已交接', '待签收'])
+    : stepsOl(['done', 'err', 'todo', 'todo'], ['11-14 20:18', '已冻结', '解除后待发货', '待签收']);
+  const cta = resolved
+    ? `<div class="card-h"><h3>已解除异常并发货</h3><span class="push"></span><span class="pill po">已发货</span></div>
+        <div class="card-b stack">
+          <p class="fs muted">订单已更新为「已发货」，可查看发货结果或返回异常工作台处理其他冻结件。</p>
+          <div class="arow"><button class="btn pri" type="button" data-ds-id="ad-ex-result" data-ds-component="ad-comp-btn">${ic('check')}查看发货结果</button><button class="btn sec" type="button" data-ds-id="ad-ex-orders" data-ds-component="ad-comp-btn">${ic('list')}订单列表</button></div>
+        </div>`
+    : `<div class="card-h"><h3>下一步 · 解除异常并发货</h3><span class="push"></span><span class="pill pd">异常</span></div>
+        <div class="card-b stack">
+          <p class="fs muted">点击主按钮打开「填写发货信息」抽屉；提交后订单直接更新为「已发货」并进入完成页。</p>
+          <div class="arow"><button class="btn pri" type="button" data-ds-id="ad-resolve" data-ds-component="ad-comp-btn">${ic('bolt')}解除异常并发货</button><button class="btn sec" type="button" data-ds-id="ad-ex-orders" data-ds-component="ad-comp-btn">${ic('list')}订单列表</button></div>
+        </div>`;
+  const log = resolved
+    ? `<li class="ok"><b>创建订单</b><small>下单并完成支付，进入待审核队列</small></li>
+          <li class="bad"><b>异常冻结</b><small>订单暂停履约，等待运营核对库存与地址</small></li>
+          <li class="ok"><b>解除异常并发货</b><small>交接 ${bd('selected.carrier', '顺丰速运')} · 运单 ${bd('selected.tracking', 'SF1420381952', 'mono')}</small></li>`
+    : `<li class="ok"><b>创建订单</b><small>下单并完成支付，进入待审核队列</small></li>
+          <li class="bad"><b>异常冻结</b><small>订单暂停履约，等待运营核对库存与地址</small></li>
+          <li class="warn"><b>等待解除并发货</b><small>在发货抽屉提交承运商与运单号后变为「已发货」</small></li>`;
   const main = `<main class="main">
   <div class="phead">
     <button class="btn sec sm" type="button" data-ds-id="ad-ex-back" data-ds-component="ad-comp-btn">${ic('arrowLeft')}异常工作台</button>
-    <div><h1 class="mono">异常单 ${bd('selected.id', 'SO-24811')}</h1><p>冻结于 ${bd('selected.date', '11-14 20:18')} · ${bd('selected.chan', '直营网店')} · 负责人 ${bd('selected.owner', '待认领')}</p></div>
-    <span class="push"></span><span class="pill pd">异常</span>
+    <div><h1 class="mono">异常单 ${bd('selected.id', 'SO-24811')}</h1><p>${sub}</p></div>
+    <span class="push"></span>${topPill}
   </div>
   <div class="dgrid">
     <div class="dcol">
       <section class="card">
-        <div class="card-h"><h3>异常冻结</h3><small>订单已暂停履约，等待人工核对</small></div>
+        <div class="card-h"><h3>${resolved ? '异常处理结果' : '异常冻结'}</h3><small>${resolved ? '异常已解除，订单已交接承运商' : '订单已暂停履约，等待人工核对'}</small></div>
         <div class="card-b stack">
-          <div class="alert d" data-ds-id="ad-ex-alert" data-ds-component="ad-comp-alert">${ic('alert')}<div><b>${bd('selected.issue', '库存不足')} · 已冻结</b><p>核对库存与收货地址后解除异常；解除后按正常订单发货，无需补建订单。</p></div></div>
-          ${stepsOl(['done', 'err', 'todo', 'todo'], ['11-14 20:18', '已冻结', '解除后待发货', '待签收'])}
+          ${alert}
+          ${steps}
         </div>
       </section>
-      <section class="card">
-        <div class="card-h"><h3>下一步 · 解除异常并发货</h3><span class="push"></span><span class="pill pd">异常</span></div>
-        <div class="card-b stack">
-          <p class="fs muted">点击主按钮打开「填写发货信息」抽屉；提交后订单直接更新为「已发货」并进入完成页。</p>
-          <div class="arow"><button class="btn pri" type="button" data-ds-id="ad-resolve" data-ds-component="ad-comp-btn">${ic('bolt')}解除异常并发货</button><button class="btn sec" type="button" data-ds-id="ad-ex-orders" data-ds-component="ad-comp-btn">${ic('list')}订单列表</button></div>
-        </div>
-      </section>
+      <section class="card">${cta}</section>
       <section class="card">
         <div class="card-h"><h3>收货与物流</h3></div>
         <div class="card-b"><dl class="info">
@@ -556,8 +581,8 @@ function detailExPage(): string {
           <div><dt>负责人</dt><dd>${bd('selected.owner', '待认领')}</dd></div>
           <div class="wide"><dt>收货地址</dt><dd>${bd('selected.addr', '安徽省合肥市庐阳区长江中路 98 号')}</dd></div>
           <div><dt>发货仓</dt><dd>${bd('selected.wh', '华东一仓')}</dd></div>
-          <div><dt>原承运商</dt><dd>${bd('selected.carrier', '—')}</dd></div>
-          <div><dt>原运单号</dt><dd class="mono">${bd('selected.tracking', '—')}</dd></div>
+          <div><dt>${resolved ? '承运商' : '原承运商'}</dt><dd>${bd('selected.carrier', resolved ? '顺丰速运' : '—')}</dd></div>
+          <div><dt>${resolved ? '运单号' : '原运单号'}</dt><dd class="mono">${bd('selected.tracking', resolved ? 'SF1420381952' : '—')}</dd></div>
           <div><dt>应收金额</dt><dd class="num">¥${bd('selected.amt', '328')} · ${bd('selected.sku', '便携茶具套装')} ×${bd('selected.qty', '1')}</dd></div>
         </dl></div>
       </section>
@@ -574,15 +599,13 @@ function detailExPage(): string {
       <section class="card">
         <div class="card-h"><h3>处理日志</h3></div>
         <div class="card-b"><ul class="log">
-          <li class="ok"><b>创建订单</b><small>下单并完成支付，进入待审核队列</small></li>
-          <li class="bad"><b>异常冻结</b><small>订单暂停履约，等待运营核对库存与地址</small></li>
-          <li class="warn"><b>等待解除并发货</b><small>在发货抽屉提交承运商与运单号后变为「已发货」</small></li>
+          ${log}
         </ul></div>
       </section>
     </div>
   </div>
 </main>`;
-  return page('异常订单详情 · 澜图履约中台', shell('orders', ['异常工作台', '异常订单详情'], main), CSS_DETAIL);
+  return page(resolved ? '异常已解除 · 已发货 · 澜图履约中台' : '异常订单详情 · 澜图履约中台', shell('orders', resolved ? ['异常工作台', '异常订单详情 · 已发货'] : ['异常工作台', '异常订单详情'], main), CSS_DETAIL);
 }
 
 /* ------------------------------------------------------------------ *
@@ -605,7 +628,7 @@ function shipPage(err = false): string {
     </div>
     <div class="frow">
       <label class="fld" data-ds-component="ad-comp-field"><span>承运商 <em>*</em></span><select data-ds-bind="page.form.carrier"><option selected>顺丰速运</option><option>京东物流</option><option>德邦快递</option><option>跨越速运</option></select></label>
-      <label class="fld${err ? ' bad' : ''}" data-ds-id="ad-f-2" data-ds-component="ad-comp-field"><span>运单号 <em>*</em></span><input class="mono" type="text" data-ds-bind="page.form.tracking" value="" placeholder="如 SF1420381952" autocomplete="off"></label>
+      <label class="fld${err ? ' bad' : ''}"${err ? ' data-bad="true"' : ''} data-ds-id="ad-f-2" data-ds-component="ad-comp-field"><span>运单号 <em>*</em></span><input class="mono" type="text" data-ds-bind="page.form.tracking" value="" placeholder="如 SF1420381952" autocomplete="off"></label>
     </div>
     <p class="fld-msg" data-ds-bind="page.form.msg" aria-live="polite">填写承运商与运单号后提交，可参考 SF1420381952。</p>
     <label class="fld" data-ds-component="ad-comp-field"><span>发货备注</span><textarea data-ds-bind="page.form.note" placeholder="选填：打包要求、保价说明"></textarea></label>
@@ -848,6 +871,7 @@ function componentsPage(): string {
     <span class="lg">${ic('wave')}</span>
     <div><b>设计规范 · 令牌与组件</b><small>DESIGN SYSTEM 1.0 · 色板 / 字阶 / 7 个可复用组件 · 实例带 data-ds-component</small></div>
     <span class="push"></span><span class="chip">${ic('layers')}库：项目组件</span><span class="chip">${ic('book')}规范 08 · 可编辑</span>
+    <button class="btn sec sm" type="button" data-ds-id="ad-back-overview" data-ds-component="ad-comp-btn">${ic('arrowLeft')}返回总览</button>
   </header>
   <section class="panel">
     <div class="pt"><h3>01 设计原则与色板</h3><small>冷白画布 + 靛蓝主色 + 蓝紫辅助 · 4px 步进</small></div>
@@ -904,15 +928,15 @@ const frames = (): Frame[] => [
   },
   {
     id: 'ad-f-detail', name: '03 订单详情 · 待审核', x: 0, y: 1320, width: 1440, height: 900, libraries: LIB_ENABLED, sectionId: 'ad-sec-flow',
-    html: detailPage('待审核'),
+    html: detailPage('待审核'), states: { 已发货: detailPage('已发货') },
   },
   {
     id: 'ad-f-detail-ex', name: '04 异常订单详情', x: 0, y: 200, width: 1440, height: 900, libraries: LIB_ENABLED, sectionId: 'ad-sec-sub',
-    html: detailExPage(),
+    html: detailExPage(), states: { 已发货: detailExPage(true) },
   },
   {
     id: 'ad-f-ship', name: '05 发货抽屉 · 浮层 480×840', x: 2020, y: 230, width: 480, height: 840, libraries: LIB_ENABLED, sectionId: 'ad-sec-sub',
-    html: shipPage(), states: {},
+    html: shipPage(), states: { 校验: shipPage(true) },
   },
   {
     id: 'ad-f-result', name: '06 发货完成', x: 0, y: 1320, width: 1440, height: 900, libraries: LIB_ENABLED, sectionId: 'ad-sec-sub',
@@ -974,35 +998,54 @@ function buildLinks(): Link[] {
     links.push(L('ad-f-orders', id, 'state', '', { value, duration: 150 }));
   for (let i = 0; i < ORDERS.length; i++) route('ad-f-orders', `ad-o-${i}`, i);
 
-  // 03 详情（待审核）
+  // 03 详情（待审核；提交成功返回后按 selected.stage 切换「已发货」状态页）
   navTo('ad-f-detail', 'orders');
   links.push(L('ad-f-detail', 'ad-detail-back', 'navigate', 'ad-f-orders'));
   links.push(L('ad-f-detail', 'ad-approve', 'overlay', 'ad-f-ship', { transition: 'slide', duration: 240 }));
+  links.push(L('ad-f-detail', 'ad-view-result', 'navigate', 'ad-f-result'));
+  links.push(L('ad-f-detail', 'ad-ex-orders', 'navigate', 'ad-f-orders'));
+  links.push(data('ad-f-detail', 'ad-hold', 'selected.issue = "人工标记异常"'));
   links.push(data('ad-f-detail', 'ad-hold', 'selected.stage = "异常"'));
   links.push(L('ad-f-detail', 'ad-hold', 'navigate', 'ad-f-detail-ex'));
+  links.push(L('ad-f-detail', 'ad-nav-overview', 'state', '', { trigger: 'load', value: JSON.stringify({ when: `selected.stage == ${JSON.stringify('已发货')}`, value: '已发货' }), transition: 'none', duration: 0 }));
+  links.push(L('ad-f-detail', 'ad-nav-overview', 'state', '', { trigger: 'load', value: JSON.stringify({ when: `selected.stage != ${JSON.stringify('已发货')}`, value: '' }), transition: 'none', duration: 0 }));
 
-  // 04 异常详情
+  // 04 异常详情（异常 base；提交成功返回后同理切到「已发货」状态页）
   navTo('ad-f-detail-ex', 'orders');
   links.push(L('ad-f-detail-ex', 'ad-ex-back', 'navigate', 'ad-f-exception'));
   links.push(L('ad-f-detail-ex', 'ad-ex-orders', 'navigate', 'ad-f-orders'));
+  links.push(L('ad-f-detail-ex', 'ad-ex-result', 'navigate', 'ad-f-result'));
   links.push(L('ad-f-detail-ex', 'ad-resolve', 'overlay', 'ad-f-ship', { transition: 'slide', duration: 240 }));
+  links.push(L('ad-f-detail-ex', 'ad-nav-overview', 'state', '', { trigger: 'load', value: JSON.stringify({ when: `selected.stage == ${JSON.stringify('已发货')}`, value: '已发货' }), transition: 'none', duration: 0 }));
+  links.push(L('ad-f-detail-ex', 'ad-nav-overview', 'state', '', { trigger: 'load', value: JSON.stringify({ when: `selected.stage != ${JSON.stringify('已发货')}`, value: '' }), transition: 'none', duration: 0 }));
 
-  // 05 发货抽屉（单页表单：先保存 page.form.ready = 当前运单号，后续写回与跳转条件统一读 ready；重置表单放在写回之后）
+  // 05 发货抽屉（单页表单：先保存 page.form.ready = 当前运单号，仅对 trimmed(ready) 有效值写回并跳转；
+  // 校验失败切到「校验」状态页展示红色字段与危险提示，并保留 invalid 标记阻止 load 重置状态；关闭 / 取消 / 成功均重置全部字段）
   const MSG = '填写承运商与运单号后提交，可参考 SF1420381952。';
-  const guarded = (value: string): string => JSON.stringify({ when: 'page.form.ready', value });
-  const whenOk = JSON.stringify({ when: 'page.form.ready', value: '' });
-  const reset: [string, string][] = [['tracking', '""'], ['note', '""'], ['express', 'false'], ['msg', JSON.stringify(MSG)]];
+  const ERROR_MSG = '请填写运单号后再提交（必填）。';
+  const guarded = (value: string): string => JSON.stringify({ when: 'trimmed(page.form.ready)', value });
+  const whenOk = JSON.stringify({ when: 'trimmed(page.form.ready)', value: '' });
+  const whenBad = (value: string): string => JSON.stringify({ when: '!trimmed(page.form.ready)', value });
+  const reset: [string, string][] = [
+    ['receiver', JSON.stringify('周岚')], ['phone', JSON.stringify('138 0013 2046')],
+    ['wh', JSON.stringify('华东一仓')], ['carrier', JSON.stringify('顺丰速运')],
+    ['tracking', '""'], ['note', '""'], ['express', 'false'], ['msg', JSON.stringify(MSG)], ['invalid', 'false'],
+  ];
   for (const id of ['ad-close', 'ad-ship-cancel']) {
     for (const [field, raw] of reset) links.push(data('ad-f-ship', id, `page.form.${field} = ${raw}`));
     links.push(L('ad-f-ship', id, 'back', '', { duration: 160 }));
   }
+  links.push(L('ad-f-ship', 'ad-f-2', 'state', '', { trigger: 'load', value: JSON.stringify({ when: '!page.form.invalid', value: '' }), transition: 'none', duration: 0 }));
   links.push(data('ad-f-ship', 'ad-ship-submit', 'page.form.ready = $page.form.tracking'));
   links.push(data('ad-f-ship', 'ad-ship-submit', guarded('selected.stage = "已发货"')));
   links.push(data('ad-f-ship', 'ad-ship-submit', guarded('selected.carrier = $page.form.carrier')));
   links.push(data('ad-f-ship', 'ad-ship-submit', guarded('selected.tracking = $page.form.tracking')));
+  links.push(data('ad-f-ship', 'ad-ship-submit', guarded('selected.wh = $page.form.wh')));
   for (const [field, raw] of reset) links.push(data('ad-f-ship', 'ad-ship-submit', guarded(`page.form.${field} = ${raw}`)));
-  links.push(data('ad-f-ship', 'ad-ship-submit', JSON.stringify({ when: '!page.form.ready', value: 'page.form.msg = "请填写运单号后再提交（必填）。"' })));
+  links.push(data('ad-f-ship', 'ad-ship-submit', whenBad(`page.form.msg = ${JSON.stringify(ERROR_MSG)}`)));
+  links.push(data('ad-f-ship', 'ad-ship-submit', whenBad('page.form.invalid = true')));
   links.push(L('ad-f-ship', 'ad-ship-submit', 'navigate', 'ad-f-result', { value: whenOk, duration: 220 }));
+  links.push(L('ad-f-ship', 'ad-ship-submit', 'state', '', { value: whenBad('校验'), transition: 'none', duration: 0 }));
 
   // 06 完成页
   navTo('ad-f-result', 'orders');
@@ -1019,6 +1062,7 @@ function buildLinks(): Link[] {
 
   // 08 / 09 规范与组件
   links.push(L('ad-f-components', 'ad-empty-go', 'navigate', 'ad-f-orders'));
+  links.push(L('ad-f-components', 'ad-back-overview', 'navigate', 'ad-f-overview'));
   return links;
 }
 

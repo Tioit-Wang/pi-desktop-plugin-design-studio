@@ -62,7 +62,13 @@ function elEdit(els: ElementInfo[], id: string, next: string): Edit {
 
 function replaceIds(html: string, replacements: [id: string, next: string][]): string {
   const els = listElements(html);
-  return applyEdits(html, replacements.map(([id, next]) => elEdit(els, id, next)));
+  // 状态页是同一画布的变体（如「已发货」不再有审核 / 解除按钮），按实际存在的节点替换。
+  const edits: Edit[] = [];
+  for (const [id, next] of replacements) {
+    const el = els.find(item => item.id === id);
+    if (el) edits.push({ start: el.start, end: el.end, value: next });
+  }
+  return applyEdits(html, edits);
 }
 
 /**

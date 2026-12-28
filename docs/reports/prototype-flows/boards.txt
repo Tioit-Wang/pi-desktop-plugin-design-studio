@@ -1,0 +1,34 @@
+mobile mb-b-flow wires 14 expected 14 missing 0
+control overlaps mb-b-flow 0
+opened route groups mb-b-flow 4
+mobile mb-b-system wires 7 expected 7 missing 0
+control overlaps mb-b-system 0
+opened route groups mb-b-system 2
+mobile mb-b-kit wires 5 expected 5 missing 0
+control overlaps mb-b-kit 0
+opened route groups mb-b-kit 1
+admin ad-board-flow wires 41 expected 41 missing 0
+control overlaps ad-board-flow 0
+opened route groups ad-board-flow 5
+admin ad-board-sub wires 21 expected 21 missing 0
+control overlaps ad-board-sub 0
+opened route groups ad-board-sub 4
+admin ad-board-spec wires 2 expected 2 missing 0
+control overlaps ad-board-spec 0
+opened route groups ad-board-spec 1
+admin ad-board-kit wires 3 expected 3 missing 0
+control overlaps ad-board-kit 0
+opened route groups ad-board-kit 1
+landing lp-board-site wires 19 expected 19 missing 0
+control overlaps lp-board-site 0
+opened route groups lp-board-site 4
+landing lp-board-flow wires 4 expected 4 missing 0
+control overlaps lp-board-flow 0
+opened route groups lp-board-flow 1
+landing lp-board-spec wires 0 expected 0 missing 0
+control overlaps lp-board-spec 0
+opened route groups lp-board-spec 0
+landing lp-board-kits wires 3 expected 3 missing 0
+control overlaps lp-board-kits 0
+opened route groups lp-board-kits 1
+PASS 11 boards, 14 flows, device, restart, reverse selection, unchanged project files
