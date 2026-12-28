@@ -193,7 +193,7 @@ export function Studio({ controller: c }: { controller: StudioController }) {
       changed = true
       setBase(v?.base)
     })
-    const stopDock = bridge.on('view:placement', (v) => detach(v?.detached === true))
+    const stopDock = bridge.on('view:placement', (v) => detach(v?.placement === 'detached'))
     void host<{ base: string }>('app.getAppearance')
       .then((v) => {
         if (!changed) setBase(v.base)
@@ -472,11 +472,15 @@ function Workspace({
         <Icon icon={History} id="history" name="版本历史" run={() => open('history')} />
         <Icon icon={Search} name="搜索命令或画布" run={actions.find} />
         <Icon icon={SunMoon} name="切换工作台主题" run={theme} />
-        {bridge?.setViewDetached && (
+        {bridge && (
           <Icon
             icon={Monitor}
             name={detached ? '重新停靠' : '移出工作台'}
-            run={() => void bridge!.setViewDetached!(!detached).catch(c.fail)}
+            run={() =>
+              void bridge!
+                .invoke('view.setPlacement', { placement: detached ? 'docked' : 'detached' })
+                .catch(c.fail)
+            }
           />
         )}
         <ReferenceMenu controller={c} />

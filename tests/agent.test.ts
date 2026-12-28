@@ -24,9 +24,9 @@ function setup() {
       state.events.push(event); state.p=next;
     },render:req=>state.render(req)});
   const ref=(selection:Selection=cta,role='修改')=>tools.reference(state.p,selection,role,ctx);
-  const run=(name:string,args:Record<string,unknown>,context:{sessionId:string;turnId:string;agentId?:string;signal?:AbortSignal}=ctx)=>
+  const run=(name:string,args:Record<string,unknown>,context:{sessionId:string;turnId:string;agentId?:string;agentRole?:string;signal?:AbortSignal}=ctx)=>
     tools.execute('design_'+name,args,context) as Promise<Record<string,unknown>>;
-  const edit=(ref:string,operations:unknown[],requestId='edit',revision=0,agentId='ui')=>run('edit',{ref,operations,requestId,revision},{...ctx,agentId});
+  const edit=(ref:string,operations:unknown[],requestId='edit',revision=0,role='ui')=>run('edit',{ref,operations,requestId,revision},role==='main'?ctx:{...ctx,agentId:role+'-instance',agentRole:role});
   const manual=(fn:(draft:Project)=>void)=>{state.p=applyChange(state.p,fn);};
   const html=(id='home')=>getFrame(state.p,id)!.html;
   return {state,tools,ref,run,edit,manual,html};
@@ -57,7 +57,7 @@ test('DS-27/29 规范缺省和实时读取；角色权限与只读引用独立�
   for(const role of ['参考','约束','说明','未知']) await assert.rejects(edit(ref(cta,role),[patch('x')]),/授权/);
   for(const agent of ['review','ux','system','component','unknown']) await assert.rejects(edit(r,[patch('x')],'bad',1,agent),/授权/);
   const system=ref(board,'修改规范');
-  await run('system',{ref:system,revision:1,requestId:'token',action:'token',key:'primary',value:'#112233'},{...ctx,agentId:'system'});
+  await run('system',{ref:system,revision:1,requestId:'token',action:'token',key:'primary',value:'#112233'},{...ctx,agentId:'system-instance',agentRole:'system'});
   await assert.rejects(run('system',{ref:system,revision:2,requestId:'replace',action:'token',key:'primary',value:'#112244'}),/新增/);
   await run('system',{ref:system,revision:2,requestId:'docs',action:'append',text:'辅助色'});
   assert.match(String((await run('query',{ref:r,action:'design'})).text),/辅助色/);
@@ -84,10 +84,10 @@ test('DS-28/30 批建、最小编辑、改版保留原稿，重试幂等且活�
 
 test('DS-28 组件提取、实例插入与原型入口和跳转在同一工程生效',async()=>{
   const {tools,ref,run,state,html}=setup(); tools.started(ctx); const r=ref(board);
-  const a=await run('component',{ref:r,revision:0,requestId:'extract',action:'extract',frameId:'home',elementId:'cta',name:'操作按钮'},{...ctx,agentId:'component'});
+  const a=await run('component',{ref:r,revision:0,requestId:'extract',action:'extract',frameId:'home',elementId:'cta',name:'操作按钮'},{...ctx,agentId:'component-instance',agentRole:'component'});
   await run('component',{ref:r,revision:1,requestId:'reuse',action:'insert',frameId:'detail',componentId:(a.created as string[])[0]});
   assert.match(html('detail'),/data-ds-component/);
-  await run('prototype',{ref:r,revision:2,requestId:'link',action:'link',frameId:'home',elementId:'cta',to:'detail'},{...ctx,agentId:'ux'});
+  await run('prototype',{ref:r,revision:2,requestId:'link',action:'link',frameId:'home',elementId:'cta',to:'detail'},{...ctx,agentId:'ux-instance',agentRole:'ux'});
   await run('prototype',{ref:r,revision:3,requestId:'flow',action:'flow',frameId:'home',name:'查看路线'});
   assert.equal(state.p.links[0].to,'detail'); assert.equal(state.p.flows[0].start,'home');
   assert.equal((await run('query',{ref:r,action:'prototype'})).total,2);

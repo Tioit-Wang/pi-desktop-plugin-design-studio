@@ -52,7 +52,7 @@ test('同轮 main 与 ui 可以独立使用相同请求号，不串回执且共�
   const a = ref(), b = ref(title);
   start([a, b]);
   const main = await write(a, patch('开始'));
-  const child = await write(b, patch('山间', 'title'), { ...first, agentId: 'ui' });
+  const child = await write(b, patch('山间', 'title'), { ...first, agentId: 'ui-instance', agentRole: 'ui' });
   assert.deepEqual([main.revision, child.revision], [1, 2]);
   assert.equal(child.groupId, main.groupId);
   assert.deepEqual(state.saves.map(s => [s.agent, s.elementId]), [['main', 'go'], ['ui', 'title']]);
@@ -60,7 +60,7 @@ test('同轮 main 与 ui 可以独立使用相同请求号，不串回执且共�
 
 test('ui 不可代替 ux 添加跳转；失败不消耗本角色请求号', async () => {
   const { ref, start, run, state } = fixture();
-  const token = ref(board), ui = { ...first, agentId: 'ui' };
+  const token = ref(board), ui = { ...first, agentId: 'ui-instance', agentRole: 'ui' };
   start([token]);
   const args = { ref: token, revision: 0, requestId: 'ui1' };
   await assert.rejects(run('prototype', { ...args, action: 'link', frameId: 'home', to: 'detail' }, ui), denied);
@@ -219,7 +219,7 @@ test('撤销成功后原请求可重放但不能换请求号二次撤销；ui �
   const grant = ref();
   start([grant], second);
   const args = { ref: grant, groupId, revision: 1, requestId: 'undo' };
-  await assert.rejects(run('undo', args, { ...second, agentId: 'ui' }), denied);
+  await assert.rejects(run('undo', args, { ...second, agentId: 'ui-instance', agentRole: 'ui' }), denied);
   const receipt = await run('undo', args, second);
   assert.deepEqual(await run('undo', args, second), receipt);
   await assert.rejects(run('undo', { ...args, requestId: 'again', revision: 2 }, second), denied);
@@ -244,4 +244,45 @@ test('同一画布的两个引用不会共享改版后扩展的画布访问范�
   assert.deepEqual((await query(owner)).frameIds, ['home', frameId]);
   assert.deepEqual((await query(other)).frameIds, ['home']);
   await assert.rejects(run('query', { ref: other, action: 'source', frameId }), denied);
+});
+
+test('有实例 ID 无角色的委派不按主代理授权，只读仍可用', async () => {
+  const { ref, start, write, run, state, query } = fixture();
+  const token = ref(board);
+  start([token]);
+  const worker = { ...first, agentId: 'worker-1' };
+  for (const context of [worker, { ...first, agentId: 'main' }, { ...first, agentId: 'worker-2', agentRole: '' },
+    { ...worker, agentRole: 'main' }, { ...first, agentRole: 'ui' }]) {
+    await assert.rejects(write(token, patch('越权'), context), denied);
+    await assert.rejects(run('frames', { ref: token, revision: 0, requestId: 'batch', frames: [{ name: '越权' }] }, context), denied);
+  }
+  assert.equal(state.saves.length, 0);
+  assert.equal((await query(token, 'scope', worker)).revision, 0);
+});
+
+test('角色授权使用可信 agentRole 而不是实例 ID', async () => {
+  const { ref, start, write, run, state } = fixture();
+  const token = ref(board);
+  start([token]);
+  const ux = { ...first, agentId: 'ui', agentRole: 'ux' };
+  await assert.rejects(write(token, patch('越权'), ux), denied);
+  assert.equal(state.saves.length, 0);
+  await run('prototype', { ref: token, revision: 0, requestId: 'flow', action: 'flow', frameId: 'home', name: '路径' }, ux);
+  assert.equal(state.p.flows.length, 1);
+});
+
+test('同角色不同实例按实例 ID 去重，同一实例重放仍幂等', async () => {
+  const { ref, start, write, state } = fixture();
+  const token = ref(board);
+  start([token]);
+  const firstUi = { ...first, agentId: 'ui-a', agentRole: 'ui' };
+  const secondUi = { ...first, agentId: 'ui-b', agentRole: 'ui' };
+  const one = await write(token, patch('甲'), firstUi, 'shared', 0);
+  const two = await write(token, patch('乙', 'title'), secondUi, 'shared', 1);
+  assert.deepEqual(state.saves.map(s => [s.agent, s.elementId]), [['ui', 'go'], ['ui', 'title']]);
+  assert.equal(state.saves.length, 2);
+  assert.equal(two.revision, (one.revision as number) + 1);
+  assert.deepEqual(await write(token, patch('甲'), firstUi, 'shared', 0), one);
+  assert.equal(state.saves.length, 2);
+  await assert.rejects(write(token, patch('丙'), firstUi, 'shared', 2), /requestId/);
 });

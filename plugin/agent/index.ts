@@ -110,9 +110,15 @@ export function createTools(api:Api) {
   }
   async function invoke(name:string,args:Args,ctx:Context,t:Turn,r:Ref) {
     const p=check(t,r,ctx), s=r.scope;
-    const agent=ctx.agentId||'main';
+    // agentId identifies one delegated instance; agentRole is its trusted role.
+    // A delegated caller without a role is not the main agent.
+    const instance=ctx.agentId??null;
+    const role=ctx.agentRole;
+    const main=instance===null && role===undefined;
+    const actor=role||instance||'main';
     const read=name==='design_query'||name==='design_render';
-    requireThat(read || (s.write && (agent==='main' || (Object.hasOwn(roleTools,agent) && roleTools[agent].includes(name)))),denied);
+    const delegated=!!instance && !!role && Object.hasOwn(roleTools,role) && roleTools[role].includes(name);
+    requireThat(read || (s.write && (main || delegated)),denied);
     if(r.pinned)requireThat(name==='design_query',denied);
     const candidates=available(t,p,s);
     if(read) {
@@ -122,7 +128,7 @@ export function createTools(api:Api) {
       remember(t,p);
       return structuredClone({revision:p.revision,...data});
     }
-    const signature=JSON.stringify([name,args]), request=JSON.stringify([agent,args.requestId]);
+    const signature=JSON.stringify([name,args]), request=JSON.stringify([instance,args.requestId]);
     const previous=t.requests.get(request);
     if(previous) {
       requireThat(previous.signature===signature,'requestId 已用于其他请求');
@@ -152,7 +158,7 @@ export function createTools(api:Api) {
       if(other?.projectId===p.id && !other.scope.write) preserveReference(p,next,other.scope);
     }
     requireThat(check(t,r,ctx).revision===p.revision,conflict);
-    const activity:Activity={projectId:p.id,agent,frameId:effect.frameId,elementId:effect.elementId,action:effect.action,time:lastTime=Math.max(lastTime+1,Date.now())};
+    const activity:Activity={projectId:p.id,agent:actor,frameId:effect.frameId,elementId:effect.elementId,action:effect.action,time:lastTime=Math.max(lastTime+1,Date.now())};
     const group=t.groups.get(p.id)??{id:uid('turn'),session:t.session,projectId:p.id,entries:[],closed:false,undone:false};
     const label=`AI · ${effect.action} · ${undone?.id??group.id}`;
     const before=structuredClone(p), after=structuredClone(next);
@@ -163,7 +169,7 @@ export function createTools(api:Api) {
     else {
       if(!t.groups.has(p.id)) { groups.push(group); t.groups.set(p.id,group); }
       group.closed=t.closed;
-      group.entries.push({before,after,label,at:activity.time,actor:agent,scope:structuredClone(s),effect:structuredClone(effect)});
+      group.entries.push({before,after,label,at:activity.time,actor,scope:structuredClone(s),effect:structuredClone(effect)});
       if(groups.length>32) { const i=groups.findIndex(g=>g.closed); if(i>=0) groups.splice(i,1); }
       if(name==='design_redesign' && s.frames.length) s.frames.push(...effect.created);
     }

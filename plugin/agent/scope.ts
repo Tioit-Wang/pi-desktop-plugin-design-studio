@@ -2,7 +2,7 @@ import { listElements, type ElementInfo } from '../../src/document';
 import type { Frame, Project, Selection } from '../../src/model';
 import { requireThat } from './schema';
 
-export type Context = {sessionId?:string;turnId?:string;agentId?:string;signal?:AbortSignal};
+export type Context = {sessionId?:string;turnId?:string;agentId?:string;agentRole?:string;signal?:AbortSignal};
 export type Scope = {boardId:string;frames:string[];elements:string[];itemId?:string;system:boolean;role:string;write:boolean};
 export const denied = '目标不在本次授权范围，请重新引用具体对象';
 export const stale = '引用已过期、失效或未授权，请从设计工坊重新引用';

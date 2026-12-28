@@ -39,15 +39,18 @@ function packages(input, root) {
       '0.1.0': '41abaa61c0a0c569fa6aa92cd04b468d18dc01fad8d5100a2a246cba62c216de',
       '0.2.0': '120ce0cec92ddfdb2065f81bf36e58c34dab96bcf23aa2175c04cd32b0d14b34',
       '0.2.1': '7ac655e02e4df667a542e9f91cd316633a2278d75ab3468694ec88fa83922ce7',
+      '0.2.2': '164fb6eef97332a0a19e1019335ad5c7cc5a37e62cffeae9c08bb8179bd7faa9',
     };
     assert.equal(digest(oldBytes), archived[previous.version]);
-  }
-  if (!simulated && ['0.1.0','0.2.0'].includes(previous.version)) {
     const [studio, library] = expected.contributes.views;
-    assert.equal(studio.wideSplit, true);
+    assert.equal(studio.layout, 'wideSplit');
+    assert.equal(studio.wideSplit, undefined);
     assert.equal(library.dockTarget, studio.id);
-    delete studio.wideSplit;
-    delete library.dockTarget;
+    delete studio.layout;
+    if (['0.1.0','0.2.0'].includes(previous.version)) delete library.dockTarget;
+    else studio.wideSplit = true;
+    // Archived packages predate the 0.2.3 marketplace metadata wording.
+    expected.i18n = previous.i18n;
   }
   assert.deepEqual(previous, expected);
   const pack = join(root, 'final.piplug');

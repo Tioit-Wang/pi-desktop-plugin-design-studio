@@ -22,7 +22,7 @@
   "ui": {"panel":"views/presentation.html","title":{"en":"Design Studio","zh-CN":"设计工坊"},"width":1360,"height":880},
   "contributes": {
     "views": [
-      {"id":"studio","title":{"en":"Design Studio","zh-CN":"设计工坊"},"icon":"palette","entry":"views/index.html","wideSplit":true,"order":6},
+      {"id":"studio","title":{"en":"Design Studio","zh-CN":"设计工坊"},"icon":"palette","entry":"views/index.html","layout":"wideSplit","order":6},
       {"id":"library","title":{"en":"Design Studio","zh-CN":"设计工坊"},"icon":"palette","entry":"views/start.html","placement":"sidebar","dockTarget":"studio","order":6}
     ],
     "commands":[{"id":"designStudio.open","title":"设计工坊：打开","category":"Design","keywords":["design","studio","画板","设计工坊"]}]

@@ -33,8 +33,10 @@ test('DS-01: stable plugin identity, entry points and least-privilege grants', (
   const { views, commands } = source.contributes
   assert.deepEqual(views.map((v:{id:string;placement?:string}) => [v.id,v.placement ?? 'workPanel']),
     [['studio','workPanel'],['library','sidebar']])
-  assert.equal(views[0].wideSplit, true)
+  assert.equal(views[0].layout, 'wideSplit')
+  assert.equal(views[0].wideSplit, undefined)
   assert.equal(views[1].dockTarget, views[0].id)
+  assert.equal(views[1].layout, undefined)
   assert.equal(views[1].wideSplit, undefined)
   assert.deepEqual([source.main,source.renderer,views[0].entry,views[1].entry,source.ui.panel],entries)
   assert.deepEqual(commands.map((c:{id:string})=>c.id),['designStudio.open'])
