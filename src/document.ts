@@ -19,13 +19,15 @@ export function validateHtml(source:string):string[] {
     return tree.errors
   } catch (err) { return [String(err)] }
 }
-function assign(html:string, tree:SourceIndex, reserved = new Set<string>(), clone = false) {
-  const edits:Edit[] = [...tree.duplicateIds], replacements = new Map<string,string>()
+function assign(html:string, tree:SourceIndex, reserved = new Set<string>(), cloneIds?:Map<string,string>) {
+  const edits:Edit[] = [...tree.duplicateIds], replacements = cloneIds ?? new Map<string,string>()
   const used = new Set(reserved), original = new Set(tree.byId.keys())
   for (const e of tree.elements) {
     let id = e.id
-    if (clone || !/^[\w-]+$/.test(id) || used.has(id)) {
-      do { id = `el-${crypto.randomUUID().slice(0,12)}` } while (used.has(id) || original.has(id))
+    if (cloneIds || !/^[\w-]+$/.test(id) || used.has(id)) {
+      const shared = cloneIds?.get(id)
+      if (shared && !used.has(shared)) id = shared
+      else do { id = `el-${crypto.randomUUID().slice(0,12)}` } while (used.has(id) || original.has(id))
       edits.push(...attribute(html,e,idAttr,id))
       if (e.id && (!used.has(e.id) || reserved.has(e.id)) && !replacements.has(e.id)) replacements.set(e.id,id)
     }
@@ -46,7 +48,7 @@ function assign(html:string, tree:SourceIndex, reserved = new Set<string>(), clo
   return splice(html,edits)
 }
 export function normalizeHtml(html:string) { return assign(html,checked(html)) }
-export function cloneHtml(html:string) { return assign(html,checked(html),new Set(),true) }
+export function cloneHtml(html:string, ids = new Map<string,string>()) { return assign(html,checked(html),new Set(),ids) }
 export function listElements(html:string):ElementInfo[] {
   return index(html).elements.map(e=>{
     const {attrs,id,depth,loc,node} = e, text = e.text.trim()

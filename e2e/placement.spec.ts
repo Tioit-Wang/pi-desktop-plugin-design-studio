@@ -58,14 +58,14 @@ test('DS-02/21 移出和停靠由可信点击直接调用 view.setPlacement 并�
   const callsDuringClick = () => page.evaluate(() =>
     (window as unknown as { __placement: { duringClick?: number } }).__placement.duringClick)
 
-  const detach = page.getByRole('button', { name: '移出工作台', exact: true })
+  const detach = page.getByRole('button', { name: '移出为独立窗口', exact: true })
   await expect(detach).toBeVisible()
   await duringClick()
   await detach.click()
   expect(await callsDuringClick()).toBe(1)
   await expect.poll(placementCalls).toEqual([{ placement: 'detached' }])
   await emit('detached')
-  const dock = page.getByRole('button', { name: '重新停靠', exact: true })
+  const dock = page.getByRole('button', { name: '停靠回工作面板', exact: true })
   await expect(dock).toBeVisible()
   await duringClick()
   await dock.click()

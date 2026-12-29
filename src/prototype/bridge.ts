@@ -59,7 +59,10 @@ export function bridge(channel:string, frame:string, rules:ReturnType<typeof eng
     if(e.source!==parent || !msg || msg.channel!==channel || msg.frame!==frame) return
     if(msg.scroll) all(document,'[data-ds-id]').find(n=>n.dataset.dsId===msg.scroll)?.scrollIntoView({behavior:'smooth'})
     if(msg.context) render(msg.context)
-    if(msg.handlers) handlers=msg.handlers
+    if(msg.handlers) {
+      handlers=msg.handlers
+      requestAnimationFrame(()=>send({trigger:'configured',ids:[]}))
+    }
     if(msg.smart && msg.duration>0) {
       let matched=false
       for(const el of all(document,'[data-ds-id]').slice(0,200)) {

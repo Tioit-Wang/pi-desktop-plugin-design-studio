@@ -25,9 +25,9 @@ export function connect(c:StudioController){
   async function capture({id,request:r}:Render){
     try{
       const p=c.current?.project
-      if(!p||p.id!==r.projectId||p.revision!==r.revision)throw Error('当前画布不可见或已更新')
+      if(!p||c.current?.detached||p.id!==r.projectId||p.revision!==r.revision)throw Error('当前画布不可见或已更新')
       const result=await captureProject(p,r.frameId,r.scale,r.elementId,true,r.crop)
-      if(c.current?.project!==p)throw Error('版本已更新')
+      if(c.current?.project!==p||c.current.detached)throw Error('版本已更新')
       await host('design.rendered',{id,result})
     }catch{await host('design.rendered',{id,error:true})}
   }
@@ -41,5 +41,5 @@ export function connect(c:StudioController){
     finally{if(!disposed)timer=window.setTimeout(updates,document.hidden?1200:280)}
   }
   void updates()
-  window.addEventListener('pagehide',()=>{disposed=true;clearTimeout(timer);if(c.current?.pending)void c.save().catch(c.fail)},{once:true})
+  window.addEventListener('pagehide',()=>{disposed=true;clearTimeout(timer);if(c.current?.pending&&!c.current.detached)void c.save().catch(c.fail)},{once:true})
 }

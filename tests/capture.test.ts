@@ -77,7 +77,8 @@ test('capture uses visible pixels, tiles a script-free sandbox and cleans up on 
       iframe.style.cssText='display:block;border:none;width:160px;height:100px'
       iframe.sandbox.add('allow-scripts')
       const ready = new Promise<void>(resolve=>window.addEventListener('message',e=>{if(e.source===iframe.contentWindow)resolve()}))
-      iframe.srcdoc=`<body style="margin:0;height:200px"><div style="position:absolute;left:110px;top:60px;width:30px;height:20px;background:yellow"></div><script>scrollTo(0,30);const {x,y,width,height}=document.querySelector('div').getBoundingClientRect();parent.postMessage({channel:${JSON.stringify(crypto.randomUUID())},frameId:${JSON.stringify(frame.id)},type:'inspect',scroll:[['',scrollX,scrollY]],issues:[],elementId:'box',rect:{x,y,width,height}},'*')</script>`
+      // Read the sandbox geometry after its first layout, not during parsing.
+      iframe.srcdoc=`<body style="margin:0;height:200px"><div style="position:absolute;left:110px;top:60px;width:30px;height:20px;background:yellow"></div><script>requestAnimationFrame(()=>{scrollTo(0,30);const {x,y,width,height}=document.querySelector('div').getBoundingClientRect();parent.postMessage({channel:${JSON.stringify(crypto.randomUUID())},frameId:${JSON.stringify(frame.id)},type:'inspect',scroll:[['',scrollX,scrollY]],issues:[],elementId:'box',rect:{x,y,width,height}},'*')})</script>`
       art.append(iframe);document.body.append(art);await ready
       const live = await capture(project,frame.id,1,'box',true)
       const cover = document.createElement('div')

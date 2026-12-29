@@ -1,4 +1,5 @@
 import { makeBoard, makeFrame, type Board, type ComponentDef, type Frame, type Project } from '../model';
+import { authorData, isPublishedBundle, setAuthorData } from '../prototype/data';
 import { closure, defaults, insertInstance } from './instances';
 
 export const local = '项目组件';
@@ -57,11 +58,11 @@ export function unpack(p: Project, bundle: Bundle) {
 const session = new Map<string,Bundle[]>();
 export function publish(p: Project, id: string) {
   const bundle = pack(p,id);
-  p.data.dsPublished = [...published(p).filter(b => b.root !== id), bundle];
+  setAuthorData(p,'dsPublished',[...published(p).filter(b => b.root !== id), bundle]);
 }
 function published(p: Project) {
-  const data = p.data.dsPublished;
-  return Array.isArray(data) ? data.filter((b): b is Bundle => b && Array.isArray(b.components) && b.components.some((c: ComponentDef) => c?.id === b.root && typeof c.name === 'string' && typeof c.html === 'string') && Array.isArray(b.assets) && b.tokens && typeof b.tokens === 'object') : [];
+  const data = authorData(p,'dsPublished');
+  return Array.isArray(data) ? data.filter(isPublishedBundle) : [];
 }
 export function globalBundles(project: Project) {
   const entries = published(project);

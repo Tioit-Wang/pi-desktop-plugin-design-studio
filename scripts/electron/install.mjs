@@ -51,6 +51,8 @@ function packages(input, root) {
     else studio.wideSplit = true;
     // Archived packages predate the 0.2.3 marketplace metadata wording.
     expected.i18n = previous.i18n;
+    assert.equal(current.engines.piDesktop, '>=0.26.0');
+    expected.engines = { piDesktop: '>=0.25.0-beta.5' };
   }
   assert.deepEqual(previous, expected);
   const pack = join(root, 'final.piplug');

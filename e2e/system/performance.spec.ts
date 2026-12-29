@@ -3,7 +3,8 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { arch, cpus, platform, release, totalmem } from 'node:os';
 import { join } from 'node:path';
 import { benchmarkSizes } from '../../scripts/bench/fixtures';
-import { compareTargets, frameStats, invalidations, latency } from '../../scripts/bench/stats';
+import { compareTargets, performanceVerdict, invalidations, latency } from '../../scripts/bench/stats';
+import { motion } from '../../scripts/bench/motion';
 
 // npm run e2e -- e2e/system/performance.spec.ts --workers=1 --trace=off
 // Chrome/Vite development run. No app globals, storage overrides or synthetic DOM events.
@@ -79,37 +80,6 @@ async function editSamples(page: Page) {
   return { raw, selectionMs: latency(raw.selection), propertyMs: latency(raw.property), iframeLoads: invalidations(raw.loads, 'bench-0') };
 }
 
-async function motion(page: Page, cdp: CDPSession, zoom: boolean) {
-  const box = (await stage(page).boundingBox())!;
-  const probe = await stage(page).evaluateHandle(root => {
-    const world = root.querySelector<HTMLElement>('.dsb-world')!;
-    const frames: number[] = [], changes: number[] = [];
-    const initialZoom = root.getAttribute('data-zoom');
-    let previous = world.style.transform, zoomChanged = false, raf = 0;
-    function sample(t: number) {
-      frames.push(t);
-      if (root.getAttribute('data-zoom') !== initialZoom) zoomChanged = true;
-      if (world.style.transform !== previous) { changes.push(t); previous = world.style.transform; }
-      raf = requestAnimationFrame(sample);
-    }
-    raf = requestAnimationFrame(sample);
-    return () => { cancelAnimationFrame(raf); return { frames, changes, initialZoom, zoomChanged, endZoom: root.getAttribute('data-zoom') }; };
-  });
-  // Real Chromium wheel input with a fixed path. CDP carries Ctrl explicitly for zoom.
-  for (let i = 0; i < 90; i++) {
-    const direction = i < 45 ? 1 : -1;
-    await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: box.x + 65, y: box.y + 140,
-      modifiers: zoom ? 2 : 0, deltaX: zoom ? 0 : direction * 18, deltaY: zoom ? direction * 4 : 0 });
-  }
-  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))));
-  const raw = await probe.evaluate(stop => stop());
-  await probe.dispose();
-  expect(raw.changes.length).toBeGreaterThan(2);
-  expect(raw.zoomChanged).toBe(zoom);
-  const active = raw.frames.filter(t => t >= raw.changes[0] && t <= raw.changes.at(-1)!);
-  return { raw, raf: frameStats(active), rendered: frameStats(raw.changes) };
-}
-
 async function memory(page: Page, cdp: CDPSession, phase: string) {
   const { usedSize } = await cdp.send('Runtime.getHeapUsage');
   const dom = await cdp.send('Memory.getDOMCounters');
@@ -124,7 +94,8 @@ for (const count of benchmarkSizes) test(`DS-49 真实画板性能 ${count} 画�
     environment: { os: `${platform()} ${release()} ${arch()}`, cpu: cpus()[0]?.model, logicalCpus: cpus().length,
       ramBytes: totalmem(), browser: browser.version(), node: process.version, build: 'Vite dev', workers: info.config.workers,
       viewport: page.viewportSize(), trace: info.project.use.trace, repeat: info.repeatEachIndex },
-    method: 'Fresh context navigation then same-context reopen to first iframe heading + layer + RAF; not process startup. Selection: pointerdown to inspector RAF. Property: Ctrl+Enter to iframe load + RAF, text verified. FPS: distinct board transforms between first/last changes (RAF also reported). Memory: sampled main renderer JS heap, GC after Home; not RSS. 10/50 ordinary, 100/300 complex.' };
+    complete: false, strict: process.env.DS49_STRICT === '1',
+    method: 'Fresh context navigation then same-context reopen to first iframe heading + layer + RAF; not process startup. Selection: pointerdown to inspector RAF. Property: Ctrl+Enter to iframe load + RAF, text verified. FPS: changed transforms over wheel delivery through final response; see docs/performance.md. Memory: sampled main renderer JS heap, GC after Home; not RSS. 10/50 ordinary, 100/300 complex.' };
   try {
     const coldMs = await open(page, count);
     report.coldMs = coldMs;
@@ -136,9 +107,9 @@ for (const count of benchmarkSizes) test(`DS-49 真实画板性能 ${count} 画�
     const locate = stage(page).getByTitle('定位选区', { exact: true });
     await locate.click();
     await expect(heading(page)).toBeInViewport();
-    const pan = await motion(page, cdp, false);
+    const pan = await motion(page, cdp, false, count);
     report.pan = pan;
-    const zoom = await motion(page, cdp, true);
+    const zoom = await motion(page, cdp, true, count);
     report.zoom = zoom;
     samples.push(await memory(page, cdp, 'motion'));
     const edits = await editSamples(page);
@@ -147,7 +118,10 @@ for (const count of benchmarkSizes) test(`DS-49 真实画板性能 ${count} 画�
     const comparison = compareTargets(count, { coldMs, warmMs, selectionP95Ms: edits.selectionMs.p95,
       propertyP95Ms: edits.propertyMs.p95, panFps: pan.rendered.fps, zoomFps: zoom.rendered.fps });
     report.comparison = comparison;
-    console.log(`DS-49 ${count}`, JSON.stringify(comparison));
+    const performance = performanceVerdict(comparison, pan, zoom);
+    report.performance = performance;
+    console.log(`DS-49 ${count}`, JSON.stringify({ ...comparison, performance }));
+    info.annotations.push({ type: 'performance', description: JSON.stringify(performance) });
     if (comparison.misses.length) info.annotations.push({ type: 'performance-miss', description: comparison.misses.join(', ') });
     const last = count - 1;
     await page.getByTestId(`layer-frame-bench-${last}`).click();
@@ -169,6 +143,7 @@ for (const count of benchmarkSizes) test(`DS-49 真实画板性能 ${count} 画�
     }
     report.sampledPeakHeapBytes = Math.max(...samples.map(s => s.heapBytes));
     report.complete = true;
+    if (report.strict) expect(performance.status, JSON.stringify(performance)).toBe('pass');
   } finally {
     const dir = join(process.env.PI_SCRATCH_DIR || 'test-results', 'studio-bench');
     await mkdir(dir, { recursive: true });

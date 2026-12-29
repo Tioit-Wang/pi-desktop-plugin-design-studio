@@ -1,3 +1,4 @@
+import { isDeepStrictEqual } from 'node:util';
 import { applyChange, diffProjects, mergeProjects } from '../../src/core';
 import { undoEntry, type HistoryEntry } from '../../src/core/history';
 import { listElements } from '../../src/document';
@@ -5,12 +6,12 @@ import { framesOf, getFrame, uid, type Activity, type Project, type Selection } 
 import { change, type Effect } from './change';
 import { query, visual } from './query';
 import { checkArgs, requireThat, UserError, type Args } from './schema';
-import { board, covers, denied, locked, preserveReference, protectedNode, selectionScope, stale, type Context, type Scope } from './scope';
+import { board, covers, denied, locked, preserveReference, protectedNode, scopeGeneration, selectionScope, stale, type Context, type Scope } from './scope';
 export { toolDefinitions } from './schema';
 
 type Api={list:()=>Project[];selection:()=>({projectId:string}&Selection)|undefined;
-  save:(project:Project,label:string,activity:Activity)=>Promise<void>;render:(request:Args)=>Promise<unknown>};
-type Ref={projectId:string;revision:number;updatedAt:number;scope:Scope;expires:number;sessionId?:string;turn?:Turn;pinned?:Project};
+  save:(project:Project,label:string,activity:Activity,base:Project)=>Promise<void>;render:(request:Args)=>Promise<unknown>};
+type Ref={projectId:string;revision:number;updatedAt:number;scope:Scope;expires:number;sessionId?:string;turn?:Turn;pinned?:Project;generation?:string};
 type Entry=HistoryEntry & {scope:Scope;effect:Effect};
 type Group={id:string;session:string;projectId:string;entries:Entry[];closed:boolean;undone:boolean};
 type Turn={session:string;groups:Map<string,Group>;snapshots:Map<string,Project[]>;issued:Set<string>;
@@ -38,6 +39,15 @@ function remember(turn:Turn,p:Project) {
   const snapshots=turn.snapshots.get(p.id)??[];
   if(!snapshots.some(v=>v.revision===p.revision)) snapshots.push(structuredClone(p));
   turn.snapshots.set(p.id,snapshots.slice(-12));
+}
+// External editors can replace HTML without advancing either manifest clock.
+// Compare the actual draft target, not unrelated pages or the OS timestamp.
+function matches(r:Ref,p:Project) {
+  if(r.pinned) return true;
+  if(p.revision!==r.revision || p.updatedAt!==r.updatedAt) return false;
+  if(!r.scope.write) return true;
+  try { return r.generation===scopeGeneration(p,r.scope); }
+  catch { return false; }
 }
 function undo(current:Project,g:Group) {
   let restored=current;
@@ -71,7 +81,8 @@ export function createTools(api:Api) {
     for(const [k,r] of refs) if(r.expires<=Date.now()) refs.delete(k);
     if(refs.size>=2048) refs.delete(refs.keys().next().value!);
     const pinned=role==='开发交付'?structuredClone(p):undefined;
-    refs.set(ref,{projectId:p.id,revision:p.revision,updatedAt:p.updatedAt,scope,pinned,sessionId:ctx?.sessionId,expires:Date.now()+30*60*1000});
+    const generation=scope.write?scopeGeneration(p,scope):undefined;
+    refs.set(ref,{projectId:p.id,revision:p.revision,updatedAt:p.updatedAt,scope,pinned,generation,sessionId:ctx?.sessionId,expires:Date.now()+30*60*1000});
     return ref;
   }
   function started(ctx:Context & {references?:string[]}) {
@@ -83,7 +94,7 @@ export function createTools(api:Api) {
       const r=refs.get(id);
       if(!r || r.turn || r.expires<=Date.now() || (r.sessionId && r.sessionId!==ctx.sessionId)) continue;
       const p=api.list().find(p=>p.id===r.projectId && !p.archived);
-      if(!p || (!r.pinned && (p.revision!==r.revision || p.updatedAt!==r.updatedAt))) { refs.delete(id); continue; }
+      if(!p || !matches(r,p)) { refs.delete(id); continue; }
       r.turn=turn; turn.issued.add(id); remember(turn,p);
     }
   }
@@ -109,7 +120,7 @@ export function createTools(api:Api) {
       g.entries.every(e=>grants.some(r=>r && covers(r.scope,e.scope))));
   }
   async function invoke(name:string,args:Args,ctx:Context,t:Turn,r:Ref) {
-    const p=check(t,r,ctx), s=r.scope;
+    const p=structuredClone(check(t,r,ctx)), s=r.scope;
     // agentId identifies one delegated instance; agentRole is its trusted role.
     // A delegated caller without a role is not the main agent.
     const instance=ctx.agentId??null;
@@ -124,8 +135,8 @@ export function createTools(api:Api) {
     if(read) {
       const data=name==='design_query'?query(p,s,args,candidates.map(g=>({groupId:g.id,count:g.entries.length,at:g.entries.at(-1)!.at})))
         :await visual(p,s,args,api.render);
-      requireThat(check(t,r,ctx).revision===p.revision,conflict);
-      remember(t,p);
+      requireThat(isDeepStrictEqual(check(t,r,ctx),p),conflict);
+      if(!r.pinned) remember(t,p);
       return structuredClone({revision:p.revision,...data});
     }
     const signature=JSON.stringify([name,args]), request=JSON.stringify([instance,args.requestId]);
@@ -145,10 +156,11 @@ export function createTools(api:Api) {
       effect={...undone.entries[0].effect,action:'撤销 AI 整轮',created:[]};
     } else {
       next=applyChange(base,draft=>{effect=change(draft,s,name,args);});
-      if(base.revision!==p.revision) {
+      if(!isDeepStrictEqual(base,p)) {
         const merged=mergeProjects(base,p,next);
         requireThat(!merged.conflicts.length,conflict);
         next=merged.project;
+        next.revision=p.revision+1;
       }
     }
     requireThat(diffProjects(p,next).length,'内容未发生变化');
@@ -157,14 +169,14 @@ export function createTools(api:Api) {
       const other=refs.get(id);
       if(other?.projectId===p.id && !other.scope.write) preserveReference(p,next,other.scope);
     }
-    requireThat(check(t,r,ctx).revision===p.revision,conflict);
+    requireThat(isDeepStrictEqual(check(t,r,ctx),p),conflict);
     const activity:Activity={projectId:p.id,agent:actor,frameId:effect.frameId,elementId:effect.elementId,action:effect.action,time:lastTime=Math.max(lastTime+1,Date.now())};
     const group=t.groups.get(p.id)??{id:uid('turn'),session:t.session,projectId:p.id,entries:[],closed:false,undone:false};
     const label=`AI · ${effect.action} · ${undone?.id??group.id}`;
     const before=structuredClone(p), after=structuredClone(next);
-    // save must CAS against next.revision-1 and publish the new list atomically.
+    // Compare against the exact observed content, never a later verify() result.
     // Once accepted, cancellation stops future work; it never rolls a save back.
-    try { await api.save(next,label,activity); } catch { throw new UserError('保存失败或版本冲突，请核对工程后重试'); }
+    try { await api.save(next,label,activity,before); } catch { throw new UserError('保存失败或版本冲突，请核对工程后重试'); }
     if(undone) undone.undone=true;
     else {
       if(!t.groups.has(p.id)) { groups.push(group); t.groups.set(p.id,group); }
@@ -187,9 +199,9 @@ export function createTools(api:Api) {
       const live=current(r.projectId), p=r.pinned??live;
       if(!r.turn) {
         const snapshot=t.snapshots.get(p.id)?.find(v=>v.revision===r.revision && v.updatedAt===r.updatedAt);
-        requireThat(snapshot || (p.revision===r.revision && p.updatedAt===r.updatedAt),stale);
+        requireThat(matches(r,snapshot??p),stale);
         r.turn=t; t.issued.add(id);
-        if(!snapshot) remember(t,p);
+        if(!snapshot) remember(t,live);
       }
       check(t,r,ctx);
       if(name==='design_query'||name==='design_render') return await invoke(name,args,ctx,t,r);

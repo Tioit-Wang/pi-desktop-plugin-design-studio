@@ -30,6 +30,6 @@
   "permissions":["ui.view","ui.panel","agent.expert","agent.tool.register","session.observe","renderer.extension","fs.read","fs.write"],
   "fs":{"read":{"root":"userSelected"},"write":{"root":"userSelected"}},
   "renderer":"composer.mjs","rendererActions":["plugin.call","composer.replaceDraft"],"rendererCallMethods":["design.items"],
-  "engines":{"piDesktop":">=0.25.0-beta.5"},
+  "engines":{"piDesktop":">=0.26.0"},
   "activationEvents":["onStartup","onCommand:designStudio.open"]
 }

@@ -4,7 +4,8 @@ import type {Project,Selection,Mode,Activity} from '../model'
 
 export type Sheet={project:Project;entries:HistoryEntry[];baseline?:Project;selection:Selection;mode:Mode}
 export type Starter={id:string;create:()=>Project}
-export interface Update {project?:Project;activity?:Activity;removed?:string;message?:string;label?:string;external?:boolean}
+export interface Damage {baseline:string;frameId?:string}
+export interface Update {project?:Project;activity?:Activity;removed?:string;removedBy?:string;lostAccess?:string;damage?:Damage;message?:string;label?:string;external?:boolean}
 type Bridge={invoke:(channel:string,args:unknown)=>Promise<unknown>;on:(event:string,cb:(value:any)=>void)=>()=>void}
 export const bridge=(globalThis as {pluginBridge?:Bridge}).pluginBridge
 export async function host<T>(channel:string,args:unknown={}):Promise<T>{

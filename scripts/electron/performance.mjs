@@ -6,7 +6,8 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { expect } from '@playwright/test';
 import { benchmarkProject, benchmarkSizes } from '../bench/fixtures.ts';
-import { compareTargets, frameStats, invalidations, latency } from '../bench/stats.ts';
+import { compareTargets, performanceVerdict, invalidations, latency } from '../bench/stats.ts';
+import { motion } from '../bench/motion.ts';
 import { bootStudio } from './boot.mjs';
 
 const stage = page => page.getByTestId('board-stage');
@@ -57,40 +58,6 @@ async function locate(page, i) {
   await page.locator('.dsb-menu').getByText('定位选区', { exact: true }).click();
   await expect(heading(page, i)).toBeInViewport();
   await nextPaint(page);
-}
-
-async function motion(page, cdp, zoom) {
-  const box = await stage(page).boundingBox();
-  const probe = await stage(page).evaluateHandle(root => {
-    const world = root.querySelector('.dsb-world');
-    const initialZoom = root.dataset.zoom, frames = [], changes = [];
-    let last = world.style.transform, zoomChanged = false, raf;
-    function sample(t) {
-      frames.push(t);
-      if (root.dataset.zoom !== initialZoom) zoomChanged = true;
-      if (world.style.transform !== last) { changes.push(t); last = world.style.transform; }
-      raf = requestAnimationFrame(sample);
-    }
-    raf = requestAnimationFrame(sample);
-    return () => { cancelAnimationFrame(raf); return { frames, changes, zoomChanged, initialZoom, endZoom: root.dataset.zoom }; };
-  });
-  let raw;
-  try {
-    for (let i = 0; i < 90; i++) {
-      const sign = i < 45 ? 1 : -1;
-      await cdp.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: box.x + 65, y: box.y + 140,
-        modifiers: zoom ? 2 : 0, deltaX: zoom ? 0 : sign * 18, deltaY: zoom ? sign * 4 : 0 });
-    }
-    await nextPaint(page);
-    await nextPaint(page);
-  } finally {
-    raw = await probe.evaluate(stop => stop());
-    await probe.dispose();
-  }
-  expect(raw.zoomChanged).toBe(zoom);
-  expect(raw.changes.length).toBeGreaterThan(2);
-  const active = raw.frames.filter(t => t >= raw.changes[0] && t <= raw.changes.at(-1));
-  return { raw, raf: frameStats(active), rendered: frameStats(raw.changes) };
 }
 
 async function edits(page) {
@@ -177,6 +144,7 @@ async function benchmark(count, dir) {
   const samples = [];
   const report = { count, timestamp: new Date().toISOString(), command: `node --import tsx scripts/electron/performance.mjs ${count}`,
     fixture: { name: fixture.name, bytes: data.length }, complete: false, samples,
+    strict: process.env.DS49_STRICT === '1',
     method: 'Fresh isolated process per size. processToStudioMs: Electron process creation to bundled Studio home (includes shell/session navigation). coldMs: confirmed first import to first heading + layer + RAF; file parsing reported separately. warmMs: project card pointerdown to the same UI after closing the tab. Selection: layer pointerdown to inspector RAF. Property: Ctrl+Enter to targeted iframe load + RAF; text verified. FPS: distinct transforms during active wheel interval; RAF also reported. Memory: Studio renderer only; home after closing the tab + forced GC retains project cache; reload also discards the controller. No host process totals. 10/50 ordinary, 100/300 complex.',
     environment: { os: `${platform()} ${release()} ${arch()}`, cpu: cpus()[0]?.model, logicalCpus: cpus().length, ramBytes: totalmem(),
       node: process.version, build: 'bundled PI-Desktop work panel', workers: 1 } };
@@ -217,14 +185,15 @@ async function benchmark(count, dir) {
     await sample('warm');
     await locate(page, 0);
     report.stage = await stage(page).boundingBox();
-    report.pan = await motion(page, cdp, false);
-    report.zoom = await motion(page, cdp, true);
+    report.pan = await motion(page, cdp, false, count);
+    report.zoom = await motion(page, cdp, true, count);
     await sample('motion');
     report.edits = await edits(page);
     await sample('edited');
     report.comparison = compareTargets(count, { coldMs: report.coldMs, warmMs: report.warmMs,
       selectionP95Ms: report.edits.selectionMs.p95, propertyP95Ms: report.edits.propertyMs.p95,
       panFps: report.pan.rendered.fps, zoomFps: report.zoom.rendered.fps });
+    report.performance = performanceVerdict(report.comparison, report.pan, report.zoom);
     report.processStartupMiss = report.processToStudioMs > report.comparison.targets.coldMs;
     const last = count - 1;
     await locate(page, last);
@@ -260,8 +229,9 @@ async function benchmark(count, dir) {
     report.released = samples.at(-1);
     report.complete = true;
     console.log(`DS-49 Electron ${count}`, JSON.stringify({ processToStudioMs: report.processToStudioMs,
-      processStartupMiss: report.processStartupMiss, ...report.comparison, iframeLoads: report.edits.iframeLoads,
+      processStartupMiss: report.processStartupMiss, ...report.comparison, performance: report.performance, iframeLoads: report.edits.iframeLoads,
       sampledPeakHeapBytes: report.sampledPeakHeapBytes, peakWorkingSetBytes: report.peakWorkingSetBytes, released: report.released }));
+    if (report.strict) expect(report.performance.status, JSON.stringify(report.performance)).toBe('pass');
   } catch (error) {
     report.error = String(error);
     if (run?.logs()) console.error(run.logs());

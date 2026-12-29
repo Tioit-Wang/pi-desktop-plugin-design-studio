@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import {Play, Plus, Trash2} from 'lucide-react'
 import {framesOf,getFrame,uid,type StudioProps,type Link,type Flow,type Project} from '../model'
+import {simulationData,replaceSimulationData} from './data'
 import {listElements,normalizeHtml,patchElement} from '../document'
 import {engine} from './engine'
 import {needsFrame,startSelection} from './routes'
@@ -144,7 +145,7 @@ export function PrototypePanel(props:StudioProps) {
       <p>初始：{frame.state||'默认'}。在交互中选择「切换页面状态」。</p>
     </section>}
     <section><strong>模拟数据 · JSON</strong>
-      <DataField label="运行初值" data={project.data} save={data=>commit('修改模拟数据',p=>{p.data=data})} notify={notify}/>
+      <DataField label="运行初值" data={simulationData(project)} save={data=>commit('修改模拟数据',p=>replaceSimulationData(p,data))} notify={notify}/>
       {flow&&<DataField label="流程覆盖" data={flow.data} save={data=>editFlow({data})} notify={notify}/>}
       <p>流程覆盖同名字段。页面初值写在 pages.画布ID 下，以 page.name 访问。操作示例：count += 1、cart += $item、page.name = $input。</p>
       {frame && element && ['bind','if','repeat'].map((key,i)=>{

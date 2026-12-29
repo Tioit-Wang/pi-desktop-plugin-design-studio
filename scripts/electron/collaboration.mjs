@@ -32,6 +32,11 @@ try {
       await page.locator(`[data-work-panel-launcher-item="${resource}"]`).click();
     }
     await expect(tab).toHaveAttribute('aria-selected', 'true');
+    // The selected tab can precede the dock's animated expansion. A native
+    // child can still resize between pointerdown and click during that time.
+    const dock = page.getByTestId('work-panel');
+    await expect.poll(() => dock.evaluate(el => el.getAnimations().some(a => a.playState === 'running')),
+      { message: 'Work panel expansion must finish before sizing the child' }).toBe(false);
     const handle = page.locator('.work-panel-resize');
     const current = Number(await handle.getAttribute('aria-valuenow'));
     if (current < 900) {
@@ -45,9 +50,14 @@ try {
     try {
       let studio;
       await expect.poll(async () => {
-        const urls = await win.evaluate(w => w.contentView.children.map(c => c.webContents?.getURL()));
-        studio = app.context().pages().find(p => p.url().split(/[?#]/)[0] === entry && urls.includes(p.url()));
-        return Boolean(studio);
+        const views = await win.evaluate(w => w.contentView.children.filter(c => c.getVisible()).map(c => ({
+          url: c.webContents?.getURL(), width: c.getBounds().width,
+        })));
+        const view = views.find(v => v.url?.split(/[?#]/)[0] === entry);
+        studio = app.context().pages().find(p => p.url() === view?.url);
+        if (!studio || view.width < 900) return false;
+        const width = await dock.evaluate(el => el.getBoundingClientRect().width);
+        return Math.abs(width - view.width) < 2 && await studio.evaluate(() => innerWidth) === view.width;
       }, { timeout: 20_000, message: 'Studio must be attached to this isolated shell' }).toBe(true);
       studio.setDefaultTimeout(20_000);
       return studio;

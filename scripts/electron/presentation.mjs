@@ -184,8 +184,8 @@ try {
     await expect(confirmation).toBeVisible();
   }
   await checkDraft();
-  await button(studio, '移出工作台').click();
-  await expect(button(studio, '重新停靠')).toBeVisible();
+  await button(studio, '移出为独立窗口').click();
+  await expect(button(studio, '停靠回工作面板')).toBeVisible();
   const detached = await owner();
   expect(detached).toBeGreaterThan(0);
   expect(detached).not.toBe(shellId);
@@ -213,9 +213,9 @@ try {
   await button(studio, '切换工作台主题').click();
   await expect(studio.locator('.ws-root')).toHaveAttribute('data-theme', 'light');
   await checkDraft();
-  await button(studio, '重新停靠').click();
+  await button(studio, '停靠回工作面板').click();
   await expect.poll(owner).toBe(shellId);
-  await expect(button(studio, '移出工作台')).toBeInViewport();
+  await expect(button(studio, '移出为独立窗口')).toBeInViewport();
   await checkDraft();
   await button(source, '还原到有效版本').click();
   await expect(source.getByRole('status')).toHaveText('已同步');

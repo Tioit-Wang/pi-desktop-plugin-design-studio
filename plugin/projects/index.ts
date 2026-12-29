@@ -1,5 +1,5 @@
 import type { Project } from '../../src/model'
-import { hash, json, Root } from './files'
+import { hash, json, Root, text } from './files'
 import { pack, unpack, type ProjectIssue } from './format'
 import { commit, conflict, exclusive, recover } from './transaction'
 import { wrote } from './watch'
@@ -63,6 +63,27 @@ function persist(root: string, p: Project, expectedRevision: number | undefined,
       }
       if ((!repair && previous.issues.length) || (expected === undefined ? previous.external : expected !== fingerprint(previous.files))) {
         conflict('文件缺失、损坏或已被外部修改，请重新载入并合并')
+      }
+      if (repair) {
+        // Repair is not a normal re-save. Repacking can reformat healthy JSON,
+        // inline assets or rewrite source outside the selected missing page.
+        if (!previous.issues.length) conflict('工程已完整，无需修复')
+        const damaged = new Set(previous.issues.map(issue => issue.path))
+        const manifest = JSON.parse(text(dir.read('project.json')!).replace(/^\uFEFF/, ''))
+        manifest.revision = p.revision
+        manifest.updatedAt = p.updatedAt
+        manifest.checksums = Object.create(null)
+        for (const path of files.keys()) if (!previous.files.has(path)) conflict('修复不能新增其他工程文件')
+        for (const path of previous.files.keys()) {
+          if (path === 'project.json') continue
+          const bytes = damaged.has(path) ? files.get(path) : dir.read(path)
+          if (!bytes) conflict('修复依赖缺失')
+          files.set(path, bytes)
+          manifest.checksums[path] = hash(bytes)
+        }
+        files.set('project.json', json(manifest))
+        const intended = unpack({ read: path => files.get(path) })
+        if (intended.issues.length || intended.external) conflict('修复内容不完整')
       }
     }
     const hashes = new Map([...files].map(([name, bytes]) => [name, hash(bytes)]))

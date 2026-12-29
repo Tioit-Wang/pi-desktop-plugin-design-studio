@@ -5,10 +5,13 @@ import { undoEntry, type HistoryEntry } from '../../core/history';
 import { framesOf, getFrame, type Frame, type Project, type StudioProps } from '../../model';
 import { safeDocument } from '../../runtime/html';
 import { planRestore, storageReport, type Scope } from './restore';
+import type { StudioController } from '../controller';
+import { Recovery } from './recovery';
 import './history.css';
 
 type Props = StudioProps & {
-  entries: HistoryEntry[]; snapshot: (name: string, delivery: boolean) => void;
+  controller: StudioController;
+  entries: (HistoryEntry & { snapshotId?: string })[]; snapshot: (name: string, delivery: boolean) => void;
   baseline?: Project; setBaseline: (project: Project) => void; onClose: () => void;
   undoSpecific: (entry: HistoryEntry) => void;
 };
@@ -101,6 +104,8 @@ export function HistoryPanel(props: Props) {
   const index = idx ?? entries.length - 1;
   const entry = entries[index];
   const a = (before ? entry?.before : entry?.after) ?? baseline ?? project;
+  const controller = props.controller, doc = controller.current;
+  const recovery = doc?.detached || doc?.damage || (doc?.failed && doc.pending);
   const b = compare === 'base' ? baseline ?? project : entries[Number(compare)]?.after ?? project;
   const frames = [...new Map([...framesOf(b), ...framesOf(a)].map(f=>[f.id,f])).values()];
   const id = frames.find(f=>f.id===chosen)?.id ?? frames[0]?.id ?? '';
@@ -114,7 +119,7 @@ export function HistoryPanel(props: Props) {
       <form className="row" onSubmit={e=>{e.preventDefault(); if (!name.trim()) return; props.snapshot(name.trim(),delivery); setName(''); setDelivery(false); setIdx(undefined); setBefore(false); setCompare('current');}}>
         <input data-testid="version-name" className="field" placeholder="为当前版本命名" aria-label="版本名称" maxLength={80} value={name} onChange={e=>setName(e.target.value)}/>
         <label className="row"><input type="checkbox" checked={delivery} onChange={e=>setDelivery(e.target.checked)}/>设为交付基准</label>
-        <button data-testid="save-version" className="btn primary" disabled={!name.trim()}>保存版本</button></form>
+        <button data-testid="save-version" className="btn primary" disabled={!!recovery || !name.trim()}>保存版本</button></form>
       <button data-testid="history-close" className="icon" aria-label="关闭历史" onClick={props.onClose}><X size={16}/></button></header>
     <div className="hv-body"><aside>{!entries.length && <p>暂无历史，请先保存版本。</p>}
       {entries.map((e,i)=><button key={i} aria-pressed={i===index} onClick={()=>{setIdx(i);setBefore(!e.named);setCompare(e.named?'current':String(i));setWarning('');}}>
@@ -123,8 +128,8 @@ export function HistoryPanel(props: Props) {
     </aside><section className="hv-main">
       <div className="hv-controls"><div className="row"><b>A</b>{entry && !entry.named && <select className="field" aria-label="历史时点" value={before?'before':'after'} onChange={e=>setBefore(e.target.value==='before')}><option value="before">操作前</option><option value="after">操作后</option></select>}
         <small>{stamp(a)}</small><span style={{flex:1}}/>
-        {entry && !entry.named && <button className="btn row" onClick={undo}><Undo2 size={14}/>仅撤销此操作</button>}
-        <button className="btn row" onClick={()=>props.setBaseline(structuredClone(a))}><Flag size={14}/>将 A 设为交付基准</button></div>
+        {!recovery && entry && !entry.named && <button className="btn row" onClick={undo}><Undo2 size={14}/>仅撤销此操作</button>}
+        <button className="btn row" disabled={!!recovery} onClick={()=>props.setBaseline(structuredClone(a))}><Flag size={14}/>将 A 设为交付基准</button></div>
         {warning && <p role="alert">{warning}</p>}
         <div className="row"><b>B</b><select className="field" aria-label="对照版本" value={compare} onChange={e=>setCompare(e.target.value)}>
           <option value="current">当前版本 · R{project.revision}</option>{baseline && <option value="base">交付基准 · R{baseline.revision}</option>}
@@ -134,6 +139,8 @@ export function HistoryPanel(props: Props) {
         <nav className="row">{tabs.map(t=><button key={t} aria-pressed={tab===t} onClick={()=>setTab(t)}>{t}</button>)}</nav></div>
       {tab==='存储分析' ? <Storage {...props}/> : tab==='结构差异' ? <div className="hv-scroll">{diff.length ? diff.map(path=><code key={path}>{path}</code>) : '两个版本结构一致'}</div> :
         tab==='源码对照' ? <Source left={getFrame(a,id)?.html} right={getFrame(b,id)?.html}/> : <Preview a={a} b={b} id={id} overlay={tab==='叠加'}/>}
-      <Restore key={`${index}:${before}:${id}:${project.revision}:${a.updatedAt}:${props.board.id}`} props={props} source={a} frameId={id}/>
+      {recovery ? <Recovery key={`${project.id}:${project.revision}:${doc?.damage?.baseline}:${entry?.snapshotId}:${id}:${doc?.detached}`}
+        controller={controller} project={project} frameId={id} entry={entry}/> :
+        <Restore key={`${index}:${before}:${id}:${project.revision}:${a.updatedAt}:${props.board.id}`} props={props} source={a} frameId={id}/>}
     </section></div></div>;
 }

@@ -4,6 +4,7 @@ import bootstrapSource from 'bootstrap/dist/css/bootstrap.css?raw';
 import license from 'bootstrap/LICENSE?raw';
 import { version } from 'bootstrap/package.json';
 import { uid, type ComponentDef, type Project, type StudioProps } from '../model';
+import { authorData, setAuthorData } from '../prototype/data';
 import { listElements } from '../document';
 import { safeDocument } from '../runtime/html';
 import { bootstrapSheet, catalog, kits } from './catalog';
@@ -33,7 +34,7 @@ function Panel(props: StudioProps) {
   const [query,setQuery] = useState('');
   const [choice,setChoice] = useState(selectedDef?.id);
   const [editor,setEditor] = useState<{def: ComponentDef; extractId?:string; frameId?:string}>();
-  const customLibraries = Array.isArray(project.data.dsLibraries) ? project.data.dsLibraries.filter((s):s is string => typeof s === 'string') : [];
+  const customLibraries = (authorData(project,'dsLibraries') as string[] | undefined) ?? [];
   const names = [...new Set([local,globalLibrary,...customLibraries,...project.components.map(c => c.library),...project.libraries,...active,...kits.map(k => k.name),library])];
   const scopeNames = scope === '画布' ? active : scope === '画板' ? board.libraries ?? project.libraries : project.libraries;
   const kit = kits.find(k => k.name === library);
@@ -52,7 +53,7 @@ function Panel(props: StudioProps) {
     const name = custom.trim();
     if (!name || names.includes(name)) return notify('请输入未使用的库名');
     commit('创建组件库 · ' + name,p => {
-      p.data.dsLibraries = [...customLibraries,name];
+      setAuthorData(p,'dsLibraries',[...customLibraries,name]);
       changeLibraries(p,board.id,frame?.id,scope,[name,...scopeNames]);
     });
     open(name); setCustom('');

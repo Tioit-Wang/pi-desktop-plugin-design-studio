@@ -116,7 +116,10 @@ try {
   await assert.rejects(shot(rect),/rate limited/);
   const b=await box.boundingBox();
   await studio.mouse.move(b.x+b.width/2,b.y+b.height/2);
-  await studio.mouse.wheel(0,320);
+  // A wheel delta is in view pixels; at fit zoom a fixed 320px can land the
+  // 32px sample across a band boundary. Cross two scaled bands so the
+  // selection outline around band zero is also outside the zoomed crop.
+  await studio.mouse.wheel(0,Math.round(640*b.height/art.height));
   const top=()=>sheet.locator('section').first().evaluate(n=>-n.getBoundingClientRect().top);
   await expect.poll(top).toBeGreaterThan(100);
   const offset=await top();

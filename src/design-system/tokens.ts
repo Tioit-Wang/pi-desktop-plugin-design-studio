@@ -1,4 +1,5 @@
 import type { Project } from '../model';
+import { authorData, setAuthorData } from '../prototype/data';
 
 export const layers = ['基础', '语义', '组件'] as const;
 export type Layer = typeof layers[number];
@@ -42,7 +43,7 @@ export function resolveVariables(variables: Variable[]): Record<string, string> 
 }
 
 export function readSystem(project: Project): System {
-  const stored = project.data.dsVariables as System | undefined;
+  const stored = authorData(project,'dsVariables') as System | undefined;
   const themes = Array.isArray(stored?.themes) ? stored.themes.filter(t => t && typeof t.name === 'string' && Array.isArray(t.variables) && t.variables.every(v => v && typeof v.key === 'string' && typeof v.value === 'string' && layers.includes(v.layer))) : [];
   const current = themes.find(t => t.name === stored?.active) ?? { name: '默认', variables: [] };
   let previous: Record<string, string> = {};
@@ -62,7 +63,7 @@ export function applyTheme(project: Project, theme: Theme) {
   if (!name) throw Error('请输入主题名');
   const tokens = resolveVariables(theme.variables);
   const { themes } = readSystem(project);
-  project.data.dsVariables = { active: name, themes: [{ name, variables: structuredClone(theme.variables) }, ...themes.filter(t => t.name !== name)] };
+  setAuthorData(project,'dsVariables',{ active: name, themes: [{ name, variables: structuredClone(theme.variables) }, ...themes.filter(t => t.name !== name)] });
   project.tokens = tokens;
 }
 

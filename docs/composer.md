@@ -1,13 +1,10 @@
 # DS-04：原生 @ 设计引用
 
-**当前宿主缺少触发查询的会话 ID。** 原生候选和标记能力已齐全，但在补齐会话上下文前，设计分组返回空列表，不能用最近一次打开的会话代替。原生文件、子代理等候选照常工作。
+配套宿主的 `PluginTriggerQuery.sessionId` 是可选字段。`useComposerCompletions` 在调用 `entry.items` 时传入发起查询的会话 ID，并按会话区分请求。设计工坊不从草稿或最近打开的项目猜测会话。
 
-## 最小宿主补丁（未在此插件中修改）
+旧宿主或未选会话时，缺少 `sessionId` 会让设计分组返回空列表；原生文件和子代理候选不受影响。请先选择本地会话、打开工程，并使用包含编辑器接口的宿主。只有宿主持久化消息后发出的 `session:referencesSubmitted` 才能授权本轮工具；复制标记正文不能替代提交。
 
-1. `packages/plugin-sdk/src/renderer-composer.ts:63–66` 的 `PluginTriggerQuery` 增加 `readonly sessionId?: string`。现有 `PluginDraftSnapshot` 仅有文本、标记和代次，读草稿也拿不到 ID。
-2. 在 `apps/desktop/src/features/chat/composer/hooks/useComposerCompletions.ts:151` 将 `askPluginTrigger` 第一个参数 `entry.items` 换成 `(input, signal) => entry.items({ ...input, sessionId: referenceSessionId || undefined }, signal)`。该闭包绑定发起查询的会话；`hooks/useComposerDraft.ts:153` 中它来自 `activeSessionId`，请求键已有会话维度。不能只扩充 `match`：`plugins/plugin-triggers.ts:131` 会重新构造 `{ trigger, query }` 丢掉其它字段。
-
-这不改变 `design.items` 契约。宿主回归应覆盖两个会话输入相同查询、切换时旧响应迟到、无会话以及 IME 组合输入。无需引入新对话框、草稿写权限或发送接口。
+回归覆盖不同会话的同名查询、迟到响应、无会话和 IME 组合输入。
 
 ## 主控接入
 
@@ -21,4 +18,4 @@
 
 `useComposerCompletions.ts:158–173,205–212` 把设计分组排在原生候选之后，选择时由 `placePluginMark` 仅替换触发词范围。`description` 映射到候选的 `detail`，标记显示 `label`；用户自行发送时才展开 `send`。插件不读写整份草稿、不调用模型。
 
-局部测试：`node --import tsx --test tests/composer.test.ts`。宿主补齐后手测：在含文件标记及前后文的草稿中输入 `@名称`，确认原生候选仍可选；选择设计对象后检查前后文、原标记及未发送状态；再关闭项目，重新查询应不再出现其对象。
+局部测试：`node --import tsx --test tests/composer.test.ts`。配套宿主手测：在含文件标记及前后文的草稿中输入 `@名称`，确认原生候选仍可选；选择设计对象后检查前后文、原标记及未发送状态；再关闭项目，重新查询应不再出现其对象。

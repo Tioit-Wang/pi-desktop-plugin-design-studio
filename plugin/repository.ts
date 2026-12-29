@@ -3,9 +3,9 @@ import { randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import { isDeepStrictEqual } from 'node:util'
 import { mergeProjects, validateProject } from '../src/core'
-import type { Activity, Project } from '../src/model'
+import { framesOf, getFrame, type Activity, type Project } from '../src/model'
 import { nameError, type Destination } from '../src/workspace/home/projects'
-import { cleanupSnapshots, createSnapshot, listSnapshots, restoreSnapshot, loadProjectWithStatus, saveProjectAtBaseline } from './projects'
+import { cleanupSnapshots, createSnapshot, listSnapshots, restoreSnapshot, loadProjectWithStatus, saveProjectAtBaseline, repairProject } from './projects'
 import { id as safeId, Root } from './projects/files'
 import { conflict } from './projects/transaction'
 
@@ -15,6 +15,15 @@ type Event = import('../src/workspace/storage').Update
 type Status = Awaited<ReturnType<typeof loadProjectWithStatus>>
 type Starter = import('../src/workspace/storage').Starter
 type Entry = Status & { root: Root; permission?: Permission; stop?: () => void }
+
+function damage({ project, issues, baseline }: Status): Event['damage'] {
+  if (!issues.length) return
+  const [issue] = issues
+  const frames = framesOf(project)
+  const frame = issues.length === 1 && issue.reason === 'missing'
+    ? frames.find(f => !f.linkedTo && issue.path === `frames/${f.id}/index.html`) : undefined
+  return { baseline, frameId: frame && !frames.some(f => f.linkedTo === frame.id) ? frame.id : undefined }
+}
 
 export class Repository {
   private readonly entries = new Map<string, Entry>()
@@ -60,7 +69,7 @@ export class Repository {
     } catch (error) {
       entry.stop?.()
       if (!this.closed && this.entries.delete(entry.project.id)) {
-        this.emit({ removed: entry.project.id, message: `目录无法访问：${error}` })
+        this.emit({ lostAccess: entry.project.id, message: `目录无法访问：${error}` })
         await this.release(entry.permission)
       }
       throw error
@@ -129,10 +138,21 @@ export class Repository {
     return structuredClone([...this.entries.values()].map(e => e.project))
   }
 
-  async verify(id: string) {
+  damages() {
+    return Object.fromEntries([...this.entries].filter(([, e]) => e.issues.length).map(([id, e]) => [id, damage(e)]))
+  }
+
+  async verify(id: string, refresh = false) {
     return this.run(async () => {
       const entry = this.entry(id)
-      await this.access(entry)
+      if (refresh) {
+        // Selection and tools cannot rely on the debounced watcher having run.
+        const disk = await this.read(entry)
+        if (disk.baseline !== entry.baseline) {
+          Object.assign(entry, disk)
+          this.publish(entry, '外部修改', undefined, true)
+        }
+      } else await this.access(entry)
       return structuredClone(entry.project)
     })
   }
@@ -142,7 +162,7 @@ export class Repository {
       await this.access(this.entry(id))
       const dir = this.directory('history').path
       const snapshots = (await listSnapshots(dir, id)).filter(s => s.name || s.kind === 'delivery').reverse()
-      return Promise.all(snapshots.map(async s => ({ name: s.name, at: s.createdAt, delivery: s.kind === 'delivery', project: await restoreSnapshot(dir, s.id) })))
+      return Promise.all(snapshots.map(async s => ({ snapshotId: s.id, name: s.name, at: s.createdAt, delivery: s.kind === 'delivery', project: await restoreSnapshot(dir, s.id) })))
     })
   }
 
@@ -159,7 +179,7 @@ export class Repository {
   private publish(entry: Entry, label?: string, activity?: Activity, external = false) {
     const message = entry.issues.length ? `工程文件损坏或缺失，当前只读：${entry.issues.map(i => i.path).join('、')}`
       : entry.recovered ? '已恢复中断的工程写入' : undefined
-    this.emit({ project: structuredClone(entry.project), label, activity, message, external })
+    this.emit({ project: structuredClone(entry.project), damage: damage(entry), label, activity, message, external })
   }
 
   async create(p: Project, destination: Destination): Promise<Project | null> {
@@ -190,7 +210,7 @@ export class Repository {
     })
   }
 
-  async pick(): Promise<Project | null> {
+  async pick(excluded: string[] = []): Promise<Project | null> {
     return this.run(async () => {
       const selected = await this.grant({ kind: 'choose' })
       if (!selected) return null
@@ -200,6 +220,7 @@ export class Repository {
         const root = new Root(permission.path)
         if (!root.read('project.json')) throw Error('请选择完整工程目录')
         const status = await loadProjectWithStatus(root.path)
+        if (excluded.includes(status.project.id)) conflict('请先在版本历史中处理此工程的未保存草稿')
         return await this.attach({ root, permission, ...status })
       } catch (error) { await this.release(permission); throw error }
     })
@@ -216,10 +237,41 @@ export class Repository {
     const disk = await this.read(entry)
     if (disk.issues.length || entry.issues.length) {
       Object.assign(entry, disk)
-      this.publish(entry)
+      this.publish(entry, '外部修改', undefined, true)
       conflict('工程文件损坏或缺失，只读；修复后请重新载入')
     }
     return disk
+  }
+
+  async repair(id: string, frameId: string, snapshotId: string, baseline: string): Promise<Project> {
+    return this.run(async () => {
+      const entry = this.entry(id)
+      if (!frameId || !baseline || entry.baseline !== baseline || damage(entry)?.frameId !== frameId) {
+        conflict('仅可修复当前唯一缺失的独立画布，请重新检查')
+      }
+      const disk = await this.read(entry)
+      if (disk.baseline !== baseline || damage(disk)?.frameId !== frameId) conflict('工程已变更，请重新检查')
+      const history = this.directory('history').path
+      const version = (await listSnapshots(history, id)).find(s => s.id === snapshotId && (s.name || s.kind === 'delivery'))
+      if (!version) conflict('请选择本工程的命名或交付版本')
+      const source = await restoreSnapshot(history, version.id)
+      const frame = getFrame(source, frameId)
+      if (source.id !== id || !frame || frame.linkedTo || frame.html.includes('data-ds-id="missing-source"')) conflict('历史画布不可用')
+      const next = structuredClone(disk.project)
+      getFrame(next, frameId)!.html = frame.html
+      next.revision++
+      next.updatedAt = Math.max(Date.now(), next.updatedAt + 1)
+      await this.access(entry)
+      const repaired = await repairProject(entry.root.path, next, disk.project.revision, baseline)
+      const reopened = await this.read(entry)
+      Object.assign(entry, reopened)
+      if (repaired !== reopened.baseline || reopened.issues.length) {
+        this.publish(entry, '外部修改', undefined, true)
+        conflict('修复后工程再次变更，请重新检查')
+      }
+      this.publish(entry, '修复缺失画布', undefined, true)
+      return structuredClone(entry.project)
+    })
   }
 
   async save(p: Project, base: Project, label: string, activity?: Activity): Promise<Project> {
@@ -247,7 +299,7 @@ export class Repository {
     })
   }
 
-  async forget(id: string): Promise<void> {
+  async forget(id: string, removedBy?: string): Promise<void> {
     return this.run(async () => {
       const entry = this.entries.get(id)
       if (!entry) return
@@ -258,17 +310,17 @@ export class Repository {
       entry.stop?.()
       this.entries.delete(id)
       await this.release(entry.permission)
-      this.emit({ removed: id })
+      this.emit({ removed: id, removedBy })
     })
   }
 
-  async snapshot(id: string, name: string, delivery: boolean, expected?: Project): Promise<void> {
+  async snapshot(id: string, name: string, delivery: boolean, expected?: Project): Promise<string> {
     return this.run(async () => {
       const entry = this.entry(id)
       const disk = await this.writable(entry)
       if (entry.baseline !== disk.baseline || (expected && !isDeepStrictEqual(validateProject(expected), disk.project))) conflict('磁盘工程已变更，请重新载入')
       await this.access(entry)
-      await createSnapshot(this.directory('history').path, disk.project, { name: name || undefined, kind: delivery ? 'delivery' : 'auto' })
+      return (await createSnapshot(this.directory('history').path, disk.project, { name: name || undefined, kind: delivery ? 'delivery' : 'auto' })).id
     })
   }
 

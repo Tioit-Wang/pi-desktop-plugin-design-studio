@@ -111,7 +111,9 @@ export function mount(root:HTMLElement, initial:Snapshot, factory:typeof engine,
       if(layers[i]?.id===id && layers[i].key===key) {post(layers[i]);return}
       while(layers.length>i) layers.pop()!.node.remove()
       const node=add(content,'div',i?'dsp-layer dsp-mask':'dsp-layer'),iframe=document.createElement('iframe')
-      iframe.style.visibility='hidden'
+      // A hidden cross-origin frame may not receive animation ticks. Let it
+      // lay out, but block input until its first configured frame is ready.
+      iframe.style.opacity='0';iframe.inert=true
       if(i) {
         node.dataset.testid='prototype-mask';node.onclick=e=>{if(e.target===node && i===layers.length-1) goBack()}
         iframe.style.maxWidth=f.width+'px';iframe.style.maxHeight=f.height+'px'
@@ -126,6 +128,13 @@ export function mount(root:HTMLElement, initial:Snapshot, factory:typeof engine,
       node.append(iframe)
     })
     layers.forEach((layer,i)=>{layer.node.inert=i!==layers.length-1})
+    // Move focus out of the previous frame before the new document loads.
+    // Chromium can otherwise deliver Escape to the now-inert trigger frame.
+    const top=layers.at(-1)
+    if(top && layers.length>1 && !top.ready) {
+      top.node.tabIndex=-1
+      top.node.focus({preventScroll:true})
+    }
   }
   function ready(layer:typeof layers[number]) {
     if(layer.ready) return
@@ -139,10 +148,15 @@ export function mount(root:HTMLElement, initial:Snapshot, factory:typeof engine,
       layer.iframe.animate([{opacity:0,transform},{opacity:1,transform:'none'}],{duration,easing:'ease-out'})
     }
     post(layer,{handlers:links.map(({trigger,elementId})=>({trigger,elementId})),duration,smart,scroll:link?.targetElement})
-    layer.iframe.style.visibility='visible'
-    // The trigger lives in an inert iframe. Move keyboard focus to the new
-    // top layer so Escape works before the first click inside the overlay.
-    if(layers.length>1 && layers.at(-1)===layer) layer.iframe.focus({preventScroll:true})
+  }
+  function configured(layer:typeof layers[number]) {
+    if(!layer.ready || !layer.iframe.inert) return
+    // Do not expose buttons until the child has installed the current handlers.
+    // Let Chromium publish the updated hit-test region for this sandbox
+    // before exposing its first interactive frame.
+    layer.iframe.inert=false
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{layer.iframe.style.opacity=''}))
+    const links=project.links.filter(l=>l.from===layer.id)
     for(const timer of links.filter(l=>l.trigger==='load'||l.trigger==='delay')) {
       timers.push(window.setTimeout(()=>{
         if(layers.at(-1)!==layer) return
@@ -160,6 +174,7 @@ export function mount(root:HTMLElement, initial:Snapshot, factory:typeof engine,
     const signal:Signal=msg.signal
     if(!signal || !Array.isArray(signal.ids) || signal.ids.length>512 || !signal.ids.every(id=>typeof id==='string' && /^[\w-]{1,256}$/.test(id))) return
     if(signal.trigger==='ready'){ready(layer);return}
+    if(signal.trigger==='configured'){configured(layer);return}
     if(!layer.ready || typeof signal.trigger!=='string' || !Object.hasOwn(rules.triggers,signal.trigger) || ['delay','load'].includes(signal.trigger)) return
     if(signal.binding!==undefined && typeof signal.binding!=='string' || signal.value!==undefined && !['boolean','string'].includes(typeof signal.value)) return
     if(signal.key!==undefined && typeof signal.key!=='string' || typeof signal.value==='string' && signal.value.length>65536) return

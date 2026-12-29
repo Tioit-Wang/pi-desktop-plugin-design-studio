@@ -2,6 +2,7 @@ import {cloneHtml,createStaticCopy,insertHtml,listElements,normalizeHtml,patchEl
 import {pack,unpack} from '../components/libraries'
 import {ancestors,isLocked} from '../editor/logic'
 import {framesOf,getFrame,makeFrame,uid,type Project,type Selection} from '../model'
+import {needsFrame} from '../prototype/routes'
 
 export function prepare(input:Project) {
   const project=structuredClone(input)
@@ -29,7 +30,7 @@ export function addElement(p:Project,sel:Selection,html:string) {
   return listElements(f.html).find(n=>!existing.has(n.id))?.id
 }
 export type Creation='blank'|'copy'|'variant'|'linked'|'static'
-export function addFrame(p:Project,sel:Selection,kind:Creation,source?:{project:Project;frameId:string}) {
+export function addFrame(p:Project,sel:Selection,kind:Creation,source?:{project:Project;frameId:string},onSkipped?:(count:number)=>void) {
   const board=p.boards.find(b=>b.id===sel.boardId)!
   const frame=source?getFrame(source.project,source.frameId):getFrame(p,sel.frameId)
   const x=board.frames.reduce((right,f)=>Math.max(right,f.x+f.width+90),0)
@@ -39,16 +40,32 @@ export function addFrame(p:Project,sel:Selection,kind:Creation,source?:{project:
     f={...structuredClone(frame),id:f.id,name:frame.name+' · '+({copy:'副本',variant:'方案',linked:'关联视口',static:'静态副本'})[kind],x}
     delete f.sectionId;delete f.hidden;delete f.locked;delete f.linkedTo;delete f.variantGroup;delete f.adopted
     if(kind==='linked') {f.linkedTo=frame.linkedTo??frame.id;f.width=frame.width<800?1440:390;f.height=frame.width<800?900:844}
-    else {
+    else if(kind==='static') {
+      f.html=createStaticCopy(frame.html)
+      delete f.states;delete f.state
+    } else {
+      const from=source?.project??p, ids=new Map<string,string>()
+      f.html=cloneHtml(frame.html,ids)
+      if(f.states)for(const key of Object.keys(f.states))f.states[key]=cloneHtml(f.states[key],ids)
+      const outgoing=from.links.filter(link=>link.from===frame.id)
+      const links=outgoing.flatMap(link=>{
+        const external=needsFrame(link.action)&&link.to!==frame.id
+        if(external&&from.id!==p.id)return []
+        const copy={...link,id:uid('link'),from:f.id,to:external?link.to:f.id}
+        if(link.elementId)copy.elementId=ids.get(link.elementId)??link.elementId
+        // Key triggers use targetElement as a literal key, not a node ID.
+        if(!external&&link.targetElement&&link.trigger!=='key')copy.targetElement=ids.get(link.targetElement)??link.targetElement
+        return copy
+      })
       if(kind==='variant')f.variantGroup=frame.variantGroup??(frame.variantGroup=uid('variant'))
-      f.html=kind==='static'?createStaticCopy(frame.html):cloneHtml(frame.html)
-      if(kind==='static'){delete f.states;delete f.state}
+      p.links.push(...links)
+      if(outgoing.length>links.length)onSkipped?.(outgoing.length-links.length)
     }
     if(source&&source.project.id!==p.id){
-      const from=source.project
-      for(const c of from.components)if(f.html.includes(c.id))unpack(p,pack(from,c.id))
-      for(const [name,value] of Object.entries(from.tokens))if(f.html.includes(`--${name}`)&&!Object.hasOwn(p.tokens,name))p.tokens[name]=value
-      for(const a of from.assets)if(f.html.includes(a.data)||f.html.includes(a.id)){
+      const from=source.project, html=[f.html,...Object.values(f.states??{})].join('\n')
+      for(const c of from.components)if(html.includes(c.id))unpack(p,pack(from,c.id))
+      for(const [name,value] of Object.entries(from.tokens))if(html.includes(`--${name}`)&&!Object.hasOwn(p.tokens,name))p.tokens[name]=value
+      for(const a of from.assets)if(html.includes(a.data)||html.includes(a.id)){
         const old=p.assets.find(v=>v.id===a.id)
         if(old&&old.data!==a.data)throw Error(`素材冲突：${a.name}`)
         if(!old)p.assets.push(structuredClone(a))

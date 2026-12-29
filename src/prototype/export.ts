@@ -1,5 +1,6 @@
 import {parse, parseFragment, serialize, type DefaultTreeAdapterTypes as Tree} from 'parse5'
 import {framesOf, type Project} from '../model'
+import {simulationData} from './data'
 import {designDocument, safeDocument} from '../runtime/html'
 import {bridge} from './bridge'
 import {engine, type Snapshot} from './engine'
@@ -27,7 +28,7 @@ export function snapshot(project:Project, flowId?:string):Snapshot {
     }))
     return {id,name,width,height,state,pages}
   })
-  return {id:project.id,flowId,screens,flows:project.flows,links:project.links,data:project.data}
+  return {id:project.id,flowId,screens,flows:project.flows,links:project.links,data:simulationData(project)}
 }
 
 export function bootstrap() {

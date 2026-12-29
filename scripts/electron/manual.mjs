@@ -23,8 +23,8 @@ async function resize(id, width, height = 860) {
 }
 
 async function detach(dock, inspectorVisible = true) {
-  await command('移出工作台').click();
-  await expect(command('重新停靠')).toBeVisible();
+  await command('移出为独立窗口').click();
+  await expect(command('停靠回工作面板')).toBeVisible();
   await expect.poll(owner).toBeGreaterThan(0);
   const id = await owner();
   expect(id).not.toBe(dock);
@@ -35,9 +35,9 @@ async function detach(dock, inspectorVisible = true) {
 }
 
 async function returnToDock(dock) {
-  await command('重新停靠').click();
+  await command('停靠回工作面板').click();
   await expect.poll(owner).toBe(dock);
-  await expect(command('移出工作台')).toBeVisible();
+  await expect(command('移出为独立窗口')).toBeVisible();
 }
 
 try {

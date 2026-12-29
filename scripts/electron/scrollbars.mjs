@@ -11,8 +11,8 @@ const results=[];
 const painted=()=>studio.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r(true)))));
 try {
   await w.create('滚动与主题');
-  await w.button('移出工作台').click();
-  await expect(w.button('重新停靠')).toBeVisible();
+  await w.button('移出为独立窗口').click();
+  await expect(w.button('停靠回工作面板')).toBeVisible();
   const win=await app.evaluateHandle(({BrowserWindow},url)=>BrowserWindow.getAllWindows().find(w=>w.contentView.children.some(v=>v.webContents?.getURL()===url)),studio.url());
   await win.evaluate(w=>{if(w.isMaximized())w.unmaximize();w.setContentSize(1320,740);w.focus()});
   await expect.poll(()=>studio.evaluate(()=>innerWidth)).toBeGreaterThan(1000);
@@ -94,7 +94,7 @@ try {
     await expect(w.ui('board-stage')).toHaveAttribute('data-zoom',zoom);
     results.push({theme,viewport,idle,changes,moved,dragged,focusPixels});
   }
-  await w.button('重新停靠').click();await expect(w.button('移出工作台')).toBeVisible();
+  await w.button('停靠回工作面板').click();await expect(w.button('移出为独立窗口')).toBeVisible();
   await win.dispose();
   await w.ui('resources').click();
   const panel=w.ui('components-panel');
@@ -105,4 +105,4 @@ try {
   writeFileSync('docs/reports/scrollbars.json',JSON.stringify({time:new Date(),command:'node scripts/electron/scrollbars.mjs',results,shortPanelOverflow:[0,0]},null,2));
   console.log('PASS DS-21: native light/dark thumb pixels, top/bottom, scroll isolation, zero short-content gutter',results.map(r=>[r.changes,r.moved]));
 } catch(e){ console.error(e);throw e }
-finally{if(await w.button('重新停靠').isVisible().catch(()=>false))await w.button('重新停靠').click({timeout:3000}).catch(()=>{});await run.close()}
+finally{if(await w.button('停靠回工作面板').isVisible().catch(()=>false))await w.button('停靠回工作面板').click({timeout:3000}).catch(()=>{});await run.close()}

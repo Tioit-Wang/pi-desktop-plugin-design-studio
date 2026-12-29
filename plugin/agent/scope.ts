@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { listElements, type ElementInfo } from '../../src/document';
 import type { Frame, Project, Selection } from '../../src/model';
 import { requireThat } from './schema';
@@ -31,29 +32,28 @@ export function element(f:Frame,s:Scope,id:string,edit=false) {
 export function protectedNode(n:ElementInfo) {
   return !!n.readOnlyReason || ['','1','true'].includes(n.attrs['data-ds-locked']);
 }
+// Bind capabilities to their selected content, not a full copy of every open
+// project. Object field order can change on a disk round trip.
+export function scopeGeneration(p:Project,s:Scope) {
+  const b=board(p,s);
+  const target=s.system?[p.design,p.tokens]:s.itemId?b.items.find(i=>i.id===s.itemId):wholeBoard(s)?b:
+    s.frames.map(id=>{
+      const f=frame(p,s,id);
+      if(!s.elements.length) return f;
+      return s.elements.map(eid=>{
+        const n=element(f,s,eid);
+        return [n.parentId,f.html.slice(n.start,n.end)];
+      });
+    });
+  const links=s.system||s.itemId?[]:p.links.filter(l=>b.frames.some(f=>f.id===l.from) && allowsFrame(s,l.from) &&
+    (!s.elements.length || (l.elementId && s.elements.includes(l.elementId))));
+  const json=JSON.stringify([target,links],(_,value)=>value && typeof value==='object' && !Array.isArray(value)
+    ?Object.fromEntries(Object.keys(value).sort().map(key=>[key,value[key]])):value);
+  return createHash('sha256').update(json).digest('hex');
+}
 // A wider board grant must not override a separately bound read-only object.
 export function preserveReference(before:Project,after:Project,s:Scope) {
-  if(s.system) {
-    requireThat(before.design===after.design && JSON.stringify(before.tokens)===JSON.stringify(after.tokens),denied);
-    return;
-  }
-  const a=board(before,s),b=board(after,s);
-  if(s.itemId) {
-    requireThat(JSON.stringify(a.items.find(i=>i.id===s.itemId))===JSON.stringify(b.items.find(i=>i.id===s.itemId)),denied);
-    return;
-  }
-  if(wholeBoard(s)) requireThat(JSON.stringify(a)===JSON.stringify(b),denied);
-  for(const id of s.frames) {
-    const f=frame(before,s,id),g=frame(after,s,id);
-    if(!s.elements.length) requireThat(JSON.stringify(f)===JSON.stringify(g),denied);
-    else for(const eid of s.elements) {
-      const x=element(f,s,eid),y=element(g,s,eid);
-      requireThat(x.parentId===y.parentId && f.html.slice(x.start,x.end)===g.html.slice(y.start,y.end),denied);
-    }
-  }
-  const links=(p:Project)=>p.links.filter(l=>a.frames.some(f=>f.id===l.from) && allowsFrame(s,l.from) &&
-    (!s.elements.length || (l.elementId && s.elements.includes(l.elementId))));
-  requireThat(JSON.stringify(links(before))===JSON.stringify(links(after)),denied);
+  requireThat(scopeGeneration(before,s)===scopeGeneration(after,s),denied);
 }
 export function selectionScope(p:Project,sel:Selection,role:string):Scope {
   const system=['设计系统','设计规范','修改规范','design','system'].includes(role);

@@ -1,4 +1,4 @@
-# 设计工坊 · Design Studio 0.2.2
+# 设计工坊 · Design Studio 0.2.3
 
 [0.2.2 原型与预览联动验收](docs/reports/prototype-flows/index.md) · 仅跳转和打开浮层绘制画布连线，点击数字可逐条重连或删除。切换流程会定位启动画布；在预览里选择另一流程，返回后编辑器同步定位。
 
@@ -32,11 +32,13 @@
 
 ## 安装与兼容
 
+最低正式版预定为 PI-Desktop 0.26.0（尚未发布），清单声明 `>=0.26.0`。当前以具备下列接口的开发构建联调；0.26.0 发布后须用正式包复验并同步市场最低版本。参见[工程恢复](docs/project-recovery.md)、[原型数据](docs/prototype-data.md)和[性能复测](docs/performance.md)。
+
 | 环境 | 用途及限制 |
 |---|---|
-| PI-Desktop 0.25.2-beta.6，专用分支 `feat/design-studio-builtin-df5ee548`，Electron 43.6.0，Windows x64 | 本次实际联调环境。工作面板已有内置版时，直接在插件管理中启用，不要重复安装同 ID 的包。|
-| 具有本次通用 API 的未内置宿主 | 从插件管理安装 [0.2.2 安装包](dist/releases/0.2.2/pi.design.studio-0.2.2.piplug)，确认来源及权限后启用。从侧栏或命令“设计工坊：打开”进入。|
-| 未含这些扩展的旧宿主、其他系统 | 未验证兼容。插件包不包含宿主补丁，不能靠安装包获得多根目录授权、区域截图、原生引用和独立窗口等宿主能力。|
+| 配套开发宿主 | 使用包含 `1497c1b4e` 编辑器接口的 PI-Desktop 主线构建（本次联调基线 `e24af6967`）。已有同 ID 内置版时只启用一份；否则按下面的步骤加载 `dist/runtime`。从侧栏或命令“设计工坊：打开”进入。|
+| 外部安装 | 用 PluginPack 从当前 `dist/runtime` 生成 `pi.design.studio-0.2.3.piplug`，在配套宿主的插件管理中核对来源和权限后安装。仓库中的 0.2.2 是历史包，不含当前修复。|
+| 正式版 < 0.26.0 | 不支持完整工坊。开发构建可能显示相同版本号；必须核对实际能力。缺 `fs.projectRoot` 时只能使用本地工程，缺查询会话 ID 时不显示设计候选，缺提交事件不能授权 AI 编辑；独立窗口需要 `view.setPlacement`。参见[原生引用](docs/composer.md)。|
 | Chrome 159，Vite 开发环境 | `npm run dev`，用于本地编辑、浏览器存储和静态导出。不能替代原生会话、宿主目录与 live 截图。|
 
 `agent.expert`、`agent.tool.register`、`renderer.extension`、`fs.write` 需要明确授权；工程目录读写要求 `fs.read` 和 `fs.write` 同为 `userSelected`。不把外部目录永久授权给下次进程。拒绝授权时使用本地工程，或保留现有文件，重新选择目录。请先备份工程，尤其在升级或卸载前；卸载验证的是**外部工程**保留，不保证清除应用数据后仍能恢复插件私有存储。
@@ -60,19 +62,22 @@ Node 22.19.0，使用锁文件 `npm ci` 安装。宿主工作树位于同级 `ho
 
 ```bash
 npm run typecheck
-npm run build -- --builtin --upgrade-fixture
+npm run build -- --upgrade-fixture
 DS_REQUIRE_RUNTIME=1 npm test
 npm run e2e
+# External snapshot in a disposable host profile; run from the plugin root.
+node ../host-design-studio/scripts/dev-plugin.mjs "$PWD/dist/runtime"
+# Bundled-only E2E below requires an isolated feat/design-studio-* host checkout:
+npm run build -- --builtin --upgrade-fixture
 node scripts/electron/prototype-flows.mjs
 for s in overview wide-layout starters smoke external-undo projects manual presentation collaboration resources visual capture scrollbars; do node scripts/electron/$s.mjs || break; done
 node --import tsx scripts/electron/performance.mjs 10 50 100 300
 ```
 
-构建会重建 `dist/runtime` 和模拟旧版本 `dist/previous`。对两者分别执行 PI-Desktop 的 `PluginCheck` 后用 `PluginPack` 打包；不自行压缩。随后执行：
+默认使用外部插件；不要将测试内置副本和同 ID 安装包混用。`--upgrade-fixture` 额外生成模拟旧版 `dist/previous`。在不含同 ID 内置副本的独立宿主中，用 PI-Desktop PluginCheck 校验、PluginPack 打包当前 `dist/runtime`，不要自行压缩。安装回归使用历史 0.2.2 包：
 
 ```bash
-node scripts/verify-builtin.mjs
-node scripts/electron/install.mjs dist/runtime/dist/*.piplug dist/releases/0.2.1/pi.design.studio-0.2.1.piplug
+node scripts/electron/install.mjs dist/runtime/dist/*.piplug dist/releases/0.2.2/pi.design.studio-0.2.2.piplug
 npm run tasks -- --detail
 ```
 

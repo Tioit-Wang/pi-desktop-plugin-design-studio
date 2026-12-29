@@ -317,17 +317,20 @@ function Workspace({
   }
   function create(kind: Creation, source?: Clip) {
     let frameId = ''
+    let skipped = 0
     if (
       c.mutate(
         project.id,
         '新增画布 · ' +
           { blank: '空白', copy: '副本', static: '静态', linked: '关联视口', variant: '方案' }[kind],
         (p) => {
-          frameId = addFrame(p, selection, kind, source)
+          frameId = addFrame(p, selection, kind, source, count => { skipped = count })
         },
       )
-    )
+    ) {
       go({ boardId: board.id, frameId })
+      if (skipped) c.notify(`已粘贴画布，未复制 ${skipped} 条指向原工程其他画布的交互`)
+    }
   }
   function insert(html: string) {
     let elementId: string | undefined
@@ -475,7 +478,7 @@ function Workspace({
         {bridge && (
           <Icon
             icon={Monitor}
-            name={detached ? '重新停靠' : '移出工作台'}
+            name={detached ? '停靠回工作面板' : '移出为独立窗口'}
             run={() =>
               void bridge!
                 .invoke('view.setPlacement', { placement: detached ? 'docked' : 'detached' })
@@ -793,6 +796,7 @@ function Workspace({
         <Modal name="版本历史" large close={close}>
           <HistoryPanel
             {...props}
+            controller={c}
             entries={d.entries}
             baseline={d.baseline}
             snapshot={c.snapshot}
