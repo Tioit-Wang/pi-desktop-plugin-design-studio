@@ -1,4 +1,4 @@
-# 设计工坊 · Design Studio 0.2.3
+# 设计工坊 · Design Studio 0.2.4
 
 [0.2.2 原型与预览联动验收](docs/reports/prototype-flows/index.md) · 仅跳转和打开浮层绘制画布连线，点击数字可逐条重连或删除。切换流程会定位启动画布；在预览里选择另一流程，返回后编辑器同步定位。
 
@@ -37,7 +37,7 @@
 | 环境 | 用途及限制 |
 |---|---|
 | 配套开发宿主 | 使用包含 `1497c1b4e` 编辑器接口的 PI-Desktop 主线构建（本次联调基线 `e24af6967`）。已有同 ID 内置版时只启用一份；否则按下面的步骤加载 `dist/runtime`。从侧栏或命令“设计工坊：打开”进入。|
-| 外部安装 | 用 PluginPack 从当前 `dist/runtime` 生成 `pi.design.studio-0.2.3.piplug`，在配套宿主的插件管理中核对来源和权限后安装。仓库中的 0.2.2 是历史包，不含当前修复。|
+| 外部安装 | 用 PluginPack 从当前 `dist/runtime` 生成 `pi.design.studio-0.2.4.piplug`，在配套宿主的插件管理中核对来源和权限后安装。仓库中的 0.2.2 是历史包，不含当前修复。|
 | 正式版 < 0.26.0 | 不支持完整工坊。开发构建可能显示相同版本号；必须核对实际能力。缺 `fs.projectRoot` 时只能使用本地工程，缺查询会话 ID 时不显示设计候选，缺提交事件不能授权 AI 编辑；独立窗口需要 `view.setPlacement`。参见[原生引用](docs/composer.md)。|
 | Chrome 159，Vite 开发环境 | `npm run dev`，用于本地编辑、浏览器存储和静态导出。不能替代原生会话、宿主目录与 live 截图。|
 
